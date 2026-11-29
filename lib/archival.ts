@@ -316,6 +316,33 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
     licence: PUBLIC_DOMAIN,
   },
   {
+    slug: "filmo-75-1928",
+    src: "/archival/filmo-75-1928.webp",
+    alt:
+      "A still life on draped silk: an oval cine camera densely engraved with " +
+      "scrollwork and fitted with a leather strap, an open carrying case lined " +
+      "in plush behind it, flowers in a jug, and an open pocket watch on its " +
+      "chain lying in front. Inset at the top right, a woman holding the same " +
+      "camera to her eye.",
+    title: "Bell & Howell announce the Filmo 75",
+    /* Cropped wide on purpose. The first crop was taller and read
+       beautifully as a picture, but a full-bleed slide cuts the top
+       and bottom off a 4:3 frame, and what it cut was the watch —
+       which is the one thing on the page that has to survive. */
+    when: "1928",
+    year: "1928",
+    note:
+      "The watch is the argument. This entry records a camera sold as " +
+      "\"watch-thin\", and the advertisement makes the claim by laying one " +
+      "beside it. Printed in black and orange in Amateur Movie Makers the same " +
+      "year, and the copy promises it in colours at your dealer's.",
+    photographer: "Uncredited; published by Bell & Howell Co., Chicago",
+    collection: "Internet Archive",
+    reference: "amateurmoviemake31amat, page 297",
+    source: "https://archive.org/details/amateurmoviemake31amat",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
     slug: "victor-model-5-1930",
     src: "/archival/victor-model-5-1930.webp",
     alt:

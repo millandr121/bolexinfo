@@ -426,6 +426,11 @@ const BY_YEAR: Record<string, Placement> = {
      of the period this project has found. */
   "1927": { plate: ar("filmo-1925-cover", BESIDE_L), mode: "beside" },
 
+  /* The ornate Filmo 75 with a pocket watch laid beside it to prove
+     the claim. Full bleed and closing in, because the engraving is
+     the whole point and it rewards being looked at. */
+  "1928": { plate: ar("filmo-75-1928", BEHIND_IN), mode: "behind" },
+
   "1939": { plate: ar("paillard-projector-1937", BESIDE_R), mode: "beside" },
   /* The entry is about the American Bolex Company's mail-order
      catalogue, and this is the back of one of them. The front carries
