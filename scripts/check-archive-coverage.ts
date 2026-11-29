@@ -52,7 +52,40 @@ interface Available {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * The same thread under the forum's other URL.
+ *
+ * cinematography.com's software writes a thread two ways —
+ * `index.php?/topic/28288-…` and `index.php?/forums/topic/28288-…` —
+ * and the Wayback Machine keys captures on the exact string, so a
+ * thread crawled under one form answers "not archived" when asked
+ * about the other. 22 of the first 30 threads this survey had written
+ * off as missing turned out to be sitting there under the other form,
+ * which means the honest coverage figure was never the one the first
+ * pass printed. Both forms serve the same page, so either URL is a
+ * sound link for a reader.
+ */
+function otherForm(url: string): string | null {
+  if (!url.includes("cinematography.com")) return null;
+  if (url.includes("index.php?/forums/topic/")) {
+    return url.replace("index.php?/forums/topic/", "index.php?/topic/");
+  }
+  if (url.includes("index.php?/topic/")) {
+    return url.replace("index.php?/topic/", "index.php?/forums/topic/");
+  }
+  return null;
+}
+
 async function closest(url: string): Promise<string | null> {
+  const direct = await ask(url);
+  if (direct) return direct;
+  const alternate = otherForm(url);
+  if (!alternate) return null;
+  await sleep(PAUSE_MS);
+  return ask(alternate);
+}
+
+async function ask(url: string): Promise<string | null> {
   const api = `https://archive.org/wayback/available?url=${encodeURIComponent(url)}`;
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
     try {
@@ -63,6 +96,13 @@ async function closest(url: string): Promise<string | null> {
         headers: { "user-agent": "BolexArchive/1.0 (link-rot survey)" },
       });
       clearTimeout(timer);
+      /* A 429 is not an answer about this URL. The availability API's
+         window is small and a 600ms retry lands inside it, which is
+         how a rate-limited request gets written down as "no copy". */
+      if (response.status === 429) {
+        await sleep(20_000 * (attempt + 1));
+        continue;
+      }
       if (!response.ok) throw new Error(String(response.status));
       const body = (await response.json()) as Available;
       const snap = body.archived_snapshots?.closest;
@@ -93,7 +133,14 @@ async function main() {
     ? (JSON.parse(fs.readFileSync(OUT, "utf8")) as Record<string, string | null>)
     : {};
 
-  const todo = index.threads.filter((t) => !(t.url in known)).slice(0, limit);
+  /* --retry-missing asks again about the threads a previous pass found
+     nothing for. Worth it after a change to how we ask (the other URL
+     form) or after a pass that ran into the rate limit, and harmless
+     otherwise: a thread with a copy is left alone. */
+  const retry = process.argv.includes("--retry-missing");
+  const todo = index.threads
+    .filter((t) => !(t.url in known) || (retry && known[t.url] === null))
+    .slice(0, limit);
   console.log(`${index.threads.length} threads, ${Object.keys(known).length} already checked, ${todo.length} to do`);
 
   let done = 0;
