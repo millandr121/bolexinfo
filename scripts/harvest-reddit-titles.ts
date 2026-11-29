@@ -150,7 +150,22 @@ async function main() {
       const url =
         `${API}/posts/search?subreddit=${encodeURIComponent(sweep.sub)}` +
         `&title=bolex&limit=${PAGE}&sort=asc&after=${after}`;
-      const { rows } = await get<Post>(url, false);
+      /*
+       * The first page of a sweep is expected to have rows.
+       *
+       * The throttle-looks-like-emptiness trap is not confined to
+       * comments, which is what the first version of this assumed. It
+       * cost r/Filmmakers an entire sweep: the opening page came back
+       * empty, the loop believed the subreddit had no matching posts
+       * at all, and a hand check a minute later found five on the
+       * first try. A later page may legitimately be empty, because
+       * that is how the end of a subreddit looks; the first may not.
+       */
+      const { rows, throttled } = await get<Post>(url, page === 0);
+      if (throttled) {
+        owed.push(`r/${sweep.sub} page ${page + 1} after ${after} (throttled, not empty)`);
+        break;
+      }
       if (rows.length === 0) break;
 
       for (const post of rows) {
