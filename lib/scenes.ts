@@ -408,6 +408,16 @@ const BY_YEAR: Record<string, Placement> = {
      captioned as such. The only picture this archive has of it. */
   "1875": { plate: ar("sainte-croix-works-1996", BESIDE_L), mode: "beside" },
 
+  /* The year 16mm arrives, and a photograph of somebody using it:
+     a man lying in the snow filming a toboggan run on a Ciné-Kodak.
+     Full bleed, because the slope fills the frame and the entry's
+     long list of 1923 machines sits over the empty snow. */
+  "1923": { plate: ar("cine-kodak-1927-toboggan", BEHIND_IN), mode: "behind" },
+  /* The entry is Bell & Howell's turret Filmo; this is Bell & Howell
+     selling a Filmo two years earlier, and it is the best photograph
+     of the period this project has found. */
+  "1927": { plate: ar("filmo-1925-cover", BESIDE_L), mode: "beside" },
+
   "1939": { plate: ar("paillard-projector-1937", BESIDE_R), mode: "beside" },
   /* The entry is about the American Bolex Company's mail-order
      catalogue, and this is the back of one of them. The front carries

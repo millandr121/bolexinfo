@@ -270,6 +270,94 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
       "https://ba.e-pics.ethz.ch/#main-search-text=Bolex&main-search-mode=and&detail-asset=ab26806d-469c-430d-b607-c6906d260de9",
     licence: CC_BY_SA_4,
   },
+
+  /*
+   * ## The period press
+   *
+   * The entries below are not photographs from an institution's
+   * collection but pages out of the trade's own printed matter,
+   * scanned and published by the Internet Archive. They are here
+   * because a third of the chronology's bare years are not about
+   * Bolex at all: Michael wrote in Birt Acres, Bell & Howell, the
+   * Pathé Baby and Kodak's 16mm because they are the ground Bolex
+   * was standing on, and nobody photographs those years for us.
+   * Their own advertising does, and it is far better company than a
+   * camera on a white background.
+   *
+   * Everything here was published in the United States before 1931
+   * and is therefore in the public domain, and a faithful scan of a
+   * flat printed page carries no new copyright of its own. That
+   * cutoff is the reason some obvious years are still bare: Kodak's
+   * 8mm arrives in 1932 and its advertising does not come free until
+   * 2028.
+   *
+   * `photographer` reads oddly for commercial work nobody signed.
+   * It says so rather than inventing a name, and the publisher is in
+   * the title where a reader will actually see it.
+   */
+  {
+    slug: "cine-kodak-1924-ad",
+    src: "/archival/cine-kodak-1924-ad.webp",
+    alt:
+      "A magazine page headed The Ciné-Kodak makes motion pictures. Above it a " +
+      "photograph of a fox hunt moving off from a pillared brick house, a rider up " +
+      "and a pack of hounds milling on the drive, captioned The motor cranks the camera.",
+    title: "Eastman Kodak advertises the Ciné-Kodak",
+    when: "1924",
+    note:
+      "Placed in The World's Work the year after Kodak introduced 16mm. It names " +
+      "both machines this entry does, the Ciné-Kodak and the Kodascope, and prices " +
+      "the pair at $335 complete, which is the part that says most about who 16mm " +
+      "was for at the start.",
+    photographer: "Uncredited; published by the Eastman Kodak Company",
+    collection: "Internet Archive",
+    reference: "CineKodakAd1924",
+    source: "https://archive.org/details/CineKodakAd1924",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
+    slug: "cine-kodak-1927-toboggan",
+    src: "/archival/cine-kodak-1927-toboggan.webp",
+    alt:
+      "A snowy toboggan run. One man kneels low in the snow filming with a " +
+      "Ciné-Kodak as a sledge comes down towards him; two others stand at the " +
+      "top of the slope in plaid jackets and breeches, one holding a second " +
+      "camera at his waist.",
+    title: "Filming a toboggan run on 16mm",
+    when: "1927",
+    year: "1923",
+    note:
+      "A full-page plate in Kodak's own booklet, captioned \"When it's playtime " +
+      "have Ciné-Kodak there\". Printed sideways across the page and turned " +
+      "upright here. Four years after the year this entry records, and the " +
+      "earliest photograph this project has found of somebody actually shooting " +
+      "16mm rather than holding the camera for a catalogue.",
+    photographer: "Uncredited; published by the Eastman Kodak Company",
+    collection: "Internet Archive",
+    reference: "CineKodakMotionPicturesTheKodakWay1927",
+    source: "https://archive.org/details/CineKodakMotionPicturesTheKodakWay1927",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
+    slug: "filmo-1925-cover",
+    src: "/archival/filmo-1925-cover.webp",
+    alt:
+      "A hand-tinted cover photograph of a young woman in a dark dress and white " +
+      "collar holding a Filmo cine camera up to one eye, a lake and trees behind " +
+      "her, under the words What You See You Get with Filmo.",
+    title: "The cover of Bell & Howell's Filmo booklet",
+    when: "1925",
+    year: "1927",
+    note:
+      "Bell & Howell selling the Filmo to people who had never owned a cine camera. " +
+      "The camera is a Filmo 70, two years before the turret Model C this entry " +
+      "announces; the tinting is done by hand over a photograph.",
+    photographer: "Uncredited; published by Bell & Howell Co., Chicago",
+    collection: "Internet Archive",
+    reference: "filmo-camera-what-you-see-you-get-1925",
+    source: "https://archive.org/details/filmo-camera-what-you-see-you-get-1925",
+    licence: PUBLIC_DOMAIN,
+  },
 ];
 
 /** Photographs belonging to a given chronology year, if any. */
