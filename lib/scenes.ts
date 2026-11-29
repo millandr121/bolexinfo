@@ -408,6 +408,11 @@ const BY_YEAR: Record<string, Placement> = {
      captioned as such. The only picture this archive has of it. */
   "1875": { plate: ar("sainte-croix-works-1996", BESIDE_L), mode: "beside" },
 
+  /* Victor Animatograph is founded, and the only picture of them
+     that may be reused is their own advertising twenty years on.
+     The slide says 1930 and the entry says 1910, which is the
+     honest way to show it. */
+  "1910": { plate: ar("victor-model-5-1930", BESIDE_R), mode: "beside" },
   /* The Pathé Baby was sold on what you could watch, not what you
      could shoot, and this is a room doing exactly that. */
   "1922": { plate: ar("pathex-1926-at-home", BESIDE_L), mode: "beside" },

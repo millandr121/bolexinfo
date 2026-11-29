@@ -76,8 +76,19 @@ test("the earliest chapter is illustrated from its own period", () => {
   const first = getTimeline().eras[0];
   assert.ok(first, "the chronology should have a first era");
 
-  /** Entries whose picture is knowingly from another time. */
-  const ANACHRONISMS = new Set(["1875"]);
+  /**
+   * Entries whose picture is knowingly from another time.
+   *
+   * Both are entries about a company rather than a machine, and
+   * neither founding was photographed by anyone whose photograph we
+   * may use. 1875 carries the Sainte-Croix works in 1996; 1910 carries
+   * Victor Animatograph's own advertising in 1930. Each slide prints
+   * the photograph's real date beside the year, which is what keeps
+   * this honest rather than decorative. Adding to this set is a
+   * decision, not a convenience: the next bare year does not get in
+   * just because it is bare.
+   */
+  const ANACHRONISMS = new Set(["1875", "1910"]);
 
   for (const entry of first.entries) {
     const placed = plateForYear(entry.year);

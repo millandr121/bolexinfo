@@ -185,6 +185,9 @@ test("a timeline placement is backed by the entry's own words", () => {
   const EXPECTED: Record<string, RegExp> = {
     "bolex-150-super-1967": /150 Super/i,
     "k2-trafalgar-square": /\bK2\b/i,
+    /* The company the 1910 entry names, in its own advertising
+       twenty years later. The slide carries 1930. */
+    "victor-model-5-1930": /Victor Animatograph/i,
     /* Pathex is Pathé's own American name for the Pathé Baby the
        entry introduces, and the note on the slide says so. */
     "pathex-1926-at-home": /Pathé/i,

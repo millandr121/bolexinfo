@@ -316,6 +316,27 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
     licence: PUBLIC_DOMAIN,
   },
   {
+    slug: "victor-model-5-1930",
+    src: "/archival/victor-model-5-1930.webp",
+    alt:
+      "A magazine page in deco lettering reading VISUAL FOCUSING, VICTOR MODEL 5, " +
+      "the words curving around a grey disc. On the disc, a three-quarter view of " +
+      "a 16mm cine camera with a long lens and a folding winding crank.",
+    title: "Victor Animatograph advertises the Model 5",
+    when: "1930",
+    year: "1910",
+    note:
+      "Twenty years after the founding this entry records, and the only picture " +
+      "of the Victor Animatograph Corporation this project has found that may be " +
+      "reused. The footer still gives Davenport, Iowa, which is where the entry " +
+      "leaves them.",
+    photographer: "Uncredited; published by the Victor Animatograph Corporation",
+    collection: "Internet Archive",
+    reference: "moviemakers05amat, page 463",
+    source: "https://archive.org/details/moviemakers05amat",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
     slug: "pathex-1926-at-home",
     src: "/archival/pathex-1926-at-home.webp",
     alt:
