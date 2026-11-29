@@ -316,6 +316,27 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
     licence: PUBLIC_DOMAIN,
   },
   {
+    slug: "pathex-1926-at-home",
+    src: "/archival/pathex-1926-at-home.webp",
+    alt:
+      "A darkened room lit only by a projector beam. A woman and a child sit on " +
+      "a sofa, a small child lies sprawled on the floor, and a boy works the " +
+      "projector; the beam crosses the room to a small screen with figures on it.",
+    title: "A Pathex film shown at home",
+    when: "1926",
+    year: "1922",
+    note:
+      "Pathex was what Pathé called the Pathé Baby system in America, and this " +
+      "is its catalogue selling the thing the entry describes: not a camera but " +
+      "a way of buying films outright and keeping them. The pages after it offer " +
+      "Harold Lloyd, Will Rogers and Our Gang by the reel.",
+    photographer: "Uncredited; published by Pathex, Inc., New York",
+    collection: "Media History Digital Library, at the Internet Archive",
+    reference: "catalogofpathexm1926path",
+    source: "https://archive.org/details/catalogofpathexm1926path",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
     slug: "cine-kodak-1927-toboggan",
     src: "/archival/cine-kodak-1927-toboggan.webp",
     alt:

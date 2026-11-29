@@ -408,6 +408,9 @@ const BY_YEAR: Record<string, Placement> = {
      captioned as such. The only picture this archive has of it. */
   "1875": { plate: ar("sainte-croix-works-1996", BESIDE_L), mode: "beside" },
 
+  /* The Pathé Baby was sold on what you could watch, not what you
+     could shoot, and this is a room doing exactly that. */
+  "1922": { plate: ar("pathex-1926-at-home", BESIDE_L), mode: "beside" },
   /* The year 16mm arrives, and a photograph of somebody using it:
      a man lying in the snow filming a toboggan run on a Ciné-Kodak.
      Full bleed, because the slope fills the frame and the entry's

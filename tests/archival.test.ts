@@ -185,6 +185,9 @@ test("a timeline placement is backed by the entry's own words", () => {
   const EXPECTED: Record<string, RegExp> = {
     "bolex-150-super-1967": /150 Super/i,
     "k2-trafalgar-square": /\bK2\b/i,
+    /* Pathex is Pathé's own American name for the Pathé Baby the
+       entry introduces, and the note on the slide says so. */
+    "pathex-1926-at-home": /Pathé/i,
     /* The plate is captioned Ciné-Kodak and the entry announces the
        Ciné-Kodak. The photograph is from 1927 and says so. */
     "cine-kodak-1927-toboggan": /Cine-Kodak/i,
