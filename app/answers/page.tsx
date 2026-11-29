@@ -56,30 +56,16 @@ export default function AnswersPage() {
 
       <Reveal delay={0.15}>
         <section className="rule mt-16 max-w-2xl pt-5">
-          <h2 className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.16em] text-[var(--fg-soft)]">
-            Whose words these are
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
-            Unedited quotations from{" "}
-            <a
-              href="https://cinematography.com/index.php?/forums/forum/78-bolex/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-[var(--accent)] underline underline-offset-4"
-            >
-              the Bolex forum at cinematography.com
-            </a>{" "}
-            and from Reddit, each one named, dated and linked straight to the thread it
-            came from.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
-            Wrote something quoted here and would rather it were not?{" "}
-            <Link href="/suggest" className="text-[var(--accent)] underline underline-offset-4">
-              Say so and it comes out
-            </Link>
-            .
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
+          {/*
+            No preamble about whose words these are.
+
+            Every result already carries its author, its date, its source
+            and a link to the thread, so a paragraph explaining that the
+            quotations are quotations was telling a reader what they can
+            already see. What is left is the one thing the page cannot do
+            for them: where to go when nobody has answered the question yet.
+          */}
+          <p className="text-sm leading-relaxed text-[var(--fg-soft)]">
             For a question nobody has answered yet, the{" "}
             <a
               href={FACEBOOK_GROUP_URL}
