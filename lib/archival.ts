@@ -270,6 +270,163 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
       "https://ba.e-pics.ethz.ch/#main-search-text=Bolex&main-search-mode=and&detail-asset=ab26806d-469c-430d-b607-c6906d260de9",
     licence: CC_BY_SA_4,
   },
+
+  /*
+   * ## The period press
+   *
+   * The entries below are not photographs from an institution's
+   * collection but pages out of the trade's own printed matter,
+   * scanned and published by the Internet Archive. They are here
+   * because a third of the chronology's bare years are not about
+   * Bolex at all: Michael wrote in Birt Acres, Bell & Howell, the
+   * Pathé Baby and Kodak's 16mm because they are the ground Bolex
+   * was standing on, and nobody photographs those years for us.
+   * Their own advertising does, and it is far better company than a
+   * camera on a white background.
+   *
+   * Everything here was published in the United States before 1931
+   * and is therefore in the public domain, and a faithful scan of a
+   * flat printed page carries no new copyright of its own. That
+   * cutoff is the reason some obvious years are still bare: Kodak's
+   * 8mm arrives in 1932 and its advertising does not come free until
+   * 2028.
+   *
+   * `photographer` reads oddly for commercial work nobody signed.
+   * It says so rather than inventing a name, and the publisher is in
+   * the title where a reader will actually see it.
+   */
+  {
+    slug: "cine-kodak-1924-ad",
+    src: "/archival/cine-kodak-1924-ad.webp",
+    alt:
+      "A magazine page headed The Ciné-Kodak makes motion pictures. Above it a " +
+      "photograph of a fox hunt moving off from a pillared brick house, a rider up " +
+      "and a pack of hounds milling on the drive, captioned The motor cranks the camera.",
+    title: "Eastman Kodak advertises the Ciné-Kodak",
+    when: "1924",
+    note:
+      "Placed in The World's Work the year after Kodak introduced 16mm. It names " +
+      "both machines this entry does, the Ciné-Kodak and the Kodascope, and prices " +
+      "the pair at $335 complete, which is the part that says most about who 16mm " +
+      "was for at the start.",
+    photographer: "Uncredited; published by the Eastman Kodak Company",
+    collection: "Internet Archive",
+    reference: "CineKodakAd1924",
+    source: "https://archive.org/details/CineKodakAd1924",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
+    slug: "filmo-75-1928",
+    src: "/archival/filmo-75-1928.webp",
+    alt:
+      "A still life on draped silk: an oval cine camera densely engraved with " +
+      "scrollwork and fitted with a leather strap, an open carrying case lined " +
+      "in plush behind it, flowers in a jug, and an open pocket watch on its " +
+      "chain lying in front. Inset at the top right, a woman holding the same " +
+      "camera to her eye.",
+    title: "Bell & Howell announce the Filmo 75",
+    /* Cropped wide on purpose. The first crop was taller and read
+       beautifully as a picture, but a full-bleed slide cuts the top
+       and bottom off a 4:3 frame, and what it cut was the watch —
+       which is the one thing on the page that has to survive. */
+    when: "1928",
+    year: "1928",
+    note:
+      "The watch is the argument. This entry records a camera sold as " +
+      "\"watch-thin\", and the advertisement makes the claim by laying one " +
+      "beside it. Printed in black and orange in Amateur Movie Makers the same " +
+      "year, and the copy promises it in colours at your dealer's.",
+    photographer: "Uncredited; published by Bell & Howell Co., Chicago",
+    collection: "Internet Archive",
+    reference: "amateurmoviemake31amat, page 297",
+    source: "https://archive.org/details/amateurmoviemake31amat",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
+    slug: "victor-model-5-1930",
+    src: "/archival/victor-model-5-1930.webp",
+    alt:
+      "A magazine page in deco lettering reading VISUAL FOCUSING, VICTOR MODEL 5, " +
+      "the words curving around a grey disc. On the disc, a three-quarter view of " +
+      "a 16mm cine camera with a long lens and a folding winding crank.",
+    title: "Victor Animatograph advertises the Model 5",
+    when: "1930",
+    year: "1910",
+    note:
+      "Twenty years after the founding this entry records, and the only picture " +
+      "of the Victor Animatograph Corporation this project has found that may be " +
+      "reused. The footer still gives Davenport, Iowa, which is where the entry " +
+      "leaves them.",
+    photographer: "Uncredited; published by the Victor Animatograph Corporation",
+    collection: "Internet Archive",
+    reference: "moviemakers05amat, page 463",
+    source: "https://archive.org/details/moviemakers05amat",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
+    slug: "pathex-1926-at-home",
+    src: "/archival/pathex-1926-at-home.webp",
+    alt:
+      "A darkened room lit only by a projector beam. A woman and a child sit on " +
+      "a sofa, a small child lies sprawled on the floor, and a boy works the " +
+      "projector; the beam crosses the room to a small screen with figures on it.",
+    title: "A Pathex film shown at home",
+    when: "1926",
+    year: "1922",
+    note:
+      "Pathex was what Pathé called the Pathé Baby system in America, and this " +
+      "is its catalogue selling the thing the entry describes: not a camera but " +
+      "a way of buying films outright and keeping them. The pages after it offer " +
+      "Harold Lloyd, Will Rogers and Our Gang by the reel.",
+    photographer: "Uncredited; published by Pathex, Inc., New York",
+    collection: "Media History Digital Library, at the Internet Archive",
+    reference: "catalogofpathexm1926path",
+    source: "https://archive.org/details/catalogofpathexm1926path",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
+    slug: "cine-kodak-1927-toboggan",
+    src: "/archival/cine-kodak-1927-toboggan.webp",
+    alt:
+      "A snowy toboggan run. One man kneels low in the snow filming with a " +
+      "Ciné-Kodak as a sledge comes down towards him; two others stand at the " +
+      "top of the slope in plaid jackets and breeches, one holding a second " +
+      "camera at his waist.",
+    title: "Filming a toboggan run on 16mm",
+    when: "1927",
+    year: "1923",
+    note:
+      "A full-page plate in Kodak's own booklet, captioned \"When it's playtime " +
+      "have Ciné-Kodak there\". Printed sideways across the page and turned " +
+      "upright here. Four years after the year this entry records, and the " +
+      "earliest photograph this project has found of somebody actually shooting " +
+      "16mm rather than holding the camera for a catalogue.",
+    photographer: "Uncredited; published by the Eastman Kodak Company",
+    collection: "Internet Archive",
+    reference: "CineKodakMotionPicturesTheKodakWay1927",
+    source: "https://archive.org/details/CineKodakMotionPicturesTheKodakWay1927",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
+    slug: "filmo-1925-cover",
+    src: "/archival/filmo-1925-cover.webp",
+    alt:
+      "A hand-tinted cover photograph of a young woman in a dark dress and white " +
+      "collar holding a Filmo cine camera up to one eye, a lake and trees behind " +
+      "her, under the words What You See You Get with Filmo.",
+    title: "The cover of Bell & Howell's Filmo booklet",
+    when: "1925",
+    year: "1927",
+    note:
+      "Bell & Howell selling the Filmo to people who had never owned a cine camera. " +
+      "The camera is a Filmo 70, two years before the turret Model C this entry " +
+      "announces; the tinting is done by hand over a photograph.",
+    photographer: "Uncredited; published by Bell & Howell Co., Chicago",
+    collection: "Internet Archive",
+    reference: "filmo-camera-what-you-see-you-get-1925",
+    source: "https://archive.org/details/filmo-camera-what-you-see-you-get-1925",
+    licence: PUBLIC_DOMAIN,
+  },
 ];
 
 /** Photographs belonging to a given chronology year, if any. */

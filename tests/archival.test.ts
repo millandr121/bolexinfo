@@ -185,6 +185,21 @@ test("a timeline placement is backed by the entry's own words", () => {
   const EXPECTED: Record<string, RegExp> = {
     "bolex-150-super-1967": /150 Super/i,
     "k2-trafalgar-square": /\bK2\b/i,
+    /* Same year, same camera, and the entry quotes the very phrase
+       the advertisement is built around. */
+    "filmo-75-1928": /watch thin/i,
+    /* The company the 1910 entry names, in its own advertising
+       twenty years later. The slide carries 1930. */
+    "victor-model-5-1930": /Victor Animatograph/i,
+    /* Pathex is Pathé's own American name for the Pathé Baby the
+       entry introduces, and the note on the slide says so. */
+    "pathex-1926-at-home": /Pathé/i,
+    /* The plate is captioned Ciné-Kodak and the entry announces the
+       Ciné-Kodak. The photograph is from 1927 and says so. */
+    "cine-kodak-1927-toboggan": /Cine-Kodak/i,
+    /* A Filmo on the year Bell & Howell's Filmo Model C arrives. The
+       camera shown is the earlier 70, and the slide says 1925. */
+    "filmo-1925-cover": /\bFilmo\b/i,
   };
   for (const p of ARCHIVAL_PHOTOGRAPHS) {
     if (p.year === undefined) continue;

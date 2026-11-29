@@ -536,3 +536,30 @@ which is checkable. It does not show who is *trusted*, and post counts
 are not standing — the most prolific poster in a subreddit is rarely
 the best technician in it. Volume can be reported as volume. Anything
 stronger needs a person who knows the field to say so.
+
+## The timeline, next time
+
+Two changes asked for on 29 November 2026, written down because we ran
+out of session rather than out of agreement.
+
+### A decade rail
+
+A minimal sidebar down the right-hand side that lets a reader skip
+ahead to any decade. Minimal is the word that matters: the page has
+just had every title card taken out of it precisely so nothing stands
+between a reader and the photographs, and a heavy rail would put one
+back. Think a thin column of years, current decade marked, nothing
+else. It has to be skippable by keyboard and it must not fight the
+scroll-driven motion the cinema layer already owns.
+
+### Pace the slides by how much there is to read
+
+The whole deck currently advances at one speed. It should be a little
+faster overall, and a slide with three words should not sit as long as
+a slide with the 1923 entry on it, which runs to eleven lines.
+
+So: derive the dwell from the length of the entry's own text. A floor
+and a ceiling, a reading-speed constant in the middle, and the simple
+slides come and go briskly while the long ones hold. Worth a test that
+asserts the shortest entry dwells less than the longest, so a later
+refactor cannot quietly flatten it back to one speed.
