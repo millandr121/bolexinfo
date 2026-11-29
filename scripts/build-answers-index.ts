@@ -37,6 +37,10 @@ import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CORPUS = path.join(ROOT, "research", "corpus");
 const OUT = path.join(ROOT, "public", "answers-index.json");
+/* Which threads the Wayback Machine already holds, surveyed by
+   scripts/check-archive-coverage.ts. Absent on a fresh clone, which
+   simply means no result carries a mirror link. */
+const ARCHIVED = path.join(ROOT, "data", "answers", "archived.json");
 
 /** The most of anybody's post that is ever shipped. */
 const QUOTE = 480;
@@ -118,7 +122,20 @@ function quote(text: string): string {
   return `${window.slice(0, space > 0 ? space : QUOTE).trimEnd()}…`;
 }
 
-const threads: Array<{ title: string; url: string; source: string }> = [];
+/*
+ * `m` is the Wayback snapshot, where one is known to exist.
+ *
+ * A real timestamped URL rather than the /web/2/ shorthand, because
+ * the shorthand is a guess: it redirects to the closest capture if
+ * there is one and to an error page if there is not, and Reddit
+ * coverage is thin enough that guessing would send readers to "page
+ * not in the archive" and make a sound quotation look unverifiable.
+ */
+const archived: Record<string, string | null> = fs.existsSync(ARCHIVED)
+  ? (JSON.parse(fs.readFileSync(ARCHIVED, "utf8")) as Record<string, string | null>)
+  : {};
+
+const threads: Array<{ title: string; url: string; source: string; m?: string }> = [];
 const threadIndex = new Map<string, number>();
 const docs: Doc[] = [];
 
@@ -174,10 +191,12 @@ for (const file of ["bolex-forum-corpus.jsonl", "bolex-reddit-corpus.jsonl"]) {
     if (h === undefined) {
       h = threads.length;
       threadIndex.set(key, h);
+      const mirror = archived[url];
       threads.push({
         title: unescapeEntities(raw.thread ?? "").replace(/\s+/g, " ").trim(),
         url,
         source: raw.source,
+        ...(mirror ? { m: mirror } : {}),
       });
     }
 
@@ -197,7 +216,9 @@ for (const file of ["bolex-forum-corpus.jsonl", "bolex-reddit-corpus.jsonl"]) {
 
 fs.writeFileSync(OUT, JSON.stringify({ threads, docs }));
 const bytes = fs.statSync(OUT).size;
+const mirrored = threads.filter((t) => t.m).length;
 console.log(
   `  ${docs.length} passages from ${threads.length} threads → public/answers-index.json ` +
-    `(${(bytes / 1024 / 1024).toFixed(2)} MB; ${read} read, ${dropped} dropped)`,
+    `(${(bytes / 1024 / 1024).toFixed(2)} MB; ${read} read, ${dropped} dropped; ` +
+    `${mirrored} threads with a Wayback copy)`,
 );

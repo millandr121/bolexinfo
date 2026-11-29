@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   prepare,
   search,
-  archiveUrl,
   sourceName,
   withoutTitleEcho,
   type AnswerIndex,
@@ -138,7 +137,6 @@ export function AnswersSearch() {
 }
 
 function AnswerCard({ answer }: { answer: Answer }) {
-  const mirror = archiveUrl(answer.url, answer.source);
   return (
     <li className="border border-[var(--line)] bg-[var(--bg-raised)] p-5">
       <a
@@ -162,9 +160,9 @@ function AnswerCard({ answer }: { answer: Answer }) {
         {answer.date && <span>{answer.date}</span>}
         <span className="text-[var(--accent)]">{sourceName(answer.source)}</span>
         {/* The copy that outlives the thread. See archiveUrl. */}
-        {mirror && (
+        {answer.mirror && (
           <a
-            href={mirror}
+            href={answer.mirror}
             target="_blank"
             rel="noreferrer"
             className="underline underline-offset-4 decoration-[color-mix(in_srgb,currentColor_35%,transparent)] hover:text-[var(--accent)]"

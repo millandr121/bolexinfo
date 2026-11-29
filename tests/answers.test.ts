@@ -124,25 +124,33 @@ test("sources are named the way a reader would say them", () => {
  *
  * Every result points at a live page on somebody else's site, and
  * those go: a third of the Bolex forum's threads are already gone
- * and the live site is behind a challenge page. A forum result
- * therefore carries a Wayback link as well, because that corpus was
- * read through Wayback and a capture is known to exist for all of
- * it.
- *
- * Reddit deliberately gets none. It was read live, its coverage is
- * patchy — the availability API has no snapshot for the first thread
- * tried — and a link landing on "page not in the archive" tells the
- * reader a quotation is unverifiable when it is merely un-mirrored.
+ * and the live site is behind a challenge page. So a result carries
+ * a Wayback link too — but only a real, timestamped one that
+ * scripts/check-archive-coverage.ts confirmed against archive.org,
+ * never a guess. The /web/2/ shorthand redirects to the closest
+ * capture if there is one and to an error page if there is not, and
+ * Reddit coverage is thin enough that guessing would send readers to
+ * "page not in the archive" and make a sound quotation look
+ * unverifiable.
  */
-test("a forum quotation has a copy that outlives the thread", async () => {
-  const { archiveUrl } = await import("../lib/answers");
-  const thread = "https://cinematography.com/index.php?/forums/topic/72750-x/";
-  assert.equal(
-    archiveUrl(thread, "cinematography.com/forum78"),
-    `https://web.archive.org/web/2/${thread}`,
-  );
-  assert.equal(
-    archiveUrl("https://www.reddit.com/r/bolex/comments/abc/", "reddit.com/r/bolex"),
-    null,
-  );
+test("a mirror link is a confirmed snapshot or nothing", { skip: missing }, () => {
+  const index = load();
+  for (const thread of index.threads) {
+    if (thread.m === undefined) continue;
+    assert.match(
+      thread.m,
+      /^https:\/\/web\.archive\.org\/web\/\d{14}\//,
+      `${thread.title}: a mirror must be a timestamped capture, got ${thread.m}`,
+    );
+  }
+});
+
+test("results carry the mirror their thread has", { skip: missing }, () => {
+  const prepared = corpus();
+  const results = search(prepared, "bolex prism clean", { limit: 20 });
+  assert.ok(results.length > 0);
+  for (const r of results) {
+    if (!r.mirror) continue;
+    assert.ok(r.mirror.startsWith("https://web.archive.org/web/"), r.mirror);
+  }
 });

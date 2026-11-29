@@ -38,10 +38,10 @@ export default function AnswersPage() {
     <div className="pt-14 pb-16">
       <Reveal>
         <p className="font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-[0.2em] text-[var(--accent)]">
-          Searching two forums
+          Searching the forums
         </p>
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-[560] tracking-tight sm:text-5xl">
-          What people worked out
+          Community Answers
         </h1>
         <p className="mt-4 max-w-2xl leading-relaxed text-[var(--fg-soft)]">
           Describe your problem in your own words.
@@ -60,7 +60,7 @@ export default function AnswersPage() {
             Whose words these are
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
-            Not this archive&rsquo;s. Every passage was written by somebody else, on{" "}
+            Unedited quotations from{" "}
             <a
               href="https://cinematography.com/index.php?/forums/forum/78-bolex/"
               target="_blank"
@@ -69,21 +69,15 @@ export default function AnswersPage() {
             >
               the Bolex forum at cinematography.com
             </a>{" "}
-            or on Reddit, and is shown here as a short quotation with their name, the date,
-            and a link to the thread it came from. Nothing is edited, summarised or
-            rewritten, and no page here reproduces a whole post. If you wrote something
-            quoted here and would rather it were not,{" "}
-            <Link href="/suggest" className="text-[var(--accent)] underline underline-offset-4">
-              say so and it comes out
-            </Link>
-            .
+            and from Reddit, each one named, dated and linked straight to the thread it
+            came from.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
-            The reason for collecting it at all is that it is going. A third of the forum
-            threads the archive found now exist only as titles, and the forum itself is
-            hard to reach without getting past a challenge page. This does not replace
-            either place; it is a way of finding what is in them, and every result is a
-            door back to the original.
+            Wrote something quoted here and would rather it were not?{" "}
+            <Link href="/suggest" className="text-[var(--accent)] underline underline-offset-4">
+              Say so and it comes out
+            </Link>
+            .
           </p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
             For a question nobody has answered yet, the{" "}
