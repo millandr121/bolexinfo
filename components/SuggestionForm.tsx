@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Turnstile } from "@/components/Turnstile";
+import { TURNSTILE_FIELD } from "@/lib/turnstile";
 import {
   SUGGESTIONS_EMAIL,
   SUGGESTION_KINDS,
@@ -50,6 +52,11 @@ export function SuggestionForm({ defaultPage }: { defaultPage?: string }) {
   const [files, setFiles] = useState<File[]>([]);
   const [status, setStatus] = useState<Status>({ state: "editing" });
   const [cap, setCap] = useState<Capability | null>(null);
+  /* Null until Turnstile answers, and null again when its token
+     expires. Never a reason to block the submit: see components/
+     Turnstile.tsx and functions/api/suggest.ts, both of which let an
+     unverified submission through rather than lose a correction. */
+  const [token, setToken] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -96,6 +103,7 @@ export function SuggestionForm({ defaultPage }: { defaultPage?: string }) {
     if (contact.trim()) body.set("contact", contact.trim());
     if (credit.trim()) body.set("credit", credit.trim());
     for (const f of files) body.append("files", f);
+    if (token) body.set(TURNSTILE_FIELD, token);
 
     try {
       const res = await fetch("/api/suggest", { method: "POST", body });
@@ -315,6 +323,8 @@ export function SuggestionForm({ defaultPage }: { defaultPage?: string }) {
         className="hidden"
         onChange={() => {}}
       />
+
+      <Turnstile onToken={setToken} />
 
       {status.state === "failed" && (
         <div className="mt-6 border-l-2 border-[var(--accent)] pl-4 text-sm leading-relaxed">

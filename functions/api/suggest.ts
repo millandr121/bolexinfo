@@ -15,6 +15,8 @@
 interface Env {
   DB?: D1Database;
   SUGGESTIONS_MEDIA?: R2Bucket;
+  /** Turnstile's secret half. Unset means submissions are not checked. */
+  TURNSTILE_SECRET?: string;
 }
 
 const KINDS = ["correction", "missing", "media", "knowledge"] as const;
@@ -36,6 +38,43 @@ const RATE = { max: 6, windowMinutes: 30 } as const;
 const ALLOWED_MEDIA = new Set([
   "image/jpeg", "image/png", "image/webp", "image/gif", "image/tiff", "application/pdf",
 ]);
+
+/**
+ * Whether Cloudflare believes a human sent this.
+ *
+ * Fails open, twice over. No secret configured means the check is not
+ * running at all, so the submission is accepted: that is what lets this
+ * code deploy before the secret is set without taking the form down in
+ * between. A siteverify call that errors or times out is also accepted,
+ * because an outage at Cloudflare is not evidence against the reader.
+ *
+ * Only a token that is present and that siteverify actively rejects is
+ * turned away. The honeypot and the rate limit are still underneath
+ * this; Turnstile is another layer, not the only one.
+ */
+async function human(request: Request, form: FormData, secret?: string): Promise<boolean> {
+  if (!secret) return true;
+  const token = form.get("cf-turnstile-response");
+  if (typeof token !== "string" || !token) return true;
+
+  try {
+    const body = new FormData();
+    body.set("secret", secret);
+    body.set("response", token);
+    const ip = request.headers.get("cf-connecting-ip");
+    if (ip) body.set("remoteip", ip);
+
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+    });
+    if (!res.ok) return true;
+    const verdict = (await res.json()) as { success?: boolean };
+    return verdict.success !== false;
+  } catch {
+    return true;
+  }
+}
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -124,6 +163,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   /* A field no person can see and no person fills in. A bot that fills
      every input gives itself away here. */
   if (clean(form.get("website"), 10)) return json({ ok: true, id: "ignored" });
+
+  if (!(await human(request, form, env.TURNSTILE_SECRET))) {
+    return json(
+      {
+        error:
+          "That did not pass the spam check. Try again, or send it by email and it will reach us just the same.",
+      },
+      403,
+    );
+  }
 
   const kindRaw = clean(form.get("kind"), 32);
   const kind = (KINDS as readonly string[]).includes(kindRaw ?? "") ? (kindRaw as Kind) : undefined;
