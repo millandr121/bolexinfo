@@ -27,8 +27,19 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+/*
+ * fileURLToPath, not `.pathname`.
+ *
+ * On Windows a file URL's pathname is "/C:/Users/Some%20Name/...": a
+ * leading slash that makes path.resolve produce "C:\\C:\\...", and
+ * percent-encoded spaces that match no real folder. Both are silent on
+ * Linux and CI, so this read as working right up until somebody ran it
+ * on a desktop with a space in their user name, where it reported the
+ * corpus files missing and then wrote to a path that cannot exist.
+ */
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CORPUS = path.join(ROOT, "research", "corpus", "bolex-reddit-corpus.jsonl");
 const API = "https://arctic-shift.photon-reddit.com/api";
 
