@@ -300,21 +300,28 @@ export function ObjectPage({
         )}
 
         {/*
-         * Three notes, because there are three kinds of page.
+         * Who to credit, which is a different question from who added what.
          *
          * Most of this is Michael Tisdale's own research and is credited to
-         * him. A few models he never covered were researched and added since,
-         * and must not borrow his authority by implying otherwise. Getting
-         * that wrong would be the quietest and worst failure this site could
-         * have.
+         * him. Some models he never covered are here too, and must not
+         * borrow his authority by implying otherwise. Getting that wrong
+         * would be the quietest and worst failure this site could have.
          *
-         * The third kind is the one that caught this out: a page Michael did
-         * make, whose specifications and photographs are his, but which had
-         * no prose at all until some was written for this edition out of
-         * other people's sources. The Auto Cine A and B are both like that.
+         * The way not to do it is to lead with "Added since": that makes the
+         * archive the subject, tells a reader about this project's own
+         * history with the original site instead of about the camera in
+         * front of them, and reads as an apology for the entry existing. A
+         * credit does the same job better by naming the documents. If the
+         * line names Paillard's brochure and not Michael, nobody can mistake
+         * whose work it is.
+         *
+         * There is a third kind, which is what caught this out: a page
+         * Michael did make, whose specifications and photographs are his,
+         * but which had no prose at all until some was written out of other
+         * people's sources. The Auto Cine A and B are both like that.
          * Crediting the whole page to him would put somebody else's claim
          * about who built those cameras into his mouth, so a recovered page
-         * that carries sources now names them too.
+         * that carries sources names them too.
          *
          * What is deliberately absent is the machinery: which Wayback capture
          * a page came from, and when. That is real and worth keeping, but it
@@ -335,27 +342,24 @@ export function ObjectPage({
                 <>
                   {" "}
                   He left this page without a description, so the text above
-                  was written for this edition from these:
+                  is drawn from these:
                   <SourceList sources={model.sources} />
                 </>
               )}
             </>
           ) : (
             <>
-              <span className="text-[var(--fg)]">Added since.</span> Michael
-              Tisdale never covered this model; it was researched for this
-              edition.
               {credits.length > 0 && (
                 <>
-                  {" "}
                   {/* Not "photographs by": most of these are the
                     manufacturer's own brochure figures, and a document
                     does not take a photograph. */}
                   Photographs:{" "}
                   <span className="text-[var(--fg)]">{credits.join(", ")}</span>
-                  .
+                  .{" "}
                 </>
               )}
+              Written from these:
               {/*
                * The sources, actually listed. A page that says it was
                * researched and then names nothing is asking to be taken on

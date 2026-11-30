@@ -54,13 +54,12 @@ export default function LensesPage() {
           id="original"
           className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]"
         >
-          The makers, and the pages these came from
+          The makers
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--fg-soft)]">
-          Each of these {pages.length} pages opens with an account of the company — who founded
-          it, what it was known for, how it came to be supplying Bolex — and then lists its
-          lenses. The lenses have been lifted out above; the company histories are only here,
-          and are worth reading.
+          Each of these {pages.length} pages opens with an account of the company: who founded
+          it, what it was known for, how it came to be supplying Bolex. Those histories are
+          only here, and are worth reading.
         </p>
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-[family-name:var(--font-mono)] text-[0.7rem]">
           {pages.map((page) => (

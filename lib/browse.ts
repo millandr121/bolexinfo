@@ -17,6 +17,7 @@
 import { getCameraRecords, getProjectorRecords, type ModelRecord } from "./museum";
 import { accessoryTypeOf, getRecoveredSection, type RecoveredPage } from "./recovered";
 import { getAccessoryItems, ACCESSORY_TYPES } from "./accessory-items";
+import { getAddedAccessoryItems } from "./added-accessories";
 import { getLensItems, LENS_MAKERS } from "./lens-items";
 import { thumbnailFor } from "./thumbnails";
 
@@ -145,11 +146,16 @@ function recoveredSection(
  *
  * Until the decade pages were broken apart this walked "Motors 1950s" and
  * "Cases 1940s", which made the carousel the only place on the site where
- * the shelf held pages rather than things. Now it holds the 98 objects,
+ * the shelf held pages rather than things. Now it holds every object,
  * grouped by type like the index, with the date under each.
+ *
+ * Every object including the three that are not Michael's. They were absent
+ * from this shelf for as long as they carried a type that is not on
+ * ACCESSORY_TYPES, which is a quiet way to lose a page: the entry existed,
+ * the index linked it, and no other object's page could reach it.
  */
 function accessorySection(): BrowseSection {
-  const items = getAccessoryItems();
+  const items = [...getAccessoryItems(), ...getAddedAccessoryItems()];
   const groups = ACCESSORY_TYPES.map((type) => ({
     id: type,
     label: type,

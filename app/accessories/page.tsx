@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { AccessoryBrowser } from "@/components/AccessoryBrowser";
 import { getAccessoryItems } from "@/lib/accessory-items";
-import { getAddedRecords } from "@/lib/museum";
+import { getAddedAccessoryItems } from "@/lib/added-accessories";
 import { getRecoveredSection } from "@/lib/recovered";
 
 export const metadata: Metadata = {
@@ -14,17 +14,9 @@ export const metadata: Metadata = {
 
 export default function AccessoriesPage() {
   const items = getAccessoryItems();
-  const added = getAddedRecords("accessories").map((m) => ({
-    slug: m.slug,
-    name: m.name,
-    type: "Added by this archive",
-    decade: null,
-    year: m.introduced,
-    description: m.summary ?? "",
-    images: m.images.map((i) => ({ src: i.src, alt: i.alt ?? m.name })),
-    sources: [],
-    from: { page: "", heading: null, originalPath: "" },
-  }));
+  /* Shaped and categorised in lib/added-accessories, so the browse shelf
+     reads the same mapping rather than a second copy of it. */
+  const added = getAddedAccessoryItems();
   const pages = getRecoveredSection("accessories");
   const dated = items.filter((i) => i.year).length;
 
@@ -55,23 +47,22 @@ export default function AccessoriesPage() {
       <AccessoryBrowser items={[...added, ...items]} />
 
       {/*
-       * The pages they came from, kept and linked rather than replaced. They
-       * are Michael's arrangement of his own collection, and they carry
+       * Michael's own pages, kept and linked rather than replaced. They carry
        * things an item list cannot: the order he put objects in, and what he
        * wrote about a group as a whole.
+       *
+       * What used to be here was a paragraph explaining that everything above
+       * had been lifted out of them word for word. True, and the reader's
+       * least pressing concern: it described this project's method where a
+       * heading and the links do the actual work.
        */}
       <section className="mt-16 border-t border-[var(--line)] pt-6" aria-labelledby="original">
         <h2
           id="original"
           className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]"
         >
-          The pages these came from
+          Accessories by type and decade
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--fg-soft)]">
-          The original site wrote accessories up {pages.length} pages at a time, by type and
-          decade. Everything above was lifted out of them, word for word. They are still here,
-          in his order.
-        </p>
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-[family-name:var(--font-mono)] text-[0.7rem]">
           {pages.map((page) => (
             <li key={page.slug}>

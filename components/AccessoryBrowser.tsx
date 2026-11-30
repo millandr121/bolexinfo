@@ -56,16 +56,19 @@ export function AccessoryBrowser({ items }: { items: readonly AccessoryItem[] })
           .filter((i) => i.decade === decade)
           .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.name.localeCompare(b.name)),
       }));
-      /* Anything with no decade at all — the entries this archive added —
-         goes last under its own heading rather than being dropped. */
+      /* Anything with no decade at all goes last, under what it actually
+         is: not dated. The heading here used to read "Added by this
+         archive", which told a reader about this project rather than about
+         the object, and put a 1961 shop conversion in a bucket of its own
+         for no reason a reader would recognise. */
       const undated = matching.filter((i) => i.decade === null);
       if (undated.length) {
-        out.push({ key: "undated", label: "Added by this archive", items: undated });
+        out.push({ key: "undated", label: "Date not known", items: undated });
       }
       return out;
     }
 
-    const order = [...ACCESSORY_TYPES, "Added by this archive"];
+    const order = [...ACCESSORY_TYPES];
     return order
       .map((type) => ({
         key: type,
@@ -128,9 +131,7 @@ export function AccessoryBrowser({ items }: { items: readonly AccessoryItem[] })
                     </h3>
                     <p className="mt-2 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--fg-soft)]">
                       {dateLabel(item)}
-                      {by === "year" && item.type !== "Added by this archive" && (
-                        <> · {item.type}</>
-                      )}
+                      {by === "year" && <> · {item.type}</>}
                     </p>
                     {item.codes && item.codes.length > 0 && (
                       <p className="mt-1.5 flex flex-wrap gap-1.5 font-[family-name:var(--font-mono)] text-[0.62rem]">
