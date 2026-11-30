@@ -34,11 +34,16 @@ const SPEC_LABELS: Record<string, string> = {
 
 export function LensItemPage({ item }: { item: LensItem }) {
   const archiveHref = originalArchiveHref(item.from.originalPath ?? undefined);
-  const images = item.images.map((i) => ({ src: i.src, alt: i.alt || item.name }));
+  const images = item.images.map((i) => ({
+    src: i.src,
+    alt: i.alt || item.name,
+  }));
   /* Anything this archive went and found says where it came from. A
      photograph recovered from Michael's page carries no credit, because
      the provenance section below already credits the whole page to him. */
-  const photoCredits = [...new Set(item.images.map((i) => i.credit).filter(Boolean))] as string[];
+  const photoCredits = [
+    ...new Set(item.images.map((i) => i.credit).filter(Boolean)),
+  ] as string[];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -83,11 +88,17 @@ export function LensItemPage({ item }: { item: LensItem }) {
             </Fact>
           )}
           <Fact label="Maker">{item.maker}</Fact>
-          {item.focalLength && <Fact label="Focal length">{item.focalLength}</Fact>}
-          {item.aperture && <Fact label="Maximum aperture">{item.aperture}</Fact>}
+          {item.focalLength && (
+            <Fact label="Focal length">{item.focalLength}</Fact>
+          )}
+          {item.aperture && (
+            <Fact label="Maximum aperture">{item.aperture}</Fact>
+          )}
           {item.mount && <Fact label="Mount">{item.mount}</Fact>}
           {item.gauge && <Fact label="For">{item.gauge} cameras</Fact>}
-          <Fact label={item.year ? "Introduced" : "Documented as"}>{lensDateLabel(item)}</Fact>
+          <Fact label={item.year ? "Introduced" : "Documented as"}>
+            {lensDateLabel(item)}
+          </Fact>
         </dl>
       </Reveal>
 
@@ -101,7 +112,9 @@ export function LensItemPage({ item }: { item: LensItem }) {
             than pretending the page is incomplete.
           */}
           {item.description ? (
-            <p className="whitespace-pre-line text-lg leading-relaxed">{item.description}</p>
+            <p className="whitespace-pre-line text-lg leading-relaxed">
+              {item.description}
+            </p>
           ) : item.catalogue ? (
             /*
               No description from Michael, but the catalogue says what it
@@ -109,14 +122,16 @@ export function LensItemPage({ item }: { item: LensItem }) {
               Better to lead with the document than with an apology.
             */
             <p className="text-lg leading-relaxed">
-              Offered by the American Bolex Company for {item.catalogue.offeredFor} in its{" "}
-              {item.catalogue.year} catalogue, listed there as &ldquo;
+              Offered by the American Bolex Company for{" "}
+              {item.catalogue.offeredFor} in its {item.catalogue.year}{" "}
+              catalogue, listed there as &ldquo;
               {item.catalogue.asPrinted}&rdquo;
-              {item.catalogue.price ? ` at ${item.catalogue.price}` : ""}. The original site
-              recorded the lens without
-              describing it, so what is known of it is what the catalogue says.{" "}
+              {item.catalogue.price ? ` at ${item.catalogue.price}` : ""}. The
+              original site recorded the lens without describing it, so what is
+              known of it is what the catalogue says.{" "}
               <Link
                 href={`/suggest?page=${encodeURIComponent(`/lenses/${item.slug}`)}`}
+                rel="nofollow"
                 className="text-[var(--accent)] underline underline-offset-4"
               >
                 If you know more, tell us
@@ -132,10 +147,11 @@ export function LensItemPage({ item }: { item: LensItem }) {
               >
                 {item.maker} page
               </Link>{" "}
-              gives its name and the mount it takes, and puts its writing into the account of
-              the company instead. If you know this lens,{" "}
+              gives its name and the mount it takes, and puts its writing into
+              the account of the company instead. If you know this lens,{" "}
               <Link
                 href={`/suggest?page=${encodeURIComponent(`/lenses/${item.slug}`)}`}
+                rel="nofollow"
                 className="text-[var(--accent)] underline underline-offset-4"
               >
                 tell us about it
@@ -158,7 +174,8 @@ export function LensItemPage({ item }: { item: LensItem }) {
                     key={source}
                     className="font-[family-name:var(--font-mono)] text-[0.7rem] leading-relaxed text-[var(--fg-soft)]"
                   >
-                    <span className="text-[var(--accent)]">{n + 1}</span> {source}
+                    <span className="text-[var(--accent)]">{n + 1}</span>{" "}
+                    {source}
                   </li>
                 ))}
               </ol>
@@ -204,12 +221,11 @@ export function LensItemPage({ item }: { item: LensItem }) {
                 >
                   Lenses for 16mm Motion Picture and Television Cameras ↗
                 </a>
-                , read off the page rather than the scan&rsquo;s text, which pairs every figure
-                with the wrong lens.
+                , read off the page rather than the scan&rsquo;s text, which
+                pairs every figure with the wrong lens.
               </p>
             </section>
           )}
-
 
           {item.yearNote && (
             <p className="mt-6 font-[family-name:var(--font-mono)] text-[0.66rem] leading-relaxed text-[var(--fg-soft)]">
@@ -220,10 +236,18 @@ export function LensItemPage({ item }: { item: LensItem }) {
 
         {images.length > 0 && (
           <Reveal>
-            <ImageGallery images={images} caption={item.name} layout="feature" />
+            <ImageGallery
+              images={images}
+              caption={item.name}
+              layout="feature"
+            />
             {photoCredits.length > 0 && (
               <p className="mt-3 font-[family-name:var(--font-mono)] text-[0.62rem] leading-relaxed text-[var(--fg-soft)]">
-                Photographs: <span className="text-[var(--fg)]">{photoCredits.join(", ")}</span>.
+                Photographs:{" "}
+                <span className="text-[var(--fg)]">
+                  {photoCredits.join(", ")}
+                </span>
+                .
               </p>
             )}
           </Reveal>
@@ -245,12 +269,14 @@ export function LensItemPage({ item }: { item: LensItem }) {
               so plainly rather than quietly filed among his.
             */
             <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
-              <span className="text-[var(--fg)]">Added by this archive.</span> The original site
-              never listed this lens. It is here because Paillard&rsquo;s own price list or
-              catalogue names it, prices it and gives its code, and the entry says no more than
-              those documents do.{" "}
+              <span className="text-[var(--fg)]">Added by this archive.</span>{" "}
+              The original site never listed this lens. It is here because
+              Paillard&rsquo;s own price list or catalogue names it, prices it
+              and gives its code, and the entry says no more than those
+              documents do.{" "}
               <Link
                 href={`/suggest?page=${encodeURIComponent(`/lenses/${item.slug}`)}`}
+                rel="nofollow"
                 className="text-[var(--accent)] underline underline-offset-4"
               >
                 If you have one, or know more, tell us
@@ -266,7 +292,8 @@ export function LensItemPage({ item }: { item: LensItem }) {
               >
                 {item.maker} page
               </Link>
-              , which opens with an account of the company and then lists its lenses.{" "}
+              , which opens with an account of the company and then lists its
+              lenses.{" "}
               {item.description
                 ? "The words above are his; this archive has given the lens a page of its own so it can be dated, searched, and found by its code."
                 : "He listed this lens there without describing it, so the words above are not his: they are what the catalogue says, and the page exists so the lens can be dated, searched and linked to."}
@@ -289,6 +316,7 @@ export function LensItemPage({ item }: { item: LensItem }) {
         Something wrong, or something to add?{" "}
         <Link
           href={`/suggest?page=${encodeURIComponent(`/lenses/${item.slug}`)}`}
+          rel="nofollow"
           className="text-[var(--accent)] underline underline-offset-2"
         >
           Tell us
@@ -298,13 +326,21 @@ export function LensItemPage({ item }: { item: LensItem }) {
   );
 }
 
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+function Fact({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
       <dt className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.16em] text-[var(--fg-soft)]">
         {label}
       </dt>
-      <dd className="mt-1 font-[family-name:var(--font-display)] text-lg font-[560]">{children}</dd>
+      <dd className="mt-1 font-[family-name:var(--font-display)] text-lg font-[560]">
+        {children}
+      </dd>
     </div>
   );
 }

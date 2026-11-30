@@ -31,7 +31,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = getRecoveredPage("lenses", slug);
-  if (page) return { title: `${page.title} · Lenses`, description: page.description };
+  if (page)
+    return { title: `${page.title} · Lenses`, description: page.description };
   const item = getLensItem(slug);
   if (item) {
     return {
@@ -55,8 +56,13 @@ export default async function LensPage({ params }: Props) {
   return (
     <article className="pt-14 pb-8 max-w-3xl">
       <Reveal>
-        <nav aria-label="Breadcrumb" className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[var(--fg-soft)]">
-          <Link href="/lenses" className="hover:text-[var(--accent)]">Lenses</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[var(--fg-soft)]"
+        >
+          <Link href="/lenses" className="hover:text-[var(--accent)]">
+            Lenses
+          </Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{page.title}</span>
         </nav>
@@ -69,7 +75,6 @@ export default async function LensPage({ params }: Props) {
         <RecoveredContent blocks={page.blocks} treatment="product" />
       </Reveal>
 
-
       {archiveHref && (
         <Reveal>
           <ArchiveCompare originalHref={archiveHref} title={page.title} />
@@ -78,7 +83,11 @@ export default async function LensPage({ params }: Props) {
 
       <p className="rule mt-12 pt-4 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.16em] text-[var(--fg-soft)]">
         Something wrong, or something to add?{" "}
-        <Link href={`/suggest?page=${encodeURIComponent(`/lenses/${slug}`)}`} className="text-[var(--accent)] underline underline-offset-2">
+        <Link
+          href={`/suggest?page=${encodeURIComponent(`/lenses/${slug}`)}`}
+          rel="nofollow"
+          className="text-[var(--accent)] underline underline-offset-2"
+        >
           Tell us
         </Link>
       </p>

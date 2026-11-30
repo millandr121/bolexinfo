@@ -19,11 +19,16 @@ import { dateLabel, type AccessoryItem } from "@/lib/accessory-items";
  */
 export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
   const archiveHref = originalArchiveHref(item.from.originalPath);
-  const images = item.images.map((i) => ({ src: i.src, alt: i.alt || item.name }));
+  const images = item.images.map((i) => ({
+    src: i.src,
+    alt: i.alt || item.name,
+  }));
   /* Anything this archive went and found says where it came from; a
      photograph recovered from Michael's page carries no credit, because
      the provenance section already credits the whole page to him. */
-  const photoCredits = [...new Set(item.images.map((i) => i.credit).filter(Boolean))] as string[];
+  const photoCredits = [
+    ...new Set(item.images.map((i) => i.credit).filter(Boolean)),
+  ] as string[];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -67,7 +72,9 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
               </span>
             </Fact>
           )}
-          <Fact label={item.year ? "Introduced" : "Documented as"}>{dateLabel(item)}</Fact>
+          <Fact label={item.year ? "Introduced" : "Documented as"}>
+            {dateLabel(item)}
+          </Fact>
           {!item.year && item.decade && (
             <Fact label="Exact year">Not stated</Fact>
           )}
@@ -76,7 +83,9 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
         <Reveal>
-          <p className="whitespace-pre-line text-lg leading-relaxed">{item.description}</p>
+          <p className="whitespace-pre-line text-lg leading-relaxed">
+            {item.description}
+          </p>
 
           {/*
            * His footnotes, carried with the object that cites them rather
@@ -96,13 +105,13 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
                     key={source}
                     className="font-[family-name:var(--font-mono)] text-[0.7rem] leading-relaxed text-[var(--fg-soft)]"
                   >
-                    <span className="text-[var(--accent)]">{n + 1}</span> {source}
+                    <span className="text-[var(--accent)]">{n + 1}</span>{" "}
+                    {source}
                   </li>
                 ))}
               </ol>
             </section>
           )}
-
 
           {item.yearNote && (
             <p className="mt-6 font-[family-name:var(--font-mono)] text-[0.66rem] leading-relaxed text-[var(--fg-soft)]">
@@ -113,10 +122,18 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
 
         {images.length > 0 && (
           <Reveal>
-            <ImageGallery images={images} caption={item.name} layout="feature" />
+            <ImageGallery
+              images={images}
+              caption={item.name}
+              layout="feature"
+            />
             {photoCredits.length > 0 && (
               <p className="mt-3 font-[family-name:var(--font-mono)] text-[0.62rem] leading-relaxed text-[var(--fg-soft)]">
-                Photographs: <span className="text-[var(--fg)]">{photoCredits.join(", ")}</span>.
+                Photographs:{" "}
+                <span className="text-[var(--fg)]">
+                  {photoCredits.join(", ")}
+                </span>
+                .
               </p>
             )}
           </Reveal>
@@ -144,9 +161,9 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
             >
               {item.from.heading ?? "accessories"} page
             </Link>
-            , where it appears alongside the rest of its group. The words above are his; this
-            archive has given the object a page of its own so it can be dated, searched and
-            linked to.
+            , where it appears alongside the rest of its group. The words above
+            are his; this archive has given the object a page of its own so it
+            can be dated, searched and linked to.
           </p>
         </section>
       </Reveal>
@@ -165,6 +182,7 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
         Something wrong, or something to add?{" "}
         <Link
           href={`/suggest?page=${encodeURIComponent(`/accessories/${item.slug}`)}`}
+          rel="nofollow"
           className="text-[var(--accent)] underline underline-offset-2"
         >
           Tell us
@@ -174,13 +192,21 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
   );
 }
 
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+function Fact({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
       <dt className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.16em] text-[var(--fg-soft)]">
         {label}
       </dt>
-      <dd className="mt-1 font-[family-name:var(--font-display)] text-lg font-[560]">{children}</dd>
+      <dd className="mt-1 font-[family-name:var(--font-display)] text-lg font-[560]">
+        {children}
+      </dd>
     </div>
   );
 }
