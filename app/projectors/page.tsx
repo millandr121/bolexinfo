@@ -50,10 +50,6 @@ export default function ProjectorsPage() {
                 </div>
                 <div className="mt-3 sm:mt-0 flex-1">
                   {model.summary && <p className="text-sm leading-relaxed text-[var(--fg-soft)] max-w-xl">{model.summary}</p>}
-                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-[family-name:var(--font-mono)] text-xs text-[var(--fg-soft)]">
-                    {model.specs.length > 0 && <span>{model.specs.length} specifications</span>}
-                    {model.images.length > 0 && <span>{model.images.length} photographs</span>}
-                  </div>
                 </div>
               </Link>
             </Reveal>

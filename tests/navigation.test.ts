@@ -130,7 +130,12 @@ test("an article the archive wrote is not cleaned like a recovered one", async (
       path.join(process.cwd(), "content", "articles", `${article.slug}.md`),
       "utf8",
     );
-    const body = source.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
+    /* Line endings normalised first. Git checks these files out with
+       CRLF on Windows, and `---\r\n` does not match `---\n`, so the
+       frontmatter survives and the first line reads as "---". That is a
+       false alarm about the cleaner eating an article. */
+    const unix = source.replace(/\r\n/g, "\n");
+    const body = unix.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
     const firstLine = body.split("\n").find((l) => l.trim().length > 0)!.trim();
     assert.ok(
       article.body.trim().startsWith(firstLine),
