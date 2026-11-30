@@ -316,6 +316,30 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
     licence: PUBLIC_DOMAIN,
   },
   {
+    slug: "paillard-works-1925",
+    src: "/archival/paillard-works-1925.webp",
+    alt:
+      "An aerial photograph of a Swiss hillside town. A long four-storey " +
+      "factory block stands in the middle with a yard and sheds behind it, " +
+      "terraced workers' houses and kitchen gardens on either side, and a road " +
+      "curving past the front.",
+    title: "The Paillard works at Sainte-Croix from the air",
+    when: "5 November 1925",
+    year: "1930",
+    note:
+      "Five years before the year this entry records, and the works Bolex was " +
+      "about to be absorbed into. The archive's own caption lists what Paillard " +
+      "was making at the time: music boxes, gramophones, typewriters, " +
+      "calculating machines and metronomes. Cine cameras are not on the list. " +
+      "They bought the company that made them.",
+    photographer: "Photographer unrecorded, Luftbild Schweiz",
+    collection: "ETH Library Zurich, Image Archive",
+    reference: "LBS_MH03-0948",
+    source:
+      "https://ba.e-pics.ethz.ch/#main-search-text=Paillard&detail-asset=96df1463-7398-42bd-8ddc-00b5e2ea4fd0",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
     slug: "bol-cinegraphe-patent",
     src: "/archival/bol-cinegraphe-patent.webp",
     alt:

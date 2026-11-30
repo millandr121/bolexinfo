@@ -463,6 +463,12 @@ const BY_YEAR: Record<string, Placement> = {
      document and a crop of a document is a quotation out of context. */
   "1929": { plate: ar("bogopolsky-patent-drawing", BESIDE_R), mode: "beside" },
 
+  /* Bolex becomes part of Paillard, so the slide is Paillard: the
+     works at Sainte-Croix from the air, five years earlier. Full
+     bleed, because an aerial wants the whole screen and the fields
+     at the bottom carry the text. */
+  "1930": { plate: ar("paillard-works-1925", BEHIND_IN), mode: "behind" },
+
   "1939": { plate: ar("paillard-projector-1937", BESIDE_R), mode: "beside" },
   /* The entry is about the American Bolex Company's mail-order
      catalogue, and this is the back of one of them. The front carries
