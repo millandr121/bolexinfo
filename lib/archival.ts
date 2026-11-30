@@ -316,6 +316,32 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
     licence: PUBLIC_DOMAIN,
   },
   {
+    slug: "bogopolsky-patent-drawing",
+    src: "/archival/bogopolsky-patent-drawing.webp",
+    alt:
+      "Two patent drawings of a cine camera, one above the other. The upper one " +
+      "cuts away the film side: two spools in a rounded case, the film threaded " +
+      "past a claw and a gate, every part numbered. The lower one cuts away the " +
+      "other side: a gear train, a governor and a spring motor. Underneath, in " +
+      "ink, Escala variable and the signature Jacques Bogopolsky.",
+    title: "Bogopolsky's drawings of an automatic cine camera",
+    when: "1926",
+    year: "1929",
+    note:
+      "From Spanish patent 104.557, which claims a Swiss priority of 9 October " +
+      "1926. The two cutaways are the two halves of the camera the text " +
+      "describes: a case divided by a central wall, the motor and its gear train " +
+      "sealed on one side and the film on the other, each with its own door. It " +
+      "does not name the Auto Cine, because a patent names nothing; it is " +
+      "Bogopolsky's own drawing of the kind of machine the Auto Cine was, made " +
+      "in the years he was designing it, and the signature at the foot is his.",
+    photographer: "Drawn for Jacques Bogopolsky, Rue du Léopard, Geneva",
+    collection: "Oficina Española de Patentes y Marcas",
+    reference: "ES 104.557 A1",
+    source: "https://consultas2.oepm.es/pdf/ES/0000/000/00/10/45/ES-0104557_A1.pdf",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
     slug: "filmo-75-1928",
     src: "/archival/filmo-75-1928.webp",
     alt:
