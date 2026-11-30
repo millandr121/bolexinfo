@@ -313,3 +313,68 @@ does not place the page under the licence; cropping or retouching one
 does make that image an adaptation. So these are shown unaltered,
 credited to the named photographer and to "ETH Library Zurich, Image
 Archive", with the record signature and a link to the licence.
+
+## Where the photographs actually come from
+
+Written up on 30 November 2026 after a sweep of the places Andrew
+found, because "where do people get old Bolex photos" has a real
+answer and most of it is not reusable.
+
+### Reachable from here, and used
+
+**ETH Library Zurich, Image Archive** (ba.e-pics.ethz.ch). The best
+source this project has. Not simple to search: it is a single-page app
+whose search is a bearer-token API, so it has to be driven from inside
+its own page session rather than with a plain HTTP client. Doing that
+turns up about thirty Paillard and Sainte-Croix records. Most are
+Hans-Peter Bärtschi's 1996 industrial survey, which we already use.
+The find on this sweep was **LBS_MH03-0948**, the works from the air on
+5 November 1925, **public domain**, seventy years older than anything
+else here.
+
+**The Internet Archive.** The pre-1931 trade press: Kodak's and Bell &
+Howell's own advertising and booklets, out of copyright in the United
+States and faithful scans of flat pages, so free of any new claim. Six
+of the chronology's photographs came from there in one evening.
+
+**Oficina Española de Patentes y Marcas.** Bogopolsky filed in Spain
+twice and the office publishes both files as PDFs, drawings included.
+ES 92.533 is the BOL-Cinégraphe, ES 104.557 the automatic camera.
+
+### Reachable, and not usable as they stand
+
+**pathefilm.uk**, **bolexh16user.net**, **vintagebolex.uk**. Rich, and
+exactly the material this archive wants: factory interiors, a portrait
+of Bogopolsky himself. None of them states where a single image came
+from or under what terms. An enthusiast site reusing a photograph
+without provenance does not give us the right to reuse it again, and
+this project's rule is that a credit which cannot be checked is not a
+credit. The way in is to write and ask, not to copy.
+
+### Not reachable from this container
+
+**Science Museum Group** (collection.sciencemuseumgroup.org.uk),
+which holds the Paillard Bolex **H-9** we are missing a photograph of,
+and the Buckingham Movie Museum / John Burgoyne-Johnson collection.
+Their CloudFront serves this container a 403 to curl and to a headless
+browser alike. Their images are CC BY-NC-SA 4.0, which is a licence we
+could work with, so this is worth someone fetching from an ordinary
+connection: object co241086 is the H-9.
+
+### Worth asking, not taking
+
+bolex.com states its historical photographs may not be reproduced
+without written permission, and the notreHistoire records of Bolexes
+being assembled are marked "tous droits réservés". Those are the
+factory shots with cameras in them that everybody wants. The holders
+are approachable: Bolex International, and in Sainte-Croix the CIMA
+and the Musée Baud. See research/outreach.md.
+
+### A citable account, not a photograph
+
+Barbara Turquier, "'Bolex Artists': Bolex Cameras, Amateurism, and New
+York Avant-Garde Film", chapter 11 of an Amsterdam University Press
+open-access volume, DOI 10.5117/9789462983168-13. Scholarly, free to
+read, and good on what the H-16 meant to the American avant-garde.
+Its own figure of an H-16 is credited to the National Media Museum,
+which is the Bradford collection now inside the Science Museum Group.
