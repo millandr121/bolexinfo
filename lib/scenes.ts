@@ -63,6 +63,19 @@ const base = "/sourced/scenes";
 
 export const SCENES: Scene[] = [
   {
+    src: `${base}/ballerina-1955.webp`,
+    alt:
+      "A duotone cover in black and yellow: a ballerina in a tutu on pointe, " +
+      "one arm raised, photographed against a near-black ground. The Bolex " +
+      "Paillard H roundel sits top left, a tilted white card reads \"new… H16 " +
+      "with FILTER SLOT\", and a yellow band across the foot reads " +
+      "CINE-CAMERA H8 - H16.",
+    title: "The H8 and H16 brochure cover",
+    when: "1955",
+    document: "Bolex H Series sales brochure Ha 318, with a 1955 price list in French",
+    doc: "03266",
+  },
+  {
     src: `${base}/catalogue-1946-cover.webp`,
     alt: "A woman behind an H-16 on a wooden tripod against a painted sky, under the word BOLEX and a red oval reading The World's Finest Movie Cameras, 1946 Catalog",
     title: "The cover of the 1946 catalogue",
@@ -452,6 +465,12 @@ const BY_YEAR: Record<string, Placement> = {
   "1953": { plate: sc("catalogue-1952-cover", BESIDE_L), mode: "beside" },
   /* The entry is about dealers and franchises; these are the dealers,
      arriving at Sainte-Croix by coach. */
+  /* The entry is the H-8 and H-16 redesigned around a registration
+     claw; this is Paillard's brochure for those two cameras, with a
+     1955 price list bound into it. Shown whole: it is a tall folded
+     panel and a wide crop would take the dancer's feet off. */
+  "1954": { plate: sc("ballerina-1955", BESIDE_R), mode: "beside" },
+
   "1955": { plate: ar("usine-paillard-visite-2", BEHIND_IN), mode: "behind" },
   /* A tight close-up. It pulls back as it arrives, so the frame opens
      out from the face to the whole photograph. */
