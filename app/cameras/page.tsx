@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { distinctionFor } from "@/lib/distinction";
 import { Reveal } from "@/components/Reveal";
 import { Thumb } from "@/components/Thumb";
 import { thumbnailFor } from "@/lib/thumbnails";
@@ -93,19 +94,17 @@ export default function CamerasPage() {
                         {model.introduced ?? ""}
                       </span>
                     </div>
-                    <p className="mt-2 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--fg-soft)]">
-                      {/*
-                        The empty case used to read "recovered", which is a
-                        claim and not always a true one: a model sourced
-                        since says so instead of borrowing the archive's
-                        word for itself.
-                      */}
-                      {model.specs.length > 0
-                        ? `${model.specs.length} specifications`
-                        : model.recovered
-                          ? "recovered"
-                          : "added since"}
-                    </p>
+                    {/*
+                      What makes this one different, not how many rows
+                      its page holds. See lib/distinction.ts: a model
+                      whose summary only says its own name again gets
+                      no line rather than a filled-in one.
+                    */}
+                    {distinctionFor(model) && (
+                      <p className="mt-2 text-sm leading-snug text-[var(--fg-soft)]">
+                        {distinctionFor(model)}
+                      </p>
+                    )}
                   </div>
                 </Link>
               </Reveal>

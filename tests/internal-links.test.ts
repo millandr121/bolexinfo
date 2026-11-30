@@ -30,6 +30,19 @@ function walk(dir: string): string[] {
   });
 }
 
+/**
+ * A file path as a URL path.
+ *
+ * `path.join` gives "out\\cameras\\150.html" on Windows, and every href
+ * in the built HTML is "/cameras/150". Comparing the two directly means
+ * nothing ever matches: the first person to run this on Windows got all
+ * 638 links of a perfectly healthy site reported as broken. Both sides
+ * of the comparison have to speak the same dialect.
+ */
+function asUrl(file: string): string {
+  return file.split(path.sep).join("/");
+}
+
 test("no internal link points at a page that does not exist", { skip: !fs.existsSync(OUT) }, () => {
   const all = walk(OUT);
   const htmlFiles = all.filter((f) => f.endsWith(".html"));
@@ -39,7 +52,7 @@ test("no internal link points at a page that does not exist", { skip: !fs.exists
      might use. */
   const served = new Set<string>();
   for (const file of all) {
-    const rel = file.slice(OUT.length);
+    const rel = asUrl(file).slice(OUT.length);
     served.add(rel);
     if (rel.endsWith("/index.html")) served.add(rel.slice(0, -"index.html".length).replace(/\/$/, "") || "/");
     if (rel.endsWith(".html")) served.add(rel.slice(0, -".html".length));
@@ -52,7 +65,7 @@ test("no internal link points at a page that does not exist", { skip: !fs.exists
   let checked = 0;
 
   for (const file of htmlFiles) {
-    if (file.slice(OUT.length + 1).startsWith("original/")) continue;
+    if (asUrl(file).slice(OUT.length + 1).startsWith("original/")) continue;
     const html = fs.readFileSync(file, "utf8");
     for (const match of html.matchAll(/href="(\/[^"#?]*)/g)) {
       const raw = match[1];
@@ -60,7 +73,7 @@ test("no internal link points at a page that does not exist", { skip: !fs.exists
       checked++;
       const trimmed = raw.replace(/\/$/, "") || "/";
       if (served.has(raw) || served.has(trimmed) || served.has(`${trimmed}.html`)) continue;
-      if (!broken.has(trimmed)) broken.set(trimmed, file.slice(OUT.length + 1));
+      if (!broken.has(trimmed)) broken.set(trimmed, asUrl(file).slice(OUT.length + 1));
     }
   }
 
