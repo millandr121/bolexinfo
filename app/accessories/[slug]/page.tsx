@@ -37,7 +37,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = getRecoveredPage("accessories", slug);
-  if (page) return { title: `${page.title} · Accessories`, description: page.description };
+  if (page)
+    return {
+      title: `${page.title} · Accessories`,
+      description: page.description,
+    };
   const added = getAddedRecord("accessories", slug);
   if (added) {
     return {
@@ -75,8 +79,13 @@ export default async function AccessoryPage({ params }: Props) {
   return (
     <article className="pt-14 pb-8 max-w-3xl">
       <Reveal>
-        <nav aria-label="Breadcrumb" className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[var(--fg-soft)]">
-          <Link href="/accessories" className="hover:text-[var(--accent)]">Accessories</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[var(--fg-soft)]"
+        >
+          <Link href="/accessories" className="hover:text-[var(--accent)]">
+            Accessories
+          </Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{page.title}</span>
         </nav>
@@ -89,7 +98,6 @@ export default async function AccessoryPage({ params }: Props) {
         <RecoveredContent blocks={page.blocks} treatment="product" />
       </Reveal>
 
-
       {archiveHref && (
         <Reveal>
           <ArchiveCompare originalHref={archiveHref} title={page.title} />
@@ -98,7 +106,11 @@ export default async function AccessoryPage({ params }: Props) {
 
       <p className="rule mt-12 pt-4 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.16em] text-[var(--fg-soft)]">
         Something wrong, or something to add?{" "}
-        <Link href={`/suggest?page=${encodeURIComponent(`/accessories/${slug}`)}`} className="text-[var(--accent)] underline underline-offset-2">
+        <Link
+          href={`/suggest?page=${encodeURIComponent(`/accessories/${slug}`)}`}
+          rel="nofollow"
+          className="text-[var(--accent)] underline underline-offset-2"
+        >
           Tell us
         </Link>
       </p>

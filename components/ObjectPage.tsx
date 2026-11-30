@@ -53,7 +53,11 @@ export function ObjectPage({
   const hasImages = model.images.length > 0;
   /* The right-hand column earns its place if it has either thing to carry. */
   /* Photographers of anything not recovered from the archive. */
-  const credits = [...new Set(model.images.map((i) => i.credit).filter((c): c is string => Boolean(c)))];
+  const credits = [
+    ...new Set(
+      model.images.map((i) => i.credit).filter((c): c is string => Boolean(c)),
+    ),
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -99,7 +103,10 @@ export function ObjectPage({
           <Fact label="Introduced">{model.introduced ?? "Not known"}</Fact>
           {archiveHref && (
             <Fact label="Original archive">
-              <a href={archiveHref} className="text-[var(--accent)] underline underline-offset-4">
+              <a
+                href={archiveHref}
+                className="text-[var(--accent)] underline underline-offset-4"
+              >
                 View preserved page ↗
               </a>
             </Fact>
@@ -126,7 +133,11 @@ export function ObjectPage({
           <Reveal className="order-1 lg:order-2 lg:sticky lg:top-28 lg:self-start">
             {hasImages && (
               <section aria-label="Photographs">
-                <ImageGallery images={model.images} caption={model.name} layout="feature" />
+                <ImageGallery
+                  images={model.images}
+                  caption={model.name}
+                  layout="feature"
+                />
               </section>
             )}
 
@@ -140,20 +151,29 @@ export function ObjectPage({
              * notes to reach it. Up here it is visible from the top and
              * stays in view while the rest of the page scrolls under it.
              */}
-            {model.serialRows.length > 0 ? <SerialRail model={model} /> : <SerialNote model={model} />}
+            {model.serialRows.length > 0 ? (
+              <SerialRail model={model} />
+            ) : (
+              <SerialNote model={model} />
+            )}
           </Reveal>
         }
 
         <div className="order-2 min-w-0 lg:order-1">
           {model.summary && (
             <Reveal delay={0.05}>
-              <p className="max-w-2xl text-lg leading-relaxed">{model.summary}</p>
+              <p className="max-w-2xl text-lg leading-relaxed">
+                {model.summary}
+              </p>
             </Reveal>
           )}
 
           {glance.length > 0 && (
             <Reveal delay={0.08}>
-              <section aria-label="Key specifications" className={model.summary ? "mt-8" : ""}>
+              <section
+                aria-label="Key specifications"
+                className={model.summary ? "mt-8" : ""}
+              >
                 <h2 className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
                   At a glance
                 </h2>
@@ -166,7 +186,9 @@ export function ObjectPage({
                       <dt className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.16em] text-[var(--fg-soft)]">
                         {spec.label}
                       </dt>
-                      <dd className="mt-1 text-sm leading-snug">{spec.value}</dd>
+                      <dd className="mt-1 text-sm leading-snug">
+                        {spec.value}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -226,7 +248,10 @@ export function ObjectPage({
        * short things that belong together. They are one footer now: the same
        * content, one rule, one heading.
        */}
-      <section className="rule mt-14 max-w-3xl pt-4" aria-label="Provenance and corrections">
+      <section
+        className="rule mt-14 max-w-3xl pt-4"
+        aria-label="Provenance and corrections"
+      >
         {archiveHref && (
           <Reveal delay={0.1}>
             <ArchiveCompare originalHref={archiveHref} title={model.name} />
@@ -253,59 +278,60 @@ export function ObjectPage({
           }`}
         >
           <span className="uppercase tracking-[0.18em]">Source: </span>
-        {model.recovered ? (
-          <>
-            Specifications, serial ranges and photographs by{" "}
-            <span className="text-[var(--fg)]">Michael Tisdale</span>.
-          </>
-        ) : (
-          <>
-            <span className="text-[var(--fg)]">Added since.</span> Michael Tisdale never
-            covered this model; it was researched for this edition.
-            {credits.length > 0 && (
-              <>
-                {" "}
-                {/* Not "photographs by": most of these are the
+          {model.recovered ? (
+            <>
+              Specifications, serial ranges and photographs by{" "}
+              <span className="text-[var(--fg)]">Michael Tisdale</span>.
+            </>
+          ) : (
+            <>
+              <span className="text-[var(--fg)]">Added since.</span> Michael
+              Tisdale never covered this model; it was researched for this
+              edition.
+              {credits.length > 0 && (
+                <>
+                  {" "}
+                  {/* Not "photographs by": most of these are the
                     manufacturer's own brochure figures, and a document
                     does not take a photograph. */}
-                Photographs:{" "}
-                <span className="text-[var(--fg)]">{credits.join(", ")}</span>.
-              </>
-            )}
-
-            {/*
-             * The sources, actually listed. A page that says it was
-             * researched and then names nothing is asking to be taken on
-             * trust, which is the opposite of the point.
-             */}
-            {model.sources && model.sources.length > 0 && (
-              <ul className="mt-3 space-y-1.5">
-                {model.sources.map((s) => (
-                  <li key={s.title} className="flex gap-2">
-                    <span aria-hidden="true" className="text-[var(--accent)]">
-                      ·
-                    </span>
-                    <span>
-                      {s.url ? (
-                        <a
-                          href={s.url}
-                          target="_blank"
-                          rel="noreferrer nofollow"
-                          className="text-[var(--fg)] underline underline-offset-2 hover:text-[var(--accent)]"
-                        >
-                          {s.title}
-                        </a>
-                      ) : (
-                        <span className="text-[var(--fg)]">{s.title}</span>
-                      )}
-                      {s.note ? `: ${s.note}` : ""}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </>
-        )}
+                  Photographs:{" "}
+                  <span className="text-[var(--fg)]">{credits.join(", ")}</span>
+                  .
+                </>
+              )}
+              {/*
+               * The sources, actually listed. A page that says it was
+               * researched and then names nothing is asking to be taken on
+               * trust, which is the opposite of the point.
+               */}
+              {model.sources && model.sources.length > 0 && (
+                <ul className="mt-3 space-y-1.5">
+                  {model.sources.map((s) => (
+                    <li key={s.title} className="flex gap-2">
+                      <span aria-hidden="true" className="text-[var(--accent)]">
+                        ·
+                      </span>
+                      <span>
+                        {s.url ? (
+                          <a
+                            href={s.url}
+                            target="_blank"
+                            rel="noreferrer nofollow"
+                            className="text-[var(--fg)] underline underline-offset-2 hover:text-[var(--accent)]"
+                          >
+                            {s.title}
+                          </a>
+                        ) : (
+                          <span className="text-[var(--fg)]">{s.title}</span>
+                        )}
+                        {s.note ? `: ${s.note}` : ""}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
         </p>
 
         {/*
@@ -334,6 +360,7 @@ export function ObjectPage({
           Something wrong, or something to add?{" "}
           <Link
             href={`/suggest?page=${encodeURIComponent(`${section.href}/${model.slug}`)}`}
+            rel="nofollow"
             className="text-[var(--accent)] underline underline-offset-2"
           >
             Tell us
@@ -355,15 +382,26 @@ export function ObjectPage({
         />
       )}
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </article>
   );
 }
 
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+function Fact({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
-      <dt className="text-[0.62rem] uppercase tracking-[0.2em] text-[var(--fg-soft)]">{label}</dt>
+      <dt className="text-[0.62rem] uppercase tracking-[0.2em] text-[var(--fg-soft)]">
+        {label}
+      </dt>
       <dd className="mt-0.5">{children}</dd>
     </div>
   );
@@ -391,20 +429,24 @@ function SerialNote({ model }: { model: ModelRecord }) {
 
   const body = superEight ? (
     <>
-      Bolex published no serial table for the Super 8 cameras and projectors. The
-      September 1977 bulletin numbers the Swiss-built H, B, C, D and L machines only,
-      and these were built by Eumig and by Chinon.
+      Bolex published no serial table for the Super 8 cameras and projectors.
+      The September 1977 bulletin numbers the Swiss-built H, B, C, D and L
+      machines only, and these were built by Eumig and by Chinon.
     </>
   ) : beforeTheTable ? (
     <>
-      The September 1977 bulletin opens its table at 7510 in 1936, so this one is
-      older than the record. Nothing the archive holds dates it by its number.
+      The September 1977 bulletin opens its table at 7510 in 1936, so this one
+      is older than the record. Nothing the archive holds dates it by its
+      number.
     </>
   ) : (
     <>
-      No table of its own. The September 1977 bulletin numbers the H, B, C, D and L
-      cameras in one series, so a number from this one can still be dated.{" "}
-      <Link href="/serials" className="text-[var(--accent)] underline underline-offset-2">
+      No table of its own. The September 1977 bulletin numbers the H, B, C, D
+      and L cameras in one series, so a number from this one can still be dated.{" "}
+      <Link
+        href="/serials"
+        className="text-[var(--accent)] underline underline-offset-2"
+      >
         Look up a serial
       </Link>
     </>
@@ -418,7 +460,9 @@ function SerialNote({ model }: { model: ModelRecord }) {
       <h2 className="border-b border-[var(--line)] bg-[var(--bg-raised)] px-3 py-2 font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.18em] text-[var(--accent)]">
         Serial numbers
       </h2>
-      <p className="px-3 py-2.5 text-[0.65rem] leading-relaxed text-[var(--fg-soft)]">{body}</p>
+      <p className="px-3 py-2.5 text-[0.65rem] leading-relaxed text-[var(--fg-soft)]">
+        {body}
+      </p>
     </section>
   );
 }
@@ -452,10 +496,13 @@ function SerialRail({ model }: { model: ModelRecord }) {
             className="flex items-baseline justify-between gap-3 border-b border-[var(--line)] px-3 py-1.5 last:border-0"
           >
             <dt className="tabular-nums">
-              {r.from?.toLocaleString() ?? "???"} – {r.to?.toLocaleString() ?? "???"}
+              {r.from?.toLocaleString() ?? "???"} –{" "}
+              {r.to?.toLocaleString() ?? "???"}
             </dt>
             <dd className="shrink-0 tabular-nums text-[var(--fg-soft)]">
-              {r.yearFrom === r.yearTo ? r.yearFrom : `${r.yearFrom}–${r.yearTo}`}
+              {r.yearFrom === r.yearTo
+                ? r.yearFrom
+                : `${r.yearFrom}–${r.yearTo}`}
             </dd>
           </div>
         ))}
@@ -463,7 +510,10 @@ function SerialRail({ model }: { model: ModelRecord }) {
 
       <p className="border-t border-[var(--line)] px-3 py-2 text-[0.65rem] leading-relaxed text-[var(--fg-soft)]">
         Bolex International S.A. bulletin, September 1977.{" "}
-        <Link href="/serials" className="text-[var(--accent)] underline underline-offset-2">
+        <Link
+          href="/serials"
+          className="text-[var(--accent)] underline underline-offset-2"
+        >
           Look up a serial
         </Link>
       </p>
