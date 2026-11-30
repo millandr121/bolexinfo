@@ -70,6 +70,39 @@ material it did not create:
 
 ## Notable documents
 
+### The factory service manuals, on archive.org
+
+Found 30 November 2026 and now hosted, which closes the "repair manuals
+to host" line that had been on the roadmap since the beginning.
+
+- **`archive.org/details/bolex_service_manual_1961`** — Paillard S.A.,
+  Sainte-Croix. *Pièces de rechange et instructions techniques*, 290
+  pages, trilingual, H16 from serial 100401 and H8 from 97801. Parts
+  drawn in disassembly order with the symbol and number to order each
+  one by, a trouble shooting table (defect against cause and remedy,
+  including the pressure-pad figure of 90 ±10 grams), obligatory
+  improvements, camera-to-camera conversions, and the gear train drawn
+  out. The binder is a 1961 edition updated in service: sheets inside
+  it are dated into 1963.
+- **`archive.org/details/bolex_service_manual_1971`** — Bolex
+  International S.A. 118 pages, H16M, RX, SB, SBM and the EBM.
+
+Both were scanned by a private contributor and have been public since
+2022. **Take the `_text.pdf` derivative, not the plain scan**: it is
+half the size, its image layer is 264 ppi against the scan's 150, and
+it carries the OCR as a real text layer so the PDF is searchable. The
+plain scan has no text layer at all, and `_djvu.txt` is a separate
+file.
+
+Neither carries a licence statement, and both print a line saying they
+are lent to the service department and must not be handed to third
+parties. Paillard's camera business is gone; Bolex International S.A.
+still exists in Sainte-Croix. So this is published knowingly rather
+than innocently, the reasoning is on the page itself, and it comes
+down if the holder asks.
+
+### Pacific Rim
+
 **All 75 Bolex PDFs on Pacific Rim were downloaded and catalogued on 25
 November 2026. The full list, what each one is, which are mined and
 which are not, is in findings/pacific-rim-sweep.md.** That file also
@@ -143,7 +176,31 @@ Picked out of the Pacific Rim list because they close a known gap:
   - `rl/04932` (Feb 1972, 16mm) replaces one dated **July 1971**.
   - `rl/04942` (Feb 1972, Super 8) replaces one dated **June 1971**.
   The 1971 pair would be the earliest pricing the archive could hold for
-  the EBM and the Super 8 line. Worth watching for.
+  the EBM and the Super 8 line.
+
+  **Two of the three are for sale, 30 November 2026.** Not in Pacific
+  Rim's free reference library, which is why four sweeps of it never
+  found them, but in their shop catalogue at
+  `pacificrimcamera.com/catalog/ae11.htm`, as physical paper:
+
+  | Item | What | Condition | Price |
+  | --- | --- | --- | --- |
+  | 83708 | Bolex price list, **Feb 1969** | EX | $10.00 |
+  | 83709 | Bolex price list, **July 1971** | EX | $10.00 |
+  | 78425 | Bolex price list, **July 1971** | EX+ | $10.00 |
+  | 135524 | Bolex price list, **June 1969**, 8 pages | EX | $15.00 |
+
+  June 1969 is new information: no document the archive holds names it,
+  so it was not on the missing list at all and there may be others like
+  it. Eight pages makes it a substantial one.
+
+  **June 1971, Super 8, is not there.** The nearest thing they sell is
+  an undated eight-panel Super 8 fold-out, which is a sales brochure.
+  That one stays a watching brief.
+
+  Buying and scanning the three would cost $35 and would give the
+  archive the earliest pricing it could hold for the EBM, and a 1969
+  pair either side of a year it currently has nothing for.
 - **The Feb 1970 list keys every row to the Bolex Reporter Product
   Buying Guide**, by page number. Pacific Rim holds Bolex Reporter
   issues 1967 to 1972 in its Misc section. That guide is therefore a

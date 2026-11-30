@@ -13,6 +13,47 @@ import { BrowseCarousel } from "@/components/BrowseCarousel";
 import type { BrowseSection } from "@/lib/browse";
 
 /**
+ * The sources behind an entry, listed rather than alluded to.
+ *
+ * Shared by both of the places that need it: a model the archive added from
+ * scratch, and a model of Michael's whose description was written here. A
+ * page that says it was researched and then names nothing is asking to be
+ * taken on trust, which is the opposite of the point.
+ */
+function SourceList({
+  sources,
+}: {
+  sources: NonNullable<ModelRecord["sources"]>;
+}) {
+  return (
+    <ul className="mt-3 space-y-1.5">
+      {sources.map((s) => (
+        <li key={s.title} className="flex gap-2">
+          <span aria-hidden="true" className="text-[var(--accent)]">
+            ·
+          </span>
+          <span>
+            {s.url ? (
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noreferrer nofollow"
+                className="text-[var(--fg)] underline underline-offset-2 hover:text-[var(--accent)]"
+              >
+                {s.title}
+              </a>
+            ) : (
+              <span className="text-[var(--fg)]">{s.title}</span>
+            )}
+            {s.note ? `: ${s.note}` : ""}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
  * The object page: one shared layout for every catalogued piece of hardware.
  *
  * Cameras and projectors previously had near-identical copies of this page
@@ -259,13 +300,21 @@ export function ObjectPage({
         )}
 
         {/*
-         * Two notes, because there are two kinds of page.
+         * Three notes, because there are three kinds of page.
          *
          * Most of this is Michael Tisdale's own research and is credited to
          * him. A few models he never covered were researched and added since,
          * and must not borrow his authority by implying otherwise. Getting
          * that wrong would be the quietest and worst failure this site could
          * have.
+         *
+         * The third kind is the one that caught this out: a page Michael did
+         * make, whose specifications and photographs are his, but which had
+         * no prose at all until some was written for this edition out of
+         * other people's sources. The Auto Cine A and B are both like that.
+         * Crediting the whole page to him would put somebody else's claim
+         * about who built those cameras into his mouth, so a recovered page
+         * that carries sources now names them too.
          *
          * What is deliberately absent is the machinery: which Wayback capture
          * a page came from, and when. That is real and worth keeping, but it
@@ -282,6 +331,14 @@ export function ObjectPage({
             <>
               Specifications, serial ranges and photographs by{" "}
               <span className="text-[var(--fg)]">Michael Tisdale</span>.
+              {model.sources && model.sources.length > 0 && (
+                <>
+                  {" "}
+                  He left this page without a description, so the text above
+                  was written for this edition from these:
+                  <SourceList sources={model.sources} />
+                </>
+              )}
             </>
           ) : (
             <>
@@ -305,30 +362,7 @@ export function ObjectPage({
                * trust, which is the opposite of the point.
                */}
               {model.sources && model.sources.length > 0 && (
-                <ul className="mt-3 space-y-1.5">
-                  {model.sources.map((s) => (
-                    <li key={s.title} className="flex gap-2">
-                      <span aria-hidden="true" className="text-[var(--accent)]">
-                        ·
-                      </span>
-                      <span>
-                        {s.url ? (
-                          <a
-                            href={s.url}
-                            target="_blank"
-                            rel="noreferrer nofollow"
-                            className="text-[var(--fg)] underline underline-offset-2 hover:text-[var(--accent)]"
-                          >
-                            {s.title}
-                          </a>
-                        ) : (
-                          <span className="text-[var(--fg)]">{s.title}</span>
-                        )}
-                        {s.note ? `: ${s.note}` : ""}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <SourceList sources={model.sources} />
               )}
             </>
           )}

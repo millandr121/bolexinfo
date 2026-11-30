@@ -143,10 +143,19 @@ Carried over, not forgotten:
 - **H-9 photographs.** Catawiki is unreadable to automation and the page
   offered held no Bolex at all. Lot images sit on `assets.catawiki.com` and
   are directly fetchable — but a photographer's name on a listing is not a
-  licence. Clean route is a short message to the seller.
+  licence. Clean route is a short message to the seller. **Better route
+  found 2026-11-30:** the Science Museum Group holds an H-9 as object
+  co241086 under CC BY-NC-SA, which this site can use. Their server
+  403s this container and opens normally from a home connection, so it
+  is a step in `run-at-home.md` rather than a dead end.
 - **Edwin Molenaar** — H16 non-reflex photograph via Instagram, credited to
   him. Recorded as a lead; same permission question, same clean route.
-- Repair manuals to be hosted (decided; none ingested yet)
+- ~~Repair manuals to be hosted~~ — **done 2026-11-30.** The two factory
+  binders, Paillard's 1961 for the H8 and H16 and Bolex International's
+  1971 for the later H16s and the EBM, are hosted on `/manuals` beside
+  the technical bulletins, searchable, 408 pages between them. Where
+  they came from and the copyright position are in `sources.md` and on
+  the page itself.
 - ~~192 dead-end article/ephemera pages~~ — stale, see below
 
 ## "192 dead-end pages": stale, and now checked continuously

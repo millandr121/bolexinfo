@@ -24,6 +24,89 @@
  * carried is kept alongside so nothing is lost by it. Credit for the
  * scanning is theirs and is on the page.
  */
+/**
+ * The factory service manuals, which are a different thing entirely.
+ *
+ * A technical bulletin told a salesman what the camera does. These told a
+ * service department how to take one apart and put it back together: every
+ * part drawn in the order it comes off, every part numbered so it could be
+ * ordered, the torques and clearances, and a troubleshooting table that
+ * answers "film loosing speed" with a list ending in the pressure-pad
+ * figure of 90 ±10 grams.
+ *
+ * Both say on their introduction page that they are lent to the service
+ * department and "must by no means be handed over to third parties". That
+ * was a reasonable thing for a manufacturer to ask of its dealers in 1961.
+ * It stopped being enforceable long before the last of those dealers shut,
+ * and the cameras have comfortably outlived the service network that was
+ * supposed to keep them running, so the people who need these documents now
+ * are exactly the third parties they were withheld from. That is the whole
+ * argument for publishing them, and it is worth stating rather than
+ * assuming.
+ *
+ * On copyright, plainly: Paillard S.A.'s camera business is long gone, but
+ * Bolex International S.A. still exists in Sainte-Croix, so the 1971 binder
+ * is not an orphan work and nobody here has asked anyone's permission. The
+ * copies came from archive.org, where they have sat publicly since 2022.
+ * If the holder of either one wants it taken down, it comes down.
+ */
+export interface ServiceManual {
+  /** The anchor, and the filename under /manuals/. */
+  id: string;
+  /** The issuing company, as the cover prints it. */
+  issuer: string;
+  /** "Edition 1961", as printed. */
+  year: number;
+  /** The cameras it covers, from the cover and the sheets themselves. */
+  covers: string;
+  /** The serial numbers it starts at, where the cover gives them. */
+  from?: string;
+  pages: number;
+  bytes: number;
+  /** What is in it, for somebody deciding whether to spend the download. */
+  contents: readonly string[];
+  /** The archive.org item the scan came from. */
+  source: string;
+}
+
+export const SERVICE_MANUALS: readonly ServiceManual[] = [
+  {
+    id: "service-1961",
+    issuer: "Paillard S.A., Sainte-Croix",
+    year: 1961,
+    covers: "H8, H8S, H8RX, H16, H16S, H16T, H16M, H16M5, H16RX, H16RXOV",
+    from: "serial 100401 on the H16 and 97801 on the H8",
+    pages: 290,
+    bytes: 11684108,
+    contents: [
+      "Illustrated parts tables, drawn in the order of disassembly, every part carrying the symbol and number to order it by",
+      "Trouble shooting: defect against cause and remedy, from film losing speed to breathing in the gate",
+      "Obligatory improvements, and the conversions one camera could be taken through to become another",
+      "Gear ratios, with the train drawn out",
+    ],
+    source: "https://archive.org/details/bolex_service_manual_1961",
+  },
+  {
+    id: "service-1971",
+    issuer: "Bolex International S.A., Sainte-Croix",
+    year: 1971,
+    covers: "H16M, H16RX, H16SB, H16SBM, H16EBM",
+    from: "serial 251501 on the H16M, RX and SB, and 300401 on the EBM",
+    pages: 118,
+    bytes: 5709164,
+    contents: [
+      "Spare parts sheets and technical instructions for the later H16s, the electric EBM among them",
+      "The filing system the binder was kept by, which is how to tell a superseded sheet from a current one",
+      "Modification sheets, each tied to the serial number the change came in at",
+    ],
+    source: "https://archive.org/details/bolex_service_manual_1971",
+  },
+];
+
+export function serviceManualHref(manual: ServiceManual): string {
+  return `/manuals/${manual.id}.pdf`;
+}
+
 export interface Manual {
   /** Pacific Rim's own file number, kept as the filename and the anchor. */
   id: string;
@@ -184,6 +267,6 @@ export function manualHref(manual: Manual): string {
 }
 
 /** "0.4 MB", for a download link that says what it will cost someone. */
-export function manualSize(manual: Manual): string {
+export function manualSize(manual: { bytes: number }): string {
   return `${(manual.bytes / 1_000_000).toFixed(1)} MB`;
 }
