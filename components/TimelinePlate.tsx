@@ -90,7 +90,7 @@ export function TimelinePlate({
   return (
     <section
       data-beat
-      className="plate"
+      className="cinema-plate"
       data-kind={plate.kind}
       data-motion={plate.motion}
       data-side={plate.side}

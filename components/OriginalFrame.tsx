@@ -1,3 +1,4 @@
+import { OriginalCanvas } from "./OriginalCanvas";
 import { ViewToggle } from "./ViewToggle";
 
 /** The old site's own front page. */
@@ -46,21 +47,16 @@ export function OriginalFrame({ lazy = false }: { lazy?: boolean }) {
       </div>
 
       {/*
-       * `sandbox` without `allow-scripts` keeps the period page quiet — the
-       * dead AddThis and eBay widgets it still calls cannot run — while links
-       * inside the frame continue to navigate the frame itself.
-       *
-       * `lazy` matters on the homepage, where this markup is served to every
-       * visitor but hidden by CSS for those reading the modern edition. A
-       * lazily loaded frame that is never near the viewport is never fetched,
-       * so phone visitors do not pay for a site they were not shown.
+       * The frame itself is in OriginalCanvas, which scales it to fit a
+       * narrow screen. The pages were built at a flat 760 pixels and have
+       * no media queries, so on a phone the right-hand half of every one
+       * of them is off the edge; the scaling happens out here because the
+       * pages themselves must not be touched.
        */}
-      <iframe
+      <OriginalCanvas
         src={ORIGINAL_ENTRY}
         title="The preserved BolexCollector.com"
-        className="min-h-0 w-full flex-1 bg-white"
-        sandbox="allow-same-origin"
-        {...(lazy ? { loading: "lazy" as const } : {})}
+        lazy={lazy}
       />
     </div>
   );
