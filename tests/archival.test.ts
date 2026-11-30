@@ -254,3 +254,44 @@ test("nothing is used from a source that forbids it", () => {
     );
   }
 });
+
+/*
+ * The photographs page is unlinked from the menu, and the route must
+ * survive that.
+ *
+ * Nine pictures, most of them period trade press for competitors rather
+ * than Bolex, is not something to send a reader to from a menu item
+ * reading "Archive photographs". They earn their place on the timeline and
+ * nowhere else, so the nav entry came out on 30 November 2026.
+ *
+ * What cannot come out is the page. Every plate on the timeline links its
+ * credit to /photographs#slug, and that anchor is where the licence, the
+ * collection and the reference are. Two of these photographs are CC
+ * BY-NC-ND and require precisely that attribution. Deleting the page, or
+ * dropping an anchor from it, would break a licence silently: the timeline
+ * would still render, the credit would still read correctly, and the link
+ * under it would go nowhere.
+ */
+test("the photographs page is not in the navigation", () => {
+  const nav = fs.readFileSync("lib/navigation.ts", "utf8");
+  const entries = [...nav.matchAll(/href:\s*"([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(entries.length > 10, "expected to find the nav entries");
+  assert.ok(
+    !entries.includes("/photographs"),
+    'the photographs page is deliberately unlinked: see "The photographs page is unlinked on purpose" in research/sources.md before putting it back',
+  );
+});
+
+test(
+  "every photograph still has an anchor to be credited at",
+  { skip: !fs.existsSync("out/photographs.html") },
+  () => {
+    const html = fs.readFileSync("out/photographs.html", "utf8");
+    for (const p of ARCHIVAL_PHOTOGRAPHS) {
+      assert.ok(
+        html.includes(`id="${p.slug}"`),
+        `${p.slug} has no anchor on the photographs page, so the credit link on its timeline plate goes nowhere`,
+      );
+    }
+  },
+);

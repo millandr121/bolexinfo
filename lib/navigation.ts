@@ -52,7 +52,25 @@ export const NAVIGATION: readonly NavEntry[] = [
       { href: "/ephemera", label: "Ephemera" },
       { href: "/manuals", label: "Manuals" },
       { href: "/prices", label: "Prices" },
-      { href: "/photographs", label: "Archive photographs" },
+      /*
+       * "Archive photographs" was here and has been taken out of the menu.
+       *
+       * The page holds nine outside photographs, and most of what it holds
+       * is period trade press rather than Bolex: a Bell & Howell Filmo
+       * booklet cover, a Ciné-Kodak advertisement, a Victor Animatograph
+       * one. Each earns its place on the timeline, where it illustrates the
+       * year a competitor did something that mattered to Bolex. None of
+       * them is what somebody clicking "Archive photographs" on a Bolex
+       * site expects to find, and nine pictures is not a gallery.
+       *
+       * The route itself stays and must: every plate on the timeline links
+       * its credit to /photographs#slug, which is where the licence, the
+       * collection and the reference live, and two of those licences
+       * require exactly that. So the page is unlinked from the menu, not
+       * removed. If Bolex International ever grants permission for their
+       * own historical photographs, there would be a gallery worth the menu
+       * item and this goes back.
+       */
       { href: "/timeline", label: "Timeline" },
       { href: "/glossary", label: "Glossary" },
       { href: "/links", label: "Links" },
