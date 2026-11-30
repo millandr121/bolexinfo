@@ -60,7 +60,59 @@ passages that have just gained one.
 
 ---
 
-## 2. Nothing else, yet
+## 2. The H-9 photograph, from the Science Museum
+
+**Why it cannot be done from the session:** the Science Museum Group's
+collection site sits behind a CloudFront rule that answers this
+container 403 to every request, curl and headless browser alike. From
+an ordinary home connection it opens normally.
+
+They hold a Paillard Bolex H-9 as object **co241086**:
+
+<https://collection.sciencemuseumgroup.org.uk/objects/co241086/>
+
+Their images are published under **CC BY-NC-SA 4.0**, which this site
+can use: non-commercial, credit given, same licence passed on. That is
+already how several photographs here are handled, so nothing new has to
+be decided, and `lib/archival.ts` has the shape to copy.
+
+What is needed, and it is three minutes of work:
+
+1. Open the page and download the largest image offered.
+2. Copy, from the page itself rather than from memory, the object
+   number, the credit line exactly as they word it, the licence as
+   stated, and any date or maker detail on the record.
+3. Drop the file somewhere in the repository and paste the credit into
+   the conversation. The entry, the resizing and the credit block get
+   written from there.
+
+The H-9 is the last 16mm-era camera in the catalogue with no picture at
+all, and it is the one people ask about, so it is worth the three
+minutes.
+
+## 3. Three price lists that can simply be bought
+
+Not a technical blocker, a shopping list. Pacific Rim's **shop**
+catalogue, which is a different thing from the reference library the
+archive has swept four times, sells the paper itself:
+
+<https://www.pacificrimcamera.com/catalog/ae11.htm>
+
+| Item | What | Price |
+| --- | --- | --- |
+| 83708 | Bolex price list, February 1969 | $10.00 |
+| 78425 | Bolex price list, July 1971 (the better copy of two) | $10.00 |
+| 135524 | Bolex price list, June 1969, eight pages | $15.00 |
+
+That is $35 and it closes two of the three known gaps, plus one nobody
+knew existed. A phone photograph of each page, flat and in daylight, is
+enough: these are typewritten price columns, not halftones, and the
+figures are what matter.
+
+The one that is still missing after that is **June 1971, Super 8**,
+which they do not have. It stays a watching brief.
+
+## 4. Nothing else, yet
 
 Everything else the site needs can be done from the session. This file
 is here so that when something cannot be, it does not get lost in a

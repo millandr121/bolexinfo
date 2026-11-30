@@ -50,7 +50,7 @@ export const NAVIGATION: readonly NavEntry[] = [
       { href: "/technicians", label: "Repair & service" },
       { href: "/articles", label: "Articles" },
       { href: "/ephemera", label: "Ephemera" },
-      { href: "/manuals", label: "Technical bulletins" },
+      { href: "/manuals", label: "Manuals" },
       { href: "/prices", label: "Prices" },
       { href: "/photographs", label: "Archive photographs" },
       { href: "/timeline", label: "Timeline" },

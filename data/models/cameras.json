@@ -3,66 +3,444 @@
   "provenance": "Specifications, serial ranges and photographs from Michael Tisdale's BolexCollector.com, with additions credited where they appear.",
   "models": [
     {
+      "slug": "150",
+      "name": "150 Super",
+      "format": "Super 8",
+      "introduced": 1967,
+      "originalPath": "/cameras/150.html",
+      "summary": "The first Bolex Super 8 model. Unconventional design with a built-in lens, bright reflex viewfinder, and a film chamber located on top of the camera body.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "155",
+      "name": "155 Macrozoom",
+      "format": "Super 8",
+      "introduced": 1968,
+      "originalPath": "/cameras/155.html",
+      "summary": "Improved on the 150 Super. The Macrozoom lens focuses as close as one inch; the viewing system features a coincident-image rangefinder.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "160",
+      "name": "160 Macrozoom",
+      "format": "Super 8",
+      "introduced": 1970,
+      "originalPath": "/cameras/160.html",
+      "summary": "Introduced in 1970, the latest model in the Macrozoom series.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "16pro",
+      "name": "16 Pro",
+      "format": "16mm",
+      "introduced": 1966,
+      "summary": "Professional 16mm camera with a built-in three-phase Vario-Synchro motor, 132° mirror shutter and a 400ft coaxial two-chamber magazine that threads itself in under four seconds. Sold in single and double system sound versions, each at 16–50 f.p.s. or, as the 16 Pro 100, 16–100 f.p.s. Still being marketed in July 1970; gone from Paillard's US 16mm price list by February 1972.",
+      "recovery": "pending",
+      "images": [
+        {
+          "src": "/sourced/cameras/16pro/16pro100-left-profile.webp",
+          "alt": "Bolex 16 Pro 100 from the left, eyecup fitted and the body plate legible",
+          "credit": "Cesar Ballesteros Dominguez"
+        },
+        {
+          "src": "/sourced/cameras/16pro/16pro100-three-quarter-left.webp",
+          "alt": "Bolex 16 Pro 100 from three-quarters left, lens cap and eyecup detached",
+          "credit": "Cesar Ballesteros Dominguez"
+        },
+        {
+          "src": "/sourced/cameras/16pro/16pro100-right-profile.webp",
+          "alt": "Bolex 16 Pro 100 from the right, magazine and matte box fitted",
+          "credit": "Cesar Ballesteros Dominguez"
+        },
+        {
+          "src": "/sourced/cameras/16pro/16pro100-three-quarter-right.webp",
+          "alt": "Bolex 16 Pro 100 from three-quarters right, eyecup detached",
+          "credit": "Cesar Ballesteros Dominguez"
+        },
+        {
+          "src": "/sourced/cameras/16pro/16pro100-front-lens-cap.webp",
+          "alt": "Bolex 16 Pro 100 from the front, lens cap reading 16 PRO 100",
+          "credit": "Cesar Ballesteros Dominguez"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Bolex 16 Pro sales brochure, Paillard Inc.",
+          "url": "https://www.pacificrimcamera.com/rl/00936/00936.pdf",
+          "note": "the manufacturer's own; every specification here comes from it. Dating code 7/70"
+        },
+        {
+          "title": "Bolex 16mm confidential price list, February 1972",
+          "url": "https://www.pacificrimcamera.com/rl/04932/04932.pdf",
+          "note": "lists the H-16 EBM, spring-wound and Rex-5 but not the 16 Pro, so it had left the US list by then"
+        },
+        {
+          "title": "Introduction date, c. 1966",
+          "note": "secondary and not confirmed here: accounts place it against the Arriflex 16 BL. No primary source for the year has been found"
+        }
+      ]
+    },
+    {
+      "slug": "233-compact",
+      "name": "233 Compact",
+      "format": "Super 8",
+      "introduced": null,
+      "summary": "The pocket one, sold on its size and nothing else. An inch and three quarters thick and three inches high, 21 ounces, small enough for a jacket pocket or a glove compartment. A 9 to 30mm zoom, automatic electric eye exposure, a bright finder, and focusing from four feet to infinity. The brochure's own pitch is that it is the camera you will actually have with you, and that if Ian Fleming were alive he would have given one to Bond. Also sold as the 233S Compact. $120.00 in February 1972, the cheapest camera on the list.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex Super 8 range brochure, \"From the people who build the best\"",
+          "url": "https://www.pacificrimcamera.com/rl/02675/02675.pdf",
+          "note": "Bolex's own brochure, a page to each camera, covering the 280, 160, 155 and 233 Compact and the 18-9 DUO and Multimatic projectors. Undated. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Bolex Reporter, Super 8 range feature",
+          "url": "https://www.pacificrimcamera.com/rl/02670/02670.pdf",
+          "note": "Paillard's own magazine, running through the Super 8 line with a paragraph each. Where it and the range brochure overlap they agree. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Bolex Super 8mm Confidential Price List, 23 February 1972",
+          "url": "https://www.pacificrimcamera.com/rl/04942/04942.pdf",
+          "note": "Paillard's dealer list, one Suggested Retail column. The bracketed figure beside each row is the dealer's cost, not a product code. Read off the rendered page."
+        }
+      ],
+      "images": [
+        {
+          "src": "/sourced/cameras/233-compact/233-compact.webp",
+          "alt": "Bolex 233 Compact from three-quarters front, the nameplate reading BOLEX 233 COMPACT",
+          "credit": "Bolex Super 8 movie cameras and projectors brochure, Bolex International S.A."
+        }
+      ]
+    },
+    {
+      "slug": "250",
+      "name": "250",
+      "format": "Super 8",
+      "introduced": null,
+      "summary": "The economical one, and Bolex says so outright: the same ruggedness as the advanced cameras with the accent on price. A 5 to 1 zoom, exposure fully automatic, power zoom, and a bright finder. Film speed sets itself from the cartridge, ASA 25 to 160, which at the time meant Kodachrome or the new Ektachrome 160 for filming indoors without lights. $229.50 in February 1972.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex Reporter, Super 8 range feature",
+          "url": "https://www.pacificrimcamera.com/rl/02670/02670.pdf",
+          "note": "Paillard's own magazine, running through the Super 8 line with a paragraph each. Where it and the range brochure overlap they agree. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Bolex Super 8mm Confidential Price List, 23 February 1972",
+          "url": "https://www.pacificrimcamera.com/rl/04942/04942.pdf",
+          "note": "Paillard's dealer list, one Suggested Retail column. The bracketed figure beside each row is the dealer's cost, not a product code. Read off the rendered page."
+        }
+      ]
+    },
+    {
+      "slug": "280",
+      "name": "280 Macrozoom",
+      "format": "Super 8",
+      "introduced": null,
+      "summary": "The top of the silent Super 8 range before the 680, and the camera the brochure calls brand new. An 8 to 1 zoom, 7mm wide angle to 56mm telephoto, with the macro focusing Bolex had pioneered: from infinity down to the front element of the lens, no attachment and no trick to it, with power focusing in the macro range. Macro work is done at the wide end, which is where a camera held in the hands is steadiest. Two-speed power zoom, viewing, focusing and metering all through the lens, single frame, a dioptre eyepiece, and a manual override for snow, bright beaches and reflections. $349.50 in February 1972.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex Super 8 range brochure, \"From the people who build the best\"",
+          "url": "https://www.pacificrimcamera.com/rl/02675/02675.pdf",
+          "note": "Bolex's own brochure, a page to each camera, covering the 280, 160, 155 and 233 Compact and the 18-9 DUO and Multimatic projectors. Undated. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Bolex Reporter, Super 8 range feature",
+          "url": "https://www.pacificrimcamera.com/rl/02670/02670.pdf",
+          "note": "Paillard's own magazine, running through the Super 8 line with a paragraph each. Where it and the range brochure overlap they agree. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Bolex Super 8mm Confidential Price List, 23 February 1972",
+          "url": "https://www.pacificrimcamera.com/rl/04942/04942.pdf",
+          "note": "Paillard's dealer list, one Suggested Retail column. The bracketed figure beside each row is the dealer's cost, not a product code. Read off the rendered page."
+        }
+      ],
+      "images": [
+        {
+          "src": "/sourced/cameras/280/280-macrozoom.webp",
+          "alt": "Bolex 280 Macrozoom from the left, the zoom at the front and the pistol grip folded below",
+          "credit": "Bolex Super 8 movie cameras and projectors brochure, Bolex International S.A."
+        }
+      ]
+    },
+    {
+      "slug": "5120",
+      "name": "5120",
+      "format": "Super 8",
+      "introduced": 1976,
+      "summary": "The top of the Bolex Sound-8 range: a Super 8 sound camera with a 12-to-1 variable speed power Macrozoom lens, electronic through-the-lens metering, automatic or manual sound level control, in-camera fades, a built-in intervalometer, electronically controlled filming speeds and an electromagnetic release. Sold alongside the 581, with an 8-to-1 zoom, and the 551XL, with an f/1.2 lens for low light.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex 5120 dealer notebook page, Ehrenreich Photo-Optical Industries",
+          "url": "https://www.pacificrimcamera.com/rl/02239/02239.pdf",
+          "note": "The distributor's own sheet, and the source of every specification here. Its literature code is P-76, which dates it to 1976; EPOI of Woodbury, New York distributed Bolex in the United States."
+        },
+        {
+          "title": "Not a projector",
+          "note": "This archive's own backlog had the 5120 down as a projector. The dealer sheet settles it: it is a camera, and the line it heads is called Sound-8."
+        }
+      ],
+      "images": [
+        {
+          "src": "/sourced/cameras/5120/5120-colour.webp",
+          "alt": "Bolex 5120 Sound Macrozoom in colour, microphone beside it, from Bolex's own advertisement",
+          "credit": "Bolex 5120 advertisement, Ehrenreich Photo-Optical Industries"
+        },
+        {
+          "src": "/sourced/cameras/5120/5120-macrozoom.webp",
+          "alt": "Bolex 5120 Sound Macrozoom from three-quarters front, nameplate reading BOLEX 5120 SOUND",
+          "credit": "Bolex H-16 Professional 16mm Motion Picture Systems brochure, EPOI"
+        }
+      ]
+    },
+    {
+      "slug": "5122",
+      "name": "5122 Sound Macrozoom",
+      "format": "Super 8",
+      "introduced": 1977,
+      "summary": "The 5120's successor and the last of the Sound-8 flagships. A 6 to 72mm f/1.8 Macrozoom, twelve to one like the 5120 before it, focusing into macro. Three speeds at 18, 24 and 36 frames a second plus single frame, a 120 degree shutter, exposure automatic or manual on a through-the-lens cell with compensation, film speed read from the cartridge, and both an 85A conversion filter and a neutral density filter built in. Fades run themselves in and out, and an interval timer covers one second to sixty. Sound is recorded single-system onto the film's own stripe, levelled automatically or by hand against a meter. 2400g, and 75 by 225 by 230mm. $887.00 in April 1979, the dearest Super 8 camera Bolex sold.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
+          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
+          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column, read off the rendered page. The scan's text layer runs neighbouring model numbers into their lens specifications and invents models that never existed, so it cannot be used here."
+        },
+        {
+          "title": "Super8Data",
+          "url": "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bolex/bolex_5122.htm",
+          "note": "A collector database, so secondary, and the source of everything here except the price. It dates the camera to 1977 and says it was made in Japan by Chinon, which is worth knowing: the Sainte-Croix cameras and the Austrian projectors are the Bolex story people tell, and by the late 1970s the Super 8 cameras were being built somewhere else again."
+        }
+      ]
+    },
+    {
+      "slug": "563xl",
+      "name": "563 XL Sound Macrozoom",
+      "format": "Super 8",
+      "introduced": null,
+      "summary": "The low-light half of a pair with the 583, and the same camera but for the lens: a 6x zoom, 8 to 48mm, at f/1.2, which is what the XL is for. Everything else is shared, and Bolex's brochure sets the two side by side to say so. The release works in two stages so the film only moves once the sound capstan is at speed, picture and sound dissolves run over 72 frames, the diaphragm is manual or automatic on TTL measurement, the shutter opens to 220 degrees, and there is a synchro-flash socket, remote control from the microphone or a cable, and a counter settable to any starting point. Takes silent Super 8 cartridges as well as sound, and the Aspheron super wide-angle fits it. $693.00 in April 1979, six dollars under the 583.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex 583 and 563 XL Sound Macro-Zoom, Bolex (U.S.A.) brochure",
+          "url": "https://www.pacificrimcamera.com/rl/02232/02232.pdf",
+          "note": "Bolex's own brochure, covering both cameras together. Its closing section, \"How the two models differ\", gives the 563 XL the 6x 8 to 48mm f/1.2 against the 583's 8x 7.5 to 60mm f/1.7 and separates them on nothing else. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
+          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
+          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column. Read off the rendered page: the scan's text layer runs neighbouring model numbers into their lens specifications."
+        }
+      ],
+      "images": [
+        {
+          "src": "/sourced/cameras/563xl/563xl-and-583.webp",
+          "alt": "The Bolex 563 XL Sound Macro-Zoom in front and the 583 Sound Macro-Zoom behind, both with microphones fitted",
+          "credit": "Bolex 583 & 563 XL Sound Macro Zoom brochure, Bolex (U.S.A.) Inc."
+        }
+      ]
+    },
+    {
+      "slug": "564xl",
+      "name": "564 XL Auto Focus Sound",
+      "format": "Super 8",
+      "introduced": 1979,
+      "summary": "The 563 XL with autofocus and no macro, which is how Super8Data puts it and how the price list bears it out: the two sat four dollars apart in April 1979. An 8 to 48mm f/1.2 zoom, six to one, focusing itself in about a second or by hand on a split image. Speeds of 18, 24 and 36 plus single frame, a 220 degree shutter, through-the-lens metering automatic or manual with compensation, an 85A filter built in, automatic fades and a lap dissolve, an interval timer from one second to sixty, and two microphone inputs. Sound goes on the film's own stripe. 1500g. $823.00 in April 1979.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
+          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
+          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column, read off the rendered page. The scan's text layer runs neighbouring model numbers into their lens specifications and invents models that never existed, so it cannot be used here."
+        },
+        {
+          "title": "Super8Data",
+          "url": "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bolex/bolex_564xl_af.htm",
+          "note": "A collector database, so secondary. It dates the camera to 1979, calls it the same as the 563 XL but with auto focusing and without the macro lens, and says it was made in Japan by Chinon. The archive's 563 XL entry is written from Bolex's own brochure, which says nothing about where either was built, so that last point rests on this source alone."
+        }
+      ]
+    },
+    {
+      "slug": "583",
+      "name": "583 Sound Macrozoom",
+      "format": "Super 8",
+      "introduced": null,
+      "summary": "A Super 8 sound camera built so that recording is as free as filming silent. An 8x zoom, 7.5 to 60mm at f/1.7. The release works in two stages and the film only moves once the sound capstan is at speed, so the break in sound between two takes comes down to very little; with background music you can stop and restart as often as you like. Picture and sound dissolves run over 72 frames. Diaphragm manual or automatic on TTL measurement, shutter opening 220 degrees, synchro-flash socket, remote control from the microphone or an accessory cable, a counter with a movable scale that can be set to any starting point, and it will take silent Super 8 cartridges too. The Aspheron super wide-angle fits the front. Sold beside the 563 XL, which is the same camera with a faster, shorter zoom. $699.00 in April 1979.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex 583 and 563 XL Sound Macro-Zoom, Bolex (U.S.A.) brochure",
+          "url": "https://www.pacificrimcamera.com/rl/02232/02232.pdf",
+          "note": "Bolex's own brochure, covering both cameras and ending with a section on how the two differ, which is where the lens specifications come from. A shorter sheet on the same pair is rl/02224. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
+          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
+          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column. Read off the rendered page: the scan's text layer runs neighbouring model numbers into their lens specifications."
+        }
+      ],
+      "images": [
+        {
+          "src": "/sourced/cameras/583/583-sound-macro-zoom.webp",
+          "alt": "Bolex 583 Sound Macro-Zoom, nameplate legible, with the 563 XL standing behind it",
+          "credit": "Bolex 583 and 563 XL Sound Macro-Zoom brochure, Bolex International S.A."
+        },
+        {
+          "src": "/sourced/cameras/583/583-and-563xl.webp",
+          "alt": "The Bolex 563 XL Sound Macro-Zoom in front and the 583 Sound Macro-Zoom behind, both with microphones fitted",
+          "credit": "Bolex 583 & 563 XL Sound Macro Zoom brochure, Bolex (U.S.A.) Inc."
+        }
+      ]
+    },
+    {
+      "slug": "680",
+      "name": "680 Macrozoom",
+      "format": "Super 8",
+      "introduced": null,
+      "summary": "A Super 8 silent camera that takes sound cartridges as well, and the most capable of the late silent Bolexes. The lens is a multicoated 7 to 56mm f/1.8 macro zoom of thirteen elements, 8 to 1, and the macro will focus with the front element touching the subject. Four speeds, 9, 18 and 24 frames a second with 45 for slow motion, plus single frame, and a Vario-Timer for time lapse from one frame every 0.2 seconds to one every 60. Exposure is TTL by CdS cell, automatic or manual, with an automatic shutter running 1/12 to 1/60 of a second for poor light, backlight compensation on one button, and film speed keyed by the cartridge from ASA 25 to 160. Optical fades of 2½ seconds by push button, takes preselectable from 2 to 10 seconds, two-speed power zoom on a single control, and a Director finder with LED readouts for focus, aperture, over and under exposure and film run. Five AA cells or a rechargeable nicad left in the camera. The Aspheron super-wide is included and multiplies the wide angle 3.5 times. 8 by 7¾ by 2½ inches, 3lbs. Product 90002, $515.00 in April 1979.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex 680 Macro Zoom, Bolex (U.S.A.) dealer sheet",
+          "url": "https://www.pacificrimcamera.com/rl/02223/02223.pdf",
+          "note": "Bolex's own sheet, and the source of everything above. It gives the product number 90002, which matches the April 1979 price list exactly. Undated, but the Great Neck address and that product number place it with the 1979 list. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
+          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
+          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column. Read off the rendered page: the scan's text layer runs neighbouring model numbers into their lens specifications."
+        }
+      ],
+      "images": [
+        {
+          "src": "/sourced/cameras/680/680-macro-zoom.webp",
+          "alt": "Bolex 680 Macro Zoom from three-quarters front, the zoom and the pistol grip in view",
+          "credit": "Bolex 680 Macro Zoom brochure, Bolex (U.S.A.) Inc."
+        }
+      ]
+    },
+    {
+      "slug": "75macro",
+      "name": "7.5 Macrozoom",
+      "format": "Super 8",
+      "introduced": 1969,
+      "originalPath": "/cameras/75macro.html",
+      "summary": "Introduced in 1969 as a lower-priced option to the 155/160 series.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "autocine-a",
+      "name": "Auto Cine A",
+      "format": "16mm",
+      "introduced": 1928,
+      "recovery": "full",
+      "summary": "The first camera to carry the Bolex name, and a much plainer object than anything that followed it. Jacques Bogopolsky had patented a 35mm camera and projector in one, the BOL-Cinegraphe, in 1924. This is what he did when he turned to 16mm. An aluminium box about 6 by 6 by 2 2/5 inches and three and a half pounds, finished in black crinkle paint, with a key-wound spring motor running at one speed, a 25mm Anastigmat f/3.5 fixed in place rather than on an interchangeable mount, an optical preview finder and 50ft daylight spools. No turret, no variable speed, no reflex viewing: everything the H-16 is known for arrived later. Bolex S.A. built none of them itself. The cameras were made under contract by Longines, the watchmaker at Saint-Imier, and the matching projector by Stoppani in Bern. Later examples gained hand cranking and backwinding through two sockets beside the footage counter, one turn advancing eight frames or two turns advancing one.",
+      "sources": [
+        {
+          "title": "The archived Bolex Collector page for the Auto Cine A",
+          "url": "http://www.bolexcollector.com/cameras/autocine-a.html",
+          "note": "Every physical detail above is from Michael Tisdale’s own specification table, which this page still carries below. The year is his too."
+        },
+        {
+          "title": "Bolex, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bolex",
+          "note": "For Longines at Saint-Imier building the cameras and Stoppani in Bern the projector, and for Charles Haccius funding the company with Bogopolsky. Worth knowing that the dates here are contested: this article’s own model list gives the A as 1925 where its prose gives 1927, and the Science Museum Group dates the start of production to 1928, which is the year Michael used and the year this archive keeps."
+        },
+        {
+          "title": "Paillard-Bolex, Science Museum Group",
+          "url": "https://collection.sciencemuseumgroup.org.uk/people/cp127921/paillard-bolex",
+          "note": "Independently states that the Bolex company produced no cameras itself and that Longines made them, which is why that claim is repeated here rather than left to one source."
+        }
+      ]
+    },
+    {
+      "slug": "autocine-b",
+      "name": "Auto Cine B",
+      "format": "16mm",
+      "introduced": 1929,
+      "recovery": "full",
+      "summary": "Bigger than the A in every direction, and the camera the H-16 was built out of. Where the A takes 50ft spools, the B takes 100ft as well. It weighs five pounds against three and a half, measures 8 1/2 by 6 by 3 1/8 inches, focuses its finder to the operator’s eyesight, and ticks audibly while the film runs so it can be heard working. Hand cranking and backwinding are standard here rather than something added to late examples. Still one speed and still 1/40th of a second at sixteen frames, but the lens is no longer a fixture. Longines at Saint-Imier was building these as well, until 1929, when it decided it no longer wanted the work. Paillard bought the company in 1930 and kept Bogopolsky on as a consulting engineer for about five years, and the H-16 of 1935 is a development of this camera.",
+      "sources": [
+        {
+          "title": "The archived Bolex Collector page for the Auto Cine B",
+          "url": "http://www.bolexcollector.com/cameras/autocine-b.html",
+          "note": "The dimensions, weight, capacity, finder, counter and cranking are all from Michael Tisdale’s specification table, which this page still carries below."
+        },
+        {
+          "title": "Bolex, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bolex",
+          "note": "For Longines building the camera and withdrawing from the work in 1929. The same caution applies as on the Auto Cine A: this article dates the B to 1926 in one place and the design to 1927 in another, where Michael dated it 1929."
+        },
+        {
+          "title": "A Short History Of Bolex Cameras, vintagebolex.uk",
+          "url": "https://vintagebolex.uk/a-short-history-of-bolex-cameras",
+          "note": "Gives 1929 for the B, agreeing with Michael, and 1930 for the sale to Paillard with Bogopolsky retained about five years. Its companion page is where the line about the H-16 being a development of the Auto Cine B comes from."
+        }
+      ]
+    },
+    {
+      "slug": "b8",
+      "name": "B-8",
+      "format": "Double 8mm",
+      "introduced": 1953,
+      "originalPath": "/cameras/b8.html",
+      "summary": "Double 8mm camera introduced in 1953.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "b8l",
+      "name": "B-8L",
+      "format": "Double 8mm",
+      "introduced": null,
+      "originalPath": "/cameras/b8l.html",
+      "summary": "First in the series of \"Compumatic\" cameras, providing an easy method for determining proper exposure using a photo-electric selenium cell and galvanometer needle.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "b8sl",
+      "name": "B-8SL",
+      "format": "Double 8mm",
+      "introduced": null,
+      "originalPath": "/cameras/b8sl.html",
+      "summary": null,
+      "recovery": "pending"
+    },
+    {
+      "slug": "c8",
+      "name": "C-8",
+      "format": "Double 8mm",
+      "introduced": 1954,
+      "originalPath": "/cameras/c8.html",
+      "summary": "Double 8mm camera introduced in 1954.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "c8s",
+      "name": "C-8S",
+      "format": "Double 8mm",
+      "introduced": null,
+      "originalPath": "/cameras/c8s.html",
+      "summary": null,
+      "recovery": "pending"
+    },
+    {
+      "slug": "d8l",
+      "name": "D-8L",
+      "format": "Double 8mm",
+      "introduced": null,
+      "originalPath": "/cameras/d8l.html",
+      "summary": null,
+      "recovery": "pending"
+    },
+    {
       "slug": "h16",
       "name": "H-16",
       "format": "16mm",
       "introduced": 1935,
       "originalPath": "/cameras/h16.html",
       "summary": "16mm camera taking 100ft (30m) and 50ft (15m) daylight loading spools, with automatic threading and loop forming, a constant-speed spring motor, and a rotating turret accommodating three interchangeable C-mount lenses.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "h16standard",
-      "name": "H-16 Standard",
-      "format": "16mm",
-      "introduced": null,
-      "originalPath": "/cameras/h16standard.html",
-      "summary": null,
-      "recovery": "pending"
-    },
-    {
-      "slug": "h16supreme",
-      "name": "H-16 Supreme",
-      "format": "16mm",
-      "introduced": null,
-      "originalPath": "/cameras/h16supreme.html",
-      "summary": "16mm camera with 100ft (30m) and 50ft (15m) daylight loading spool capacity.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "h16s",
-      "name": "H-16 S",
-      "format": "16mm",
-      "introduced": null,
-      "originalPath": "/cameras/h16s.html",
-      "summary": "Non-reflex, turret-style 16mm camera.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "h16m",
-      "name": "H-16 M",
-      "format": "16mm",
-      "introduced": null,
-      "originalPath": "/cameras/h16m.html",
-      "summary": "Accommodates a single interchangeable C-mount lens; variable speeds of 8, 16, 24, 32 and 64 frames per second.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "h16m3",
-      "name": "H-16 M-3",
-      "format": "16mm",
-      "introduced": null,
-      "originalPath": "/cameras/h16m3.html",
-      "summary": null,
-      "recovery": "pending"
-    },
-    {
-      "slug": "h16m4",
-      "name": "H-16 M-4",
-      "format": "16mm",
-      "introduced": 1965,
-      "originalPath": "/cameras/h16m4.html",
-      "summary": "Began production in 1965.",
       "recovery": "summary-only"
     },
     {
@@ -125,31 +503,31 @@
       ]
     },
     {
-      "slug": "h16sbm",
-      "name": "H-16 SBM",
+      "slug": "h16m",
+      "name": "H-16 M",
       "format": "16mm",
-      "introduced": 1970,
-      "summary": "The spring-wound bayonet model, and the camera that ended the three-lens turret. A governor-controlled spring motor gives 12, 16, 18, 24, 32, 48 and 64 frames a second plus single frame, 16.4ft to a wind, with an audible click every 30 frames for timing a shot by ear. The rotary shutter is variable from 0 to 130 degrees with the opening shown in the finder, and the RexoFader will time a fade over 40 frames. Reflex finder at 10x with a full-focusing groundglass. It takes the ESM and EM motors for longer runs, the 400ft magazine, and the Vario-Switar POE-4 16-100mm for through-the-lens metering. 3 by 6 by 9 inches and 6.75lbs less lens. The REX-5 is the same camera with a three-lens C-mount turret and a one-position filter slot. Product 41810, earlier 1810.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex H-16 Professional 16mm Motion Picture Systems, EPOI brochure",
-          "url": "https://www.pacificrimcamera.com/rl/02241/02241.pdf",
-          "note": "Paillard's American distributor describing its own range, five models to a booklet. Every specification here comes from it and the product numbers match the dated price lists exactly. Undated, but it gives the EPOI Woodbury address and the same five bodies and product numbers as the October 1976 list, which places it there. Read off the rendered page: this scan's OCR mangles the fractions, printing 13½ as 13112 and 3¾ as 3314. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Dated in collector sources to 1970",
-          "url": "http://bolexh16user.net/H16SBAndSBM.htm",
-          "note": "Collector sources agree on 1970 for the SB and SBM, and on this being the first Bolex to carry the bayonet mount that the EBM and EL then took. No Bolex document read here dates it. The archive's earliest primary evidence is the February 1972 price list at $720.00."
-        }
-      ],
-      "images": [
-        {
-          "src": "/sourced/cameras/h16sbm/h16sbm-left.webp",
-          "alt": "Bolex H-16 SBM from the left, the single bayonet mount in place of the old three-lens turret",
-          "credit": "Bolex H-16 Professional 16mm Motion Picture Systems brochure, EPOI"
-        }
-      ]
+      "introduced": null,
+      "originalPath": "/cameras/h16m.html",
+      "summary": "Accommodates a single interchangeable C-mount lens; variable speeds of 8, 16, 24, 32 and 64 frames per second.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "h16m3",
+      "name": "H-16 M-3",
+      "format": "16mm",
+      "introduced": null,
+      "originalPath": "/cameras/h16m3.html",
+      "summary": null,
+      "recovery": "pending"
+    },
+    {
+      "slug": "h16m4",
+      "name": "H-16 M-4",
+      "format": "16mm",
+      "introduced": 1965,
+      "originalPath": "/cameras/h16m4.html",
+      "summary": "Began production in 1965.",
+      "recovery": "summary-only"
     },
     {
       "slug": "h16m5",
@@ -188,6 +566,60 @@
       "recovery": "summary-only"
     },
     {
+      "slug": "h16s",
+      "name": "H-16 S",
+      "format": "16mm",
+      "introduced": null,
+      "originalPath": "/cameras/h16s.html",
+      "summary": "Non-reflex, turret-style 16mm camera.",
+      "recovery": "summary-only"
+    },
+    {
+      "slug": "h16sbm",
+      "name": "H-16 SBM",
+      "format": "16mm",
+      "introduced": 1970,
+      "summary": "The spring-wound bayonet model, and the camera that ended the three-lens turret. A governor-controlled spring motor gives 12, 16, 18, 24, 32, 48 and 64 frames a second plus single frame, 16.4ft to a wind, with an audible click every 30 frames for timing a shot by ear. The rotary shutter is variable from 0 to 130 degrees with the opening shown in the finder, and the RexoFader will time a fade over 40 frames. Reflex finder at 10x with a full-focusing groundglass. It takes the ESM and EM motors for longer runs, the 400ft magazine, and the Vario-Switar POE-4 16-100mm for through-the-lens metering. 3 by 6 by 9 inches and 6.75lbs less lens. The REX-5 is the same camera with a three-lens C-mount turret and a one-position filter slot. Product 41810, earlier 1810.",
+      "recovery": "pending",
+      "sources": [
+        {
+          "title": "Bolex H-16 Professional 16mm Motion Picture Systems, EPOI brochure",
+          "url": "https://www.pacificrimcamera.com/rl/02241/02241.pdf",
+          "note": "Paillard's American distributor describing its own range, five models to a booklet. Every specification here comes from it and the product numbers match the dated price lists exactly. Undated, but it gives the EPOI Woodbury address and the same five bodies and product numbers as the October 1976 list, which places it there. Read off the rendered page: this scan's OCR mangles the fractions, printing 13½ as 13112 and 3¾ as 3314. Scanned by Pacific Rim Camera."
+        },
+        {
+          "title": "Dated in collector sources to 1970",
+          "url": "http://bolexh16user.net/H16SBAndSBM.htm",
+          "note": "Collector sources agree on 1970 for the SB and SBM, and on this being the first Bolex to carry the bayonet mount that the EBM and EL then took. No Bolex document read here dates it. The archive's earliest primary evidence is the February 1972 price list at $720.00."
+        }
+      ],
+      "images": [
+        {
+          "src": "/sourced/cameras/h16sbm/h16sbm-left.webp",
+          "alt": "Bolex H-16 SBM from the left, the single bayonet mount in place of the old three-lens turret",
+          "credit": "Bolex H-16 Professional 16mm Motion Picture Systems brochure, EPOI"
+        }
+      ]
+    },
+    {
+      "slug": "h16standard",
+      "name": "H-16 Standard",
+      "format": "16mm",
+      "introduced": null,
+      "originalPath": "/cameras/h16standard.html",
+      "summary": null,
+      "recovery": "pending"
+    },
+    {
+      "slug": "h16supreme",
+      "name": "H-16 Supreme",
+      "format": "16mm",
+      "introduced": null,
+      "originalPath": "/cameras/h16supreme.html",
+      "summary": "16mm camera with 100ft (30m) and 50ft (15m) daylight loading spool capacity.",
+      "recovery": "summary-only"
+    },
+    {
       "slug": "h8",
       "name": "H-8",
       "format": "Double 8mm",
@@ -215,180 +647,6 @@
       "recovery": "summary-only"
     },
     {
-      "slug": "b8",
-      "name": "B-8",
-      "format": "Double 8mm",
-      "introduced": 1953,
-      "originalPath": "/cameras/b8.html",
-      "summary": "Double 8mm camera introduced in 1953.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "b8l",
-      "name": "B-8L",
-      "format": "Double 8mm",
-      "introduced": null,
-      "originalPath": "/cameras/b8l.html",
-      "summary": "First in the series of \"Compumatic\" cameras, providing an easy method for determining proper exposure using a photo-electric selenium cell and galvanometer needle.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "b8sl",
-      "name": "B-8SL",
-      "format": "Double 8mm",
-      "introduced": null,
-      "originalPath": "/cameras/b8sl.html",
-      "summary": null,
-      "recovery": "pending"
-    },
-    {
-      "slug": "c8",
-      "name": "C-8",
-      "format": "Double 8mm",
-      "introduced": 1954,
-      "originalPath": "/cameras/c8.html",
-      "summary": "Double 8mm camera introduced in 1954.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "c8s",
-      "name": "C-8S",
-      "format": "Double 8mm",
-      "introduced": null,
-      "originalPath": "/cameras/c8s.html",
-      "summary": null,
-      "recovery": "pending"
-    },
-    {
-      "slug": "d8l",
-      "name": "D-8L",
-      "format": "Double 8mm",
-      "introduced": null,
-      "originalPath": "/cameras/d8l.html",
-      "summary": null,
-      "recovery": "pending"
-    },
-    {
-      "slug": "150",
-      "name": "150 Super",
-      "format": "Super 8",
-      "introduced": 1967,
-      "originalPath": "/cameras/150.html",
-      "summary": "The first Bolex Super 8 model. Unconventional design with a built-in lens, bright reflex viewfinder, and a film chamber located on top of the camera body.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "155",
-      "name": "155 Macrozoom",
-      "format": "Super 8",
-      "introduced": 1968,
-      "originalPath": "/cameras/155.html",
-      "summary": "Improved on the 150 Super. The Macrozoom lens focuses as close as one inch; the viewing system features a coincident-image rangefinder.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "160",
-      "name": "160 Macrozoom",
-      "format": "Super 8",
-      "introduced": 1970,
-      "originalPath": "/cameras/160.html",
-      "summary": "Introduced in 1970, the latest model in the Macrozoom series.",
-      "recovery": "summary-only"
-    },
-    {
-      "slug": "280",
-      "name": "280 Macrozoom",
-      "format": "Super 8",
-      "introduced": null,
-      "summary": "The top of the silent Super 8 range before the 680, and the camera the brochure calls brand new. An 8 to 1 zoom, 7mm wide angle to 56mm telephoto, with the macro focusing Bolex had pioneered: from infinity down to the front element of the lens, no attachment and no trick to it, with power focusing in the macro range. Macro work is done at the wide end, which is where a camera held in the hands is steadiest. Two-speed power zoom, viewing, focusing and metering all through the lens, single frame, a dioptre eyepiece, and a manual override for snow, bright beaches and reflections. $349.50 in February 1972.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex Super 8 range brochure, \"From the people who build the best\"",
-          "url": "https://www.pacificrimcamera.com/rl/02675/02675.pdf",
-          "note": "Bolex's own brochure, a page to each camera, covering the 280, 160, 155 and 233 Compact and the 18-9 DUO and Multimatic projectors. Undated. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Bolex Reporter, Super 8 range feature",
-          "url": "https://www.pacificrimcamera.com/rl/02670/02670.pdf",
-          "note": "Paillard's own magazine, running through the Super 8 line with a paragraph each. Where it and the range brochure overlap they agree. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Bolex Super 8mm Confidential Price List, 23 February 1972",
-          "url": "https://www.pacificrimcamera.com/rl/04942/04942.pdf",
-          "note": "Paillard's dealer list, one Suggested Retail column. The bracketed figure beside each row is the dealer's cost, not a product code. Read off the rendered page."
-        }
-      ],
-      "images": [
-        {
-          "src": "/sourced/cameras/280/280-macrozoom.webp",
-          "alt": "Bolex 280 Macrozoom from the left, the zoom at the front and the pistol grip folded below",
-          "credit": "Bolex Super 8 movie cameras and projectors brochure, Bolex International S.A."
-        }
-      ]
-    },
-    {
-      "slug": "250",
-      "name": "250",
-      "format": "Super 8",
-      "introduced": null,
-      "summary": "The economical one, and Bolex says so outright: the same ruggedness as the advanced cameras with the accent on price. A 5 to 1 zoom, exposure fully automatic, power zoom, and a bright finder. Film speed sets itself from the cartridge, ASA 25 to 160, which at the time meant Kodachrome or the new Ektachrome 160 for filming indoors without lights. $229.50 in February 1972.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex Reporter, Super 8 range feature",
-          "url": "https://www.pacificrimcamera.com/rl/02670/02670.pdf",
-          "note": "Paillard's own magazine, running through the Super 8 line with a paragraph each. Where it and the range brochure overlap they agree. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Bolex Super 8mm Confidential Price List, 23 February 1972",
-          "url": "https://www.pacificrimcamera.com/rl/04942/04942.pdf",
-          "note": "Paillard's dealer list, one Suggested Retail column. The bracketed figure beside each row is the dealer's cost, not a product code. Read off the rendered page."
-        }
-      ]
-    },
-    {
-      "slug": "233-compact",
-      "name": "233 Compact",
-      "format": "Super 8",
-      "introduced": null,
-      "summary": "The pocket one, sold on its size and nothing else. An inch and three quarters thick and three inches high, 21 ounces, small enough for a jacket pocket or a glove compartment. A 9 to 30mm zoom, automatic electric eye exposure, a bright finder, and focusing from four feet to infinity. The brochure's own pitch is that it is the camera you will actually have with you, and that if Ian Fleming were alive he would have given one to Bond. Also sold as the 233S Compact. $120.00 in February 1972, the cheapest camera on the list.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex Super 8 range brochure, \"From the people who build the best\"",
-          "url": "https://www.pacificrimcamera.com/rl/02675/02675.pdf",
-          "note": "Bolex's own brochure, a page to each camera, covering the 280, 160, 155 and 233 Compact and the 18-9 DUO and Multimatic projectors. Undated. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Bolex Reporter, Super 8 range feature",
-          "url": "https://www.pacificrimcamera.com/rl/02670/02670.pdf",
-          "note": "Paillard's own magazine, running through the Super 8 line with a paragraph each. Where it and the range brochure overlap they agree. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Bolex Super 8mm Confidential Price List, 23 February 1972",
-          "url": "https://www.pacificrimcamera.com/rl/04942/04942.pdf",
-          "note": "Paillard's dealer list, one Suggested Retail column. The bracketed figure beside each row is the dealer's cost, not a product code. Read off the rendered page."
-        }
-      ],
-      "images": [
-        {
-          "src": "/sourced/cameras/233-compact/233-compact.webp",
-          "alt": "Bolex 233 Compact from three-quarters front, the nameplate reading BOLEX 233 COMPACT",
-          "credit": "Bolex Super 8 movie cameras and projectors brochure, Bolex International S.A."
-        }
-      ]
-    },
-    {
-      "slug": "75macro",
-      "name": "7.5 Macrozoom",
-      "format": "Super 8",
-      "introduced": 1969,
-      "originalPath": "/cameras/75macro.html",
-      "summary": "Introduced in 1969 as a lower-priced option to the 155/160 series.",
-      "recovery": "summary-only"
-    },
-    {
       "slug": "s1",
       "name": "S1 Automatic",
       "format": "Super 8",
@@ -396,214 +654,6 @@
       "originalPath": "/cameras/s1.html",
       "summary": "Assigned its own unique serial number range by Paillard in 1963 alongside the P-series and K-series cameras.",
       "recovery": "summary-only"
-    },
-    {
-      "slug": "16pro",
-      "name": "16 Pro",
-      "format": "16mm",
-      "introduced": 1966,
-      "summary": "Professional 16mm camera with a built-in three-phase Vario-Synchro motor, 132° mirror shutter and a 400ft coaxial two-chamber magazine that threads itself in under four seconds. Sold in single and double system sound versions, each at 16–50 f.p.s. or, as the 16 Pro 100, 16–100 f.p.s. Still being marketed in July 1970; gone from Paillard's US 16mm price list by February 1972.",
-      "recovery": "pending",
-      "images": [
-        {
-          "src": "/sourced/cameras/16pro/16pro100-left-profile.webp",
-          "alt": "Bolex 16 Pro 100 from the left, eyecup fitted and the body plate legible",
-          "credit": "Cesar Ballesteros Dominguez"
-        },
-        {
-          "src": "/sourced/cameras/16pro/16pro100-three-quarter-left.webp",
-          "alt": "Bolex 16 Pro 100 from three-quarters left, lens cap and eyecup detached",
-          "credit": "Cesar Ballesteros Dominguez"
-        },
-        {
-          "src": "/sourced/cameras/16pro/16pro100-right-profile.webp",
-          "alt": "Bolex 16 Pro 100 from the right, magazine and matte box fitted",
-          "credit": "Cesar Ballesteros Dominguez"
-        },
-        {
-          "src": "/sourced/cameras/16pro/16pro100-three-quarter-right.webp",
-          "alt": "Bolex 16 Pro 100 from three-quarters right, eyecup detached",
-          "credit": "Cesar Ballesteros Dominguez"
-        },
-        {
-          "src": "/sourced/cameras/16pro/16pro100-front-lens-cap.webp",
-          "alt": "Bolex 16 Pro 100 from the front, lens cap reading 16 PRO 100",
-          "credit": "Cesar Ballesteros Dominguez"
-        }
-      ],
-      "sources": [
-        {
-          "title": "Bolex 16 Pro sales brochure, Paillard Inc.",
-          "url": "https://www.pacificrimcamera.com/rl/00936/00936.pdf",
-          "note": "the manufacturer's own; every specification here comes from it. Dating code 7/70"
-        },
-        {
-          "title": "Bolex 16mm confidential price list, February 1972",
-          "url": "https://www.pacificrimcamera.com/rl/04932/04932.pdf",
-          "note": "lists the H-16 EBM, spring-wound and Rex-5 but not the 16 Pro, so it had left the US list by then"
-        },
-        {
-          "title": "Introduction date, c. 1966",
-          "note": "secondary and not confirmed here: accounts place it against the Arriflex 16 BL. No primary source for the year has been found"
-        }
-      ]
-    },
-    {
-      "slug": "5120",
-      "name": "5120",
-      "format": "Super 8",
-      "introduced": 1976,
-      "summary": "The top of the Bolex Sound-8 range: a Super 8 sound camera with a 12-to-1 variable speed power Macrozoom lens, electronic through-the-lens metering, automatic or manual sound level control, in-camera fades, a built-in intervalometer, electronically controlled filming speeds and an electromagnetic release. Sold alongside the 581, with an 8-to-1 zoom, and the 551XL, with an f/1.2 lens for low light.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex 5120 dealer notebook page, Ehrenreich Photo-Optical Industries",
-          "url": "https://www.pacificrimcamera.com/rl/02239/02239.pdf",
-          "note": "The distributor's own sheet, and the source of every specification here. Its literature code is P-76, which dates it to 1976; EPOI of Woodbury, New York distributed Bolex in the United States."
-        },
-        {
-          "title": "Not a projector",
-          "note": "This archive's own backlog had the 5120 down as a projector. The dealer sheet settles it: it is a camera, and the line it heads is called Sound-8."
-        }
-      ],
-      "images": [
-        {
-          "src": "/sourced/cameras/5120/5120-colour.webp",
-          "alt": "Bolex 5120 Sound Macrozoom in colour, microphone beside it, from Bolex's own advertisement",
-          "credit": "Bolex 5120 advertisement, Ehrenreich Photo-Optical Industries"
-        },
-        {
-          "src": "/sourced/cameras/5120/5120-macrozoom.webp",
-          "alt": "Bolex 5120 Sound Macrozoom from three-quarters front, nameplate reading BOLEX 5120 SOUND",
-          "credit": "Bolex H-16 Professional 16mm Motion Picture Systems brochure, EPOI"
-        }
-      ]
-    },
-    {
-      "slug": "5122",
-      "name": "5122 Sound Macrozoom",
-      "format": "Super 8",
-      "introduced": 1977,
-      "summary": "The 5120's successor and the last of the Sound-8 flagships. A 6 to 72mm f/1.8 Macrozoom, twelve to one like the 5120 before it, focusing into macro. Three speeds at 18, 24 and 36 frames a second plus single frame, a 120 degree shutter, exposure automatic or manual on a through-the-lens cell with compensation, film speed read from the cartridge, and both an 85A conversion filter and a neutral density filter built in. Fades run themselves in and out, and an interval timer covers one second to sixty. Sound is recorded single-system onto the film's own stripe, levelled automatically or by hand against a meter. 2400g, and 75 by 225 by 230mm. $887.00 in April 1979, the dearest Super 8 camera Bolex sold.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
-          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
-          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column, read off the rendered page. The scan's text layer runs neighbouring model numbers into their lens specifications and invents models that never existed, so it cannot be used here."
-        },
-        {
-          "title": "Super8Data",
-          "url": "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bolex/bolex_5122.htm",
-          "note": "A collector database, so secondary, and the source of everything here except the price. It dates the camera to 1977 and says it was made in Japan by Chinon, which is worth knowing: the Sainte-Croix cameras and the Austrian projectors are the Bolex story people tell, and by the late 1970s the Super 8 cameras were being built somewhere else again."
-        }
-      ]
-    },
-    {
-      "slug": "564xl",
-      "name": "564 XL Auto Focus Sound",
-      "format": "Super 8",
-      "introduced": 1979,
-      "summary": "The 563 XL with autofocus and no macro, which is how Super8Data puts it and how the price list bears it out: the two sat four dollars apart in April 1979. An 8 to 48mm f/1.2 zoom, six to one, focusing itself in about a second or by hand on a split image. Speeds of 18, 24 and 36 plus single frame, a 220 degree shutter, through-the-lens metering automatic or manual with compensation, an 85A filter built in, automatic fades and a lap dissolve, an interval timer from one second to sixty, and two microphone inputs. Sound goes on the film's own stripe. 1500g. $823.00 in April 1979.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
-          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
-          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column, read off the rendered page. The scan's text layer runs neighbouring model numbers into their lens specifications and invents models that never existed, so it cannot be used here."
-        },
-        {
-          "title": "Super8Data",
-          "url": "https://www.filmkorn.org/super8data/database/cameras_list/cameras_bolex/bolex_564xl_af.htm",
-          "note": "A collector database, so secondary. It dates the camera to 1979, calls it the same as the 563 XL but with auto focusing and without the macro lens, and says it was made in Japan by Chinon. The archive's 563 XL entry is written from Bolex's own brochure, which says nothing about where either was built, so that last point rests on this source alone."
-        }
-      ]
-    },
-    {
-      "slug": "563xl",
-      "name": "563 XL Sound Macrozoom",
-      "format": "Super 8",
-      "introduced": null,
-      "summary": "The low-light half of a pair with the 583, and the same camera but for the lens: a 6x zoom, 8 to 48mm, at f/1.2, which is what the XL is for. Everything else is shared, and Bolex's brochure sets the two side by side to say so. The release works in two stages so the film only moves once the sound capstan is at speed, picture and sound dissolves run over 72 frames, the diaphragm is manual or automatic on TTL measurement, the shutter opens to 220 degrees, and there is a synchro-flash socket, remote control from the microphone or a cable, and a counter settable to any starting point. Takes silent Super 8 cartridges as well as sound, and the Aspheron super wide-angle fits it. $693.00 in April 1979, six dollars under the 583.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex 583 and 563 XL Sound Macro-Zoom, Bolex (U.S.A.) brochure",
-          "url": "https://www.pacificrimcamera.com/rl/02232/02232.pdf",
-          "note": "Bolex's own brochure, covering both cameras together. Its closing section, \"How the two models differ\", gives the 563 XL the 6x 8 to 48mm f/1.2 against the 583's 8x 7.5 to 60mm f/1.7 and separates them on nothing else. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
-          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
-          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column. Read off the rendered page: the scan's text layer runs neighbouring model numbers into their lens specifications."
-        }
-      ],
-      "images": [
-        {
-          "src": "/sourced/cameras/563xl/563xl-and-583.webp",
-          "alt": "The Bolex 563 XL Sound Macro-Zoom in front and the 583 Sound Macro-Zoom behind, both with microphones fitted",
-          "credit": "Bolex 583 & 563 XL Sound Macro Zoom brochure, Bolex (U.S.A.) Inc."
-        }
-      ]
-    },
-    {
-      "slug": "583",
-      "name": "583 Sound Macrozoom",
-      "format": "Super 8",
-      "introduced": null,
-      "summary": "A Super 8 sound camera built so that recording is as free as filming silent. An 8x zoom, 7.5 to 60mm at f/1.7. The release works in two stages and the film only moves once the sound capstan is at speed, so the break in sound between two takes comes down to very little; with background music you can stop and restart as often as you like. Picture and sound dissolves run over 72 frames. Diaphragm manual or automatic on TTL measurement, shutter opening 220 degrees, synchro-flash socket, remote control from the microphone or an accessory cable, a counter with a movable scale that can be set to any starting point, and it will take silent Super 8 cartridges too. The Aspheron super wide-angle fits the front. Sold beside the 563 XL, which is the same camera with a faster, shorter zoom. $699.00 in April 1979.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex 583 and 563 XL Sound Macro-Zoom, Bolex (U.S.A.) brochure",
-          "url": "https://www.pacificrimcamera.com/rl/02232/02232.pdf",
-          "note": "Bolex's own brochure, covering both cameras and ending with a section on how the two differ, which is where the lens specifications come from. A shorter sheet on the same pair is rl/02224. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
-          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
-          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column. Read off the rendered page: the scan's text layer runs neighbouring model numbers into their lens specifications."
-        }
-      ],
-      "images": [
-        {
-          "src": "/sourced/cameras/583/583-sound-macro-zoom.webp",
-          "alt": "Bolex 583 Sound Macro-Zoom, nameplate legible, with the 563 XL standing behind it",
-          "credit": "Bolex 583 and 563 XL Sound Macro-Zoom brochure, Bolex International S.A."
-        },
-        {
-          "src": "/sourced/cameras/583/583-and-563xl.webp",
-          "alt": "The Bolex 563 XL Sound Macro-Zoom in front and the 583 Sound Macro-Zoom behind, both with microphones fitted",
-          "credit": "Bolex 583 & 563 XL Sound Macro Zoom brochure, Bolex (U.S.A.) Inc."
-        }
-      ]
-    },
-    {
-      "slug": "680",
-      "name": "680 Macrozoom",
-      "format": "Super 8",
-      "introduced": null,
-      "summary": "A Super 8 silent camera that takes sound cartridges as well, and the most capable of the late silent Bolexes. The lens is a multicoated 7 to 56mm f/1.8 macro zoom of thirteen elements, 8 to 1, and the macro will focus with the front element touching the subject. Four speeds, 9, 18 and 24 frames a second with 45 for slow motion, plus single frame, and a Vario-Timer for time lapse from one frame every 0.2 seconds to one every 60. Exposure is TTL by CdS cell, automatic or manual, with an automatic shutter running 1/12 to 1/60 of a second for poor light, backlight compensation on one button, and film speed keyed by the cartridge from ASA 25 to 160. Optical fades of 2½ seconds by push button, takes preselectable from 2 to 10 seconds, two-speed power zoom on a single control, and a Director finder with LED readouts for focus, aperture, over and under exposure and film run. Five AA cells or a rechargeable nicad left in the camera. The Aspheron super-wide is included and multiplies the wide angle 3.5 times. 8 by 7¾ by 2½ inches, 3lbs. Product 90002, $515.00 in April 1979.",
-      "recovery": "pending",
-      "sources": [
-        {
-          "title": "Bolex 680 Macro Zoom, Bolex (U.S.A.) dealer sheet",
-          "url": "https://www.pacificrimcamera.com/rl/02223/02223.pdf",
-          "note": "Bolex's own sheet, and the source of everything above. It gives the product number 90002, which matches the April 1979 price list exactly. Undated, but the Great Neck address and that product number place it with the 1979 list. Scanned by Pacific Rim Camera."
-        },
-        {
-          "title": "Bolex Super 8 Cameras and Projectors, price list no. S1, 1 April 1979",
-          "url": "https://www.pacificrimcamera.com/rl/02226/02226.pdf",
-          "note": "Bolex (U.S.A.) Inc.'s own list, one Suggested Retail column. Read off the rendered page: the scan's text layer runs neighbouring model numbers into their lens specifications."
-        }
-      ],
-      "images": [
-        {
-          "src": "/sourced/cameras/680/680-macro-zoom.webp",
-          "alt": "Bolex 680 Macro Zoom from three-quarters front, the zoom and the pistol grip in view",
-          "credit": "Bolex 680 Macro Zoom brochure, Bolex (U.S.A.) Inc."
-        }
-      ]
     }
   ]
 }
