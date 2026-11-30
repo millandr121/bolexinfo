@@ -559,3 +559,37 @@ held a paragraph. Floor down from 2600ms to 1700, reading speed from
 asserts the property rather than the numbers, including against the
 real chronology's shortest and longest entries, so tidying the dwell
 back into one constant fails.
+
+## The preserved original, on a phone
+
+Asked on 30 November: can the archived BolexCollector.com pages be made
+to read properly on a phone or tablet?
+
+The answer is yes, but not the obvious way, and the distinction is the
+whole of it.
+
+The archived pages must not be edited. That rule is why they are worth
+having: adding a viewport meta tag or a stylesheet to them would change
+the record, and a record that has been improved is not a record. Two
+headers in public/_headers already exist for exactly this reason, so
+that the pages could be served safely without a byte being altered.
+
+What may be changed is the viewer around them, which is ours. The
+pages sit in a sandboxed frame on our own page, and the frame is where
+the work goes:
+
+  - A `transform: scale()` on the frame, sized from the viewport, so a
+    900-pixel-wide table of 2004 markup shows whole on a 390-pixel
+    phone instead of being cut off at the right. The page inside is
+    untouched; it still thinks it is 900 pixels wide, because it is.
+  - Pinch-zoom and pan left on, so a reader can get in close. Many
+    archive viewers disable it and should not.
+  - The frame's own chrome, the bar that says what this is and offers
+    the modern page, laid out for a narrow screen.
+
+None of that is a rework and none of it touches the archive. It is a
+day's work in the viewer component and the stylesheet.
+
+What would be a rework, and is therefore not the plan: rewriting the
+pages' own tables, injecting responsive CSS into them, or serving a
+"mobile version" of the original. Every one of those edits the record.

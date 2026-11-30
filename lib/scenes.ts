@@ -431,6 +431,11 @@ const BY_YEAR: Record<string, Placement> = {
      the whole point and it rewards being looked at. */
   "1928": { plate: ar("filmo-75-1928", BEHIND_IN), mode: "behind" },
 
+  /* The Auto Cine B, and the only drawing of a Bogopolsky camera this
+     project may reuse: his own patent, shown whole because it is a
+     document and a crop of a document is a quotation out of context. */
+  "1929": { plate: ar("bogopolsky-patent-drawing", BESIDE_R), mode: "beside" },
+
   "1939": { plate: ar("paillard-projector-1937", BESIDE_R), mode: "beside" },
   /* The entry is about the American Bolex Company's mail-order
      catalogue, and this is the back of one of them. The front carries
