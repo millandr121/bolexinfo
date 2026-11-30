@@ -150,31 +150,20 @@ export default function PhotographsPage() {
       </div>
 
       {/*
-       * What is missing, and why.
+       * The ask, and nothing else.
        *
-       * The gaps are the most informative thing on this page. Someone who
-       * wonders why there is no photograph of the assembly line should be
-       * told that one exists, who holds it, and that it has not been taken.
+       * What used to be here was a section headed "What is not here",
+       * listing the collections that hold assembly-line photographs and
+       * Bogopolsky material and reserve all rights to them. It was accurate
+       * and it was an odd thing to lead a reader with: a page of pictures
+       * that spends its last screen explaining which pictures it failed to
+       * get, and naming two institutions in a context that reads as a
+       * complaint about them. The reasoning belongs in research/sources.md,
+       * where it now is, and the only part a reader can act on is this.
        */}
       <Reveal>
         <section className="mt-20 border-t border-[var(--line)] pt-8 max-w-3xl">
-          <h2 className="font-[family-name:var(--font-display)] text-xl font-[560]">
-            What is not here
-          </h2>
-          <p className="mt-4 leading-relaxed text-[var(--fg-soft)]">
-            There are photographs of Bolex cameras being assembled at
-            Yverdon and of the Bolex repair workshop. They are held by the
-            Musée d&rsquo;Yverdon et région and published with all rights
-            reserved, so they are not reproduced here. The same is true of
-            the only surviving material found anywhere on Jacques
-            Bogopolsky, who designed the camera the company was named for.
-          </p>
-          <p className="mt-4 leading-relaxed text-[var(--fg-soft)]">
-            Bolex International&rsquo;s own historical photographs are the best
-            that exist of the early years. Its site states that they may not
-            be reproduced without written permission, so none are used.
-          </p>
-          <p className="mt-4 leading-relaxed text-[var(--fg-soft)]">
+          <p className="leading-relaxed text-[var(--fg-soft)]">
             If you hold photographs of Paillard or Bolex and would be happy
             to see them preserved, the{" "}
             <Link

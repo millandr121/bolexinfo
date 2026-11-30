@@ -427,6 +427,36 @@ factory shots with cameras in them that everybody wants. The holders
 are approachable: Bolex International, and in Sainte-Croix the CIMA
 and the Musée Baud. See research/outreach.md.
 
+Also rights-reserved, and named here because the photographs page used
+to carry this and no longer does: the **Musée d'Yverdon et région**
+holds photographs of Bolex cameras being assembled at Yverdon and of
+the Bolex repair workshop, and the only surviving material found
+anywhere on **Jacques Bogopolsky** himself is under the same terms.
+Bolex International's own historical photographs remain the best that
+exist of the early years and are the single most valuable thing
+permission would unlock.
+
+### The photographs page is unlinked on purpose
+
+Taken out of the Library menu on 30 November 2026, and the route kept.
+Do not "fix" the missing nav entry without reading this.
+
+Nine photographs is not a gallery, and most of what is there is period
+trade press rather than Bolex: a Bell & Howell Filmo booklet cover, a
+Ciné-Kodak advertisement, a Victor Animatograph one. Each is doing real
+work on the timeline, illustrating the year a competitor did something
+that mattered to Bolex, and none of them is what a reader clicking
+"Archive photographs" on a Bolex site expects to find.
+
+The route has to stay regardless of the menu: every plate on the
+timeline links its credit to `/photographs#slug`, which is where the
+licence, the collection and the reference are, and the two CC BY-NC-ND
+photographs require exactly that. The page is also not in the sitemap,
+and was not before this.
+
+If Bolex International ever grants permission, there is a gallery worth
+a menu item and the entry goes back.
+
 ### A citable account, not a photograph
 
 Barbara Turquier, "'Bolex Artists': Bolex Cameras, Amateurism, and New
