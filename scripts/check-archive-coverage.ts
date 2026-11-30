@@ -31,8 +31,19 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+/*
+ * fileURLToPath, not `.pathname`.
+ *
+ * On Windows a file URL's pathname is "/C:/Users/Some%20Name/...": a
+ * leading slash that makes path.resolve produce "C:\\C:\\...", and
+ * percent-encoded spaces that match no real folder. Both are silent on
+ * Linux and CI, so this read as working right up until somebody ran it
+ * on a desktop with a space in their user name, where it reported the
+ * corpus files missing and then wrote to a path that cannot exist.
+ */
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX = path.join(ROOT, "public", "answers-index.json");
 const OUT_DIR = path.join(ROOT, "data", "answers");
 const OUT = path.join(OUT_DIR, "archived.json");
