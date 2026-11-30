@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * What people worked out.
+ * Answers from the web.
  *
  * The rest of this site is about objects. This is the other half of
  * knowing how to use one, and it was never written down anywhere

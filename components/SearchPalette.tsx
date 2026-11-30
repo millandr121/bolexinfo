@@ -290,7 +290,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         </ul>
 
         {/*
-          What people worked out, under what the archive wrote.
+          Answers from the web, under what the archive wrote.
           Pages first, always: somebody typing "h16 rex 5" wants the
           model page, not an argument about one from 2011. These are
           the answer to the other kind of query, the one phrased as a
@@ -301,7 +301,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         {answers.length > 0 && (
           <div className="border-t border-[var(--line)]">
             <p className="px-5 pt-3.5 font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.18em] text-[var(--fg-soft)]">
-              What people worked out
+              Answers from the web
             </p>
             <ul className="py-1">
               {answers.map((a, i) => (
