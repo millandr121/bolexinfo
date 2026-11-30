@@ -185,7 +185,23 @@ async function main() {
   }
 
   console.log(`\n  ${queued} queued, ${refused} not`);
-  console.log("  next: npx tsx scripts/check-archive-coverage.ts && npm run answers:index");
+  /*
+   * --retry-missing, and not tomorrow's problem: without it the next
+   * line does nothing at all.
+   *
+   * Every thread just submitted is recorded as null in archived.json,
+   * and check-archive-coverage skips any URL it has already seen. The
+   * first version of this hint left the flag off, so following it
+   * exactly would have surveyed nothing and reported no change.
+   *
+   * The wait is real too. A page submitted to the Wayback Machine
+   * takes minutes to hours to answer the availability API, so a survey
+   * run straight afterwards reads mostly as false negatives. The
+   * survey is resumable, so running it again later costs nothing.
+   */
+  console.log("\n  next, tomorrow rather than now, because a capture takes hours to show up:");
+  console.log("    npx tsx scripts/check-archive-coverage.ts --retry-missing");
+  console.log("    npm run answers:index");
 }
 
 void main();

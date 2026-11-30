@@ -40,7 +40,13 @@ because anonymous submissions are throttled hard.
 goes to sleep costs one URL. Running it again skips everything already
 submitted.
 
-**When it has finished:**
+**When it has finished, wait before checking.** A page submitted to the
+Wayback Machine takes anywhere from a few minutes to several hours to
+start answering the availability API, so a survey run straight after the
+submissions reads mostly as false negatives. Leave it until the next
+day. The survey is resumable, so running it twice costs nothing.
+
+Then:
 
 ```
 npx tsx scripts/check-archive-coverage.ts --retry-missing
