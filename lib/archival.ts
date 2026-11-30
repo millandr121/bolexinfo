@@ -316,6 +316,31 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
     licence: PUBLIC_DOMAIN,
   },
   {
+    slug: "bol-cinegraphe-patent",
+    src: "/archival/bol-cinegraphe-patent.webp",
+    alt:
+      "A sheet of eight numbered patent drawings. The first cuts away a flat " +
+      "case holding a coiled spring motor and two film spools. Others show the " +
+      "same machine stood upright on a base with a lamp house and a reel above " +
+      "it, set up to project, and a small perspective view of the closed body " +
+      "with its lens.",
+    title: "Bogopolsky's drawings of the BOL-Cinégraphe",
+    when: "1925",
+    year: "1924",
+    note:
+      "Spanish patent 92.533, signed at Madrid on 9 February 1925, for \"un " +
+      "aparato foto-cinematográfico\". The text claims one machine that takes " +
+      "views, prints positives from them and projects them, still or moving, " +
+      "which is the combination this entry records. Figures 3 and 4 are the " +
+      "same body stood on end with a lamp behind it, which is how a camera " +
+      "became a projector.",
+    photographer: "Drawn for Jacques Bogopolsky, 7 rue Verte, Geneva",
+    collection: "Oficina Española de Patentes y Marcas",
+    reference: "ES 92.533 A1",
+    source: "https://consultas2.oepm.es/pdf/ES/0000/000/00/09/25/ES-0092533_A1.pdf",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
     slug: "bogopolsky-patent-drawing",
     src: "/archival/bogopolsky-patent-drawing.webp",
     alt:

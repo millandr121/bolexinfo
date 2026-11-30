@@ -413,6 +413,8 @@ const BY_YEAR: Record<string, Placement> = {
      The slide says 1930 and the entry says 1910, which is the
      honest way to show it. */
   "1910": { plate: ar("victor-model-5-1930", BESIDE_R), mode: "beside" },
+  /* The patent the entry is about, drawn by the man it names. */
+  "1924": { plate: ar("bol-cinegraphe-patent", BESIDE_L), mode: "beside" },
   /* The Pathé Baby was sold on what you could watch, not what you
      could shoot, and this is a room doing exactly that. */
   "1922": { plate: ar("pathex-1926-at-home", BESIDE_L), mode: "beside" },

@@ -185,6 +185,9 @@ test("a timeline placement is backed by the entry's own words", () => {
   const EXPECTED: Record<string, RegExp> = {
     "bolex-150-super-1967": /150 Super/i,
     "k2-trafalgar-square": /\bK2\b/i,
+    /* The entry is the BOL-Cinegraphe patent and this is that
+       patent, filed in Spain the following February. */
+    "bol-cinegraphe-patent": /Bogopolsky/i,
     /* The entry is the Auto Cine B; the drawing is Bogopolsky's own
        patent for an automatic cine camera, and the slide carries its
        real date of 1926. */
