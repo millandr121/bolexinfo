@@ -112,6 +112,9 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* So the decade rail's plain anchors glide instead of jumping. The
+     reduced-motion block above turns this back off. */
+  scroll-behavior: smooth;
 }
 
 ::selection {
@@ -1131,4 +1134,86 @@ html:has(.cinema .entry) {
   .entry { min-height: 0; padding: 0.75rem 0; }
   .entry-frame { display: none; }
   .plate { display: none; }
+}
+
+/*
+ * The decade rail.
+ *
+ * Fixed to the right edge, vertically centred, and quiet: hairline
+ * type that only comes up to full strength for the decade you are in
+ * or the one under the pointer. It is hidden below 1100px, where there
+ * is no spare edge and the entries are already full width.
+ */
+.decades {
+  position: fixed;
+  right: max(0.9rem, env(safe-area-inset-right));
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 30;
+  display: none;
+  /* The rail must never swallow a click meant for the photograph
+     behind it; only the links themselves are a target. */
+  pointer-events: none;
+}
+
+@media (min-width: 1100px) {
+  .decades {
+    display: block;
+  }
+}
+
+.decades ol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decades a {
+  pointer-events: auto;
+  display: block;
+  padding: 0.22rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg-soft);
+  /* Faint, but not so faint it disappears into a busy photograph:
+     a screenshot over the 1960 projector slide was the test. */
+  opacity: 0.6;
+  transition:
+    opacity 0.25s ease,
+    color 0.25s ease;
+}
+
+.decades a:hover,
+.decades a:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.decades a[data-here] {
+  opacity: 1;
+  color: var(--fg);
+}
+
+/*
+ * The rail sits over the full-bleed slides, so it needs its own
+ * legibility rather than borrowing the page's. A soft shadow does it
+ * without a panel behind the type.
+ */
+.decades a {
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 80%),
+    0 0 10px rgb(0 0 0 / 55%);
+}
+
+:root[data-theme="light"] .decades a {
+  text-shadow:
+    0 1px 2px rgb(255 255 255 / 90%),
+    0 0 10px rgb(255 255 255 / 70%);
 }

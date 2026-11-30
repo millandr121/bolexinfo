@@ -537,29 +537,25 @@ are not standing — the most prolific poster in a subreddit is rarely
 the best technician in it. Volume can be reported as volume. Anything
 stronger needs a person who knows the field to say so.
 
-## The timeline, next time
+## The timeline rail and pacing: done
 
-Two changes asked for on 29 November 2026, written down because we ran
-out of session rather than out of agreement.
+Both landed on 30 November.
 
-### A decade rail
+**The decade rail** is `components/TimelineDecades.tsx`, eleven decades
+derived from the data by `getDecades` rather than listed, so a year
+added to the chronology turns up in the rail without anyone
+remembering. Each one is a plain anchor to an id the entries already
+carried, which means it works with scripting off and the keyboard gets
+it for nothing; script only adds the mark against the decade you are
+in. A decade the chronology has no entries for is left out, because a
+rail that stops at 1880 and 1890 would be describing a timeline we do
+not have.
 
-A minimal sidebar down the right-hand side that lets a reader skip
-ahead to any decade. Minimal is the word that matters: the page has
-just had every title card taken out of it precisely so nothing stands
-between a reader and the photographs, and a heavy rail would put one
-back. Think a thin column of years, current decade marked, nothing
-else. It has to be skippable by keyboard and it must not fight the
-scroll-driven motion the cinema layer already owns.
-
-### Pace the slides by how much there is to read
-
-The whole deck currently advances at one speed. It should be a little
-faster overall, and a slide with three words should not sit as long as
-a slide with the 1923 entry on it, which runs to eleven lines.
-
-So: derive the dwell from the length of the entry's own text. A floor
-and a ceiling, a reading-speed constant in the middle, and the simple
-slides come and go briskly while the long ones hold. Worth a test that
-asserts the shortest entry dwells less than the longest, so a later
-refactor cannot quietly flatten it back to one speed.
+**The pacing** moved into `lib/pace.ts` so it could be tested without
+mounting the player. It already scaled with text length; what was wrong
+was the floor, which held a six-word projector year for as long as it
+held a paragraph. Floor down from 2600ms to 1700, reading speed from
+13ms a character to 11, ceiling from 9000 to 8000. `tests/pace.test.ts`
+asserts the property rather than the numbers, including against the
+real chronology's shortest and longest entries, so tidying the dwell
+back into one constant fails.
