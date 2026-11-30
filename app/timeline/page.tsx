@@ -4,7 +4,8 @@ import { ArchiveCompare } from "@/components/ArchiveCompare";
 import { TimelineCinema } from "@/components/TimelineCinema";
 import { TimelineEntry } from "@/components/TimelineEntry";
 import { TimelinePlate } from "@/components/TimelinePlate";
-import { getTimeline } from "@/lib/timeline";
+import { TimelineDecades } from "@/components/TimelineDecades";
+import { getDecades, getTimeline } from "@/lib/timeline";
 import { originalArchiveHref } from "@/lib/archive";
 import { closingPlate, interludes, openingPlate, plateForYear } from "@/lib/scenes";
 
@@ -48,6 +49,7 @@ export const metadata: Metadata = {
  */
 export default function TimelinePage() {
   const timeline = getTimeline();
+  const decades = getDecades(timeline);
   const archiveHref = originalArchiveHref("/timeline.html");
   const total = timeline.eras.reduce((n, e) => n + e.entries.length, 0);
   const first = timeline.eras[0]?.entries[0]?.year;
@@ -61,6 +63,9 @@ export default function TimelinePage() {
       {/* Full width: the film wants the page, the words want a measure.
           The reading column is set inside each panel instead. */}
       <div className="pb-8">
+        {/* The rail. Fixed to the right edge, ordinary links, and
+            hidden on a narrow screen where there is no edge to spare. */}
+        <TimelineDecades decades={decades} />
         {/*
           The opening. One screen, not two: the title and the first
           paragraph set on Paillard's own 1946 cover rather than after

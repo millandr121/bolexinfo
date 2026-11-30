@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { dwellFor } from "@/lib/pace";
 
 /**
  * The timeline, played like a film — and the same page when it is not.
@@ -19,16 +20,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * than a scroll. The holding is the part that does the work; a cut with no
  * dwell after it is just a jump.
  */
-
-/**
- * How long a year holds the screen before the next one comes, in
- * milliseconds, plus a little for each line of text so a long entry is not
- * whipped away. Measured against reading it aloud, which is slower than
- * reading it silently and about right for something playing itself.
- */
-const BASE_DWELL = 2600;
-const DWELL_PER_CHARACTER = 13;
-const MAX_DWELL = 9000;
 
 /** How far from the focal line a panel is fully faded. */
 const FADE_DISTANCE = 0.62;
@@ -139,8 +130,7 @@ export function TimelineCinema({ children }: { children: React.ReactNode }) {
         settling.current = false;
         if (!playingRef.current) return;
         const text = panel.innerText?.length ?? 0;
-        const dwell = Math.min(MAX_DWELL, BASE_DWELL + text * DWELL_PER_CHARACTER);
-        timer.current = window.setTimeout(advance, dwell);
+        timer.current = window.setTimeout(advance, dwellFor(text));
       }
     }, 60);
   }, [currentIndex, panels, stop]);

@@ -100,3 +100,37 @@ export function getTimeline(): Timeline {
 
   return { intro, eras: eras.filter((e) => e.entries.length > 0), ...meta };
 }
+
+/** A decade of the chronology, and the first year it has in it. */
+export interface Decade {
+  /** "1920s". The nineteenth-century years are sparse enough that
+   *  their decades are labelled the same way and simply have one
+   *  entry each. */
+  label: string;
+  year: string;
+}
+
+/**
+ * The decades the chronology actually covers, in order.
+ *
+ * Derived rather than listed, so a year added to the data appears in
+ * the rail without anybody remembering to put it there. A decade with
+ * no entries is not in the list at all: the chronology jumps from 1875
+ * to 1898, and inventing empty stops between them would be a rail
+ * describing a timeline we do not have.
+ */
+export function getDecades(timeline: Timeline = getTimeline()): Decade[] {
+  const first = new Map<number, string>();
+  for (const era of timeline.eras) {
+    for (const entry of era.entries) {
+      const year = Number(entry.year);
+      if (!Number.isFinite(year)) continue;
+      const decade = Math.floor(year / 10) * 10;
+      const held = first.get(decade);
+      if (held === undefined || year < Number(held)) first.set(decade, entry.year);
+    }
+  }
+  return [...first.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([decade, year]) => ({ label: `${decade}s`, year }));
+}
