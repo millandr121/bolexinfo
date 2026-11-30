@@ -38,8 +38,9 @@ export const EDITION_UPDATES: readonly EditionUpdate[] = [
     date: "2026-11-18",
     title: "The Bolex 16 Pro",
     description:
-      "A camera the original site never covered, researched and added from a 1970 Paillard " +
-      "sales brochure. Entries added since are marked as such on their own pages.",
+      "A camera the original site never covered, written up from a 1970 Paillard sales " +
+      "brochure. Its entry cites that brochure, as every entry drawn from outside " +
+      "documents does.",
     href: "/cameras/16pro",
   },
   {

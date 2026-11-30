@@ -264,14 +264,17 @@ export function LensItemPage({ item }: { item: LensItem }) {
           </h2>
           {item.added ? (
             /*
-              Not Michael's at all. Found in Paillard's own documents while
-              matching codes and prices to the lenses he did list, and said
-              so plainly rather than quietly filed among his.
+              Not Michael's. What matters to a reader is where the facts came
+              from, which is Paillard's own paper, so that is what this says.
+              It used to open "Added by this archive", which answered a
+              question nobody asked and made the archive the subject of its
+              own lens page.
             */
             <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
-              <span className="text-[var(--fg)]">Added by this archive.</span>{" "}
-              The original site never listed this lens. It is here because
-              Paillard&rsquo;s own price list or catalogue names it, prices it
+              <span className="text-[var(--fg)]">
+                From Paillard&rsquo;s own documents.
+              </span>{" "}
+              A price list or catalogue of theirs names this lens, prices it
               and gives its code, and the entry says no more than those
               documents do.{" "}
               <Link

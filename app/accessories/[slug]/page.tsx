@@ -63,14 +63,31 @@ export default async function AccessoryPage({ params }: Props) {
   const { slug } = await params;
   const page = getRecoveredPage("accessories", slug);
   if (!page) {
+    /*
+     * The shelf goes on every kind of page under this route, not only the
+     * one that happens to render through ObjectPage. An accessory is as
+     * much a thing to browse between as a camera is, and for a while these
+     * two branches were the only object pages on the site that dead-ended.
+     */
     const item = getAccessoryItem(slug);
-    if (item) return <AccessoryItemPage item={item} />;
+    if (item)
+      return (
+        <>
+          <AccessoryItemPage item={item} />
+          <BrowseCarousel
+            index={getBrowseIndex()}
+            currentSection="accessories"
+            currentSlug={slug}
+          />
+        </>
+      );
     const added = getAddedRecord("accessories", slug);
     if (!added) notFound();
     return (
       <ObjectPage
         model={added}
         section={{ label: "Accessories", href: "/accessories" }}
+        browse={{ index: getBrowseIndex(), sectionId: "accessories" }}
       />
     );
   }

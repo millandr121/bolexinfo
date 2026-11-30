@@ -53,7 +53,7 @@ export default function LinksPage() {
             id="community"
             className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]"
           >
-            Where people talk, added by this archive
+            Where people talk
           </h2>
           <ul className="mt-4 border-t border-[var(--line)]">
             {COMMUNITY_LINKS.map((link) => (

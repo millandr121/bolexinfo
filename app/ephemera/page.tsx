@@ -47,12 +47,8 @@ export default function EphemeraPage() {
             id="galleries"
             className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]"
           >
-            The galleries these came from
+            Galleries by decade
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--fg-soft)]">
-            The original site gathered the ephemera into galleries by decade. They are still
-            here, in his order.
-          </p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-[family-name:var(--font-mono)] text-[0.7rem]">
             {galleries.map((page) => (
               <li key={page.slug}>

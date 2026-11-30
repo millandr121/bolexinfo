@@ -49,7 +49,18 @@ export default async function LensPage({ params }: Props) {
   if (!page) {
     const item = getLensItem(slug);
     if (!item) notFound();
-    return <LensItemPage item={item} />;
+    /* The shelf belongs here too: a lens is a thing to browse between, and
+       this branch was dead-ending while the maker pages below did not. */
+    return (
+      <>
+        <LensItemPage item={item} />
+        <BrowseCarousel
+          index={getBrowseIndex()}
+          currentSection="lenses"
+          currentSlug={slug}
+        />
+      </>
+    );
   }
   const archiveHref = originalArchiveHref(page.originalPath);
 
