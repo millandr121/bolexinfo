@@ -60,10 +60,10 @@ export const NAVIGATION: readonly NavEntry[] = [
     ],
   },
   {
-    label: "The Archive",
+    label: "Archive",
     items: [
       { href: "/updates", label: "Updates" },
-      { href: "/about", label: "About this archive" },
+      { href: "/about", label: "About" },
       { href: "/tribute", label: "Michael Tisdale" },
     ],
   },
