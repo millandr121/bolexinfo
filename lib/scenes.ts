@@ -63,6 +63,18 @@ const base = "/sourced/scenes";
 
 export const SCENES: Scene[] = [
   {
+    src: `${base}/two-new-16mm.webp`,
+    alt:
+      "An orange brochure cover. Two cine cameras are drawn in fine outline, " +
+      "no shading, over a white firework bursting behind them. A white shape " +
+      "across the top carries a large figure 2 and the words World's most " +
+      "precise movie cameras in 2 NEW 16 mm MODELS, with the Bolex Paillard " +
+      "roundel in the corner.",
+    title: "Two new 16mm models",
+    document: "Bolex H16 T and H16 M sales brochure P101/85",
+    doc: "03761",
+  },
+  {
     src: `${base}/ballerina-1955.webp`,
     alt:
       "A duotone cover in black and yellow: a ballerina in a tutu on pointe, " +
@@ -482,6 +494,12 @@ const BY_YEAR: Record<string, Placement> = {
      and tilts down the frame on to the machine, which is what the
      entry is actually about. */
   "1960": { plate: sc("projector-and-boy", BEHIND_TILT), mode: "behind" },
+  /* The entry lists five new cameras, two of them the H-16 T and the
+     H-16 M. This is Paillard's brochure for exactly that pair, and it
+     draws them rather than photographing them, which is why it earns
+     a slide where a product shot would not. */
+  "1958": { plate: sc("two-new-16mm", BESIDE_L), mode: "beside" },
+
   /* The entry records the Reporter ceasing quarterly publication. */
   "1961": { plate: sc("reporter-1972-paillard", BESIDE_L), mode: "beside" },
   /* Already tagged to this year in lib/archival: a K2 in Trafalgar
