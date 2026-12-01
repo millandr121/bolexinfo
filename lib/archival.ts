@@ -571,6 +571,32 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
     source: "https://archive.org/details/homemovies15unse",
     licence: PUBLIC_DOMAIN,
   },
+  {
+    slug: "bolex-l8-1948-winner",
+    src: "/archival/bolex-l8-1948-winner.webp",
+    alt:
+      "A full-page advertisement headed The Winner, on points. A line drawing " +
+      "across the top shows four men in hats and overcoats judging a setter at " +
+      "a dog show while a fifth kneels with a cup. Below it, photographed large, " +
+      "a small chromium-trimmed Bolex L-8 with a round winding knob on its side " +
+      "and a Kern-Paillard Yvar lens. BOLEX is set across the foot in red.",
+    title: "The Winner, on points",
+    when: "1948",
+    year: "1942",
+    note:
+      "The camera the entry announces, photographed six years later and named " +
+      "outright: \"BOLEX L-8 (Double-8mm) with Kern-Paillard Yvar ½\" F/2.8 " +
+      "lens\". The argument of the page is that picking a small camera is like " +
+      "judging a dog, and the copy keeps score in the margin. \"The L-8 is the " +
+      "easiest to operate, and it is small enough to be carried in a coat " +
+      "pocket\", which is what the entry means by Paillard's first small 8 " +
+      "aimed at amateurs.",
+    photographer: "Uncredited; published by the American Bolex Company, New York",
+    collection: "Library of Congress, via the Media History Digital Library",
+    reference: "Home Movies, 1948",
+    source: "https://archive.org/details/homemovies15unse",
+    licence: PUBLIC_DOMAIN,
+  },
 ];
 
 /** Photographs belonging to a given chronology year, if any. */

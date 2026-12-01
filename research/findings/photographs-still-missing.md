@@ -69,19 +69,23 @@ this", which is true. The alternative says something that is not.
 
 # The bare timeline years, 1 December 2026
 
-Fourteen left of the original twenty-six: 1814, 1898, 1907, 1917,
-1920, 1931, 1932, 1935, 1936, 1942, 1948, 1956, 1962, 1963. Two closed
-today, 1938 and 1949, from Home Movies. See `sources.md` for how that
+Thirteen left of the original twenty-six: 1814, 1898, 1907, 1917,
+1920, 1931, 1932, 1935, 1936, 1948, 1956, 1962, 1963. Three closed
+today, 1938, 1942 and 1949, all from Home Movies. See `sources.md` for how that
 source works.
 
 Sorted by what each would actually take, rather than by date.
 
 ## Reachable now, with more of the same work
 
-**1942, 1936, 1935.** Home Movies vol 8 is 1941 and has not been
-mined at all. It cannot show the L-8, which is 1942, but the 1948
-volume reaches back in retrospectives and the 1939 one covers the
-American Bolex Company that the 1936 entry founds. Worth a pass.
+**1936, 1935.** Home Movies vol 8 is 1941 and has not been mined at
+all. The 1939 volume is also the American Bolex Company's own
+advertising, which is the company the 1936 entry founds, so a second
+page from it would sit on that year honestly. Worth a pass.
+
+Checked and ruled out for 1942: the 1941 volume's two "L-8" hits are
+a **Keystone** Model L-8 projector, not the Bolex. The Bolex L-8 is
+1942 and the next volume is 1948, which is where its plate came from.
 
 **1956, 1962.** Wikimedia Commons has CC-licensed modern photographs
 of the exact cameras: `Paillard-Bolex H16 Reflex camera 1956.jpg`
