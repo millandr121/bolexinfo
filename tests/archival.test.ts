@@ -210,6 +210,12 @@ test("a timeline placement is backed by the entry's own words", () => {
     /* A Filmo on the year Bell & Howell's Filmo Model C arrives. The
        camera shown is the earlier 70, and the slide says 1925. */
     "filmo-1925-cover": /\bFilmo\b/i,
+    /* The entry announces the H-8 and the advertisement prices it by
+       name. The slide says 1939, a year after. */
+    "bolex-h8-1939-ad": /H-8/i,
+    /* The entry announces the H-16 Standard among others; the camera
+       in the advertisement carries an H 16 turret plate. 1948. */
+    "bolex-masterpiece-1948": /H-16/i,
   };
   for (const p of ARCHIVAL_PHOTOGRAPHS) {
     if (p.year === undefined) continue;

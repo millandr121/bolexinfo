@@ -377,6 +377,47 @@ Written up on 30 November 2026 after a sweep of the places Andrew
 found, because "where do people get old Bolex photos" has a real
 answer and most of it is not reusable.
 
+### Home Movies, and the end of the 1931 wall
+
+Found 1 December 2026, and the most useful photographic source opened
+since the archive started.
+
+Everything else here from a magazine is pre-1931, because that is where
+American copyright reliably runs out, and the practical effect was that
+the chronology could be illustrated up to 1930 and then not at all.
+**Home Movies**, the Los Angeles amateur monthly, was scanned by the
+Library of Congress for the **Media History Digital Library**, and each
+item carries the Library's statement that it is "unaware of any
+copyright restrictions". That is the same footing as the pre-1931 trade
+press, from an institution, and not an assumption made on this end.
+
+Three bound volumes are on archive.org. There are no others: volumes
+02, 05, 09, 16, 17, 20 and 23 were all probed and return nothing.
+
+| Item | Volume | Year | Pages | Bolex mentions |
+| --- | --- | --- | --- | --- |
+| `homemovies06unse` | 6 | **1939** | 556 | 262 |
+| `homemovies08unse` | 8 | **1941** | 690ish | 109 |
+| `homemovies15unse` | 15 | **1948** | 690 | 333 |
+
+They are full of the American Bolex Company's own full-page
+advertising, which is the only widely published photography of these
+cameras when they were new. Two are in use: the April 1939 page that
+prices the H-8 by name, on the 1938 entry, and the May 1948
+"Masterpiece" H-16, on 1949.
+
+**How to find the ads.** The `_djvu.txt` has no page markers, so
+splitting it is useless. Take the PDF and walk it page by page with
+`pdftotext -f N -l N`, counting "bolex" against the word count: an
+advertisement is three or more mentions on a page of under 700 words.
+That gives about fifteen candidates per volume, and a 45 dpi montage
+of those sorts them by eye in one look. 1939's are formal and
+technical, 1948's are the dogs-and-horses kind.
+
+**Still unmined, and worth it.** 1941 is untouched. 1939 and 1948 have
+at least ten good pages each beyond the two taken. The same collection
+holds *American Cinematographer* and *Movie Makers* on the same terms.
+
 ### Reachable from here, and used
 
 **ETH Library Zurich, Image Archive** (ba.e-pics.ethz.ch). The best

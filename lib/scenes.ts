@@ -469,6 +469,12 @@ const BY_YEAR: Record<string, Placement> = {
      at the bottom carry the text. */
   "1930": { plate: ar("paillard-works-1925", BEHIND_IN), mode: "behind" },
 
+  /* The H-8 arrives, and the slide is the American distributor selling
+     it the following spring, with the price table that names it. Beside
+     the text rather than behind it: it is a page of small print and a
+     crop would throw away the half that proves what it is. */
+  "1938": { plate: ar("bolex-h8-1939-ad", BESIDE_L), mode: "beside" },
+
   "1939": { plate: ar("paillard-projector-1937", BESIDE_R), mode: "beside" },
   /* The entry is about the American Bolex Company's mail-order
      catalogue, and this is the back of one of them. The front carries
@@ -477,6 +483,13 @@ const BY_YEAR: Record<string, Placement> = {
 
   /* The entry announces the first Bolex Reporter. */
   "1947": { plate: sc("tops-in-its-field", BEHIND_IN), mode: "behind" },
+
+  /* The year the H-8 and H-16 Standards arrive, carried by the H-16 as
+     the American Bolex Company advertised it the spring before. Shown
+     whole rather than cropped: the torn-paper edge is the composition,
+     and a full-bleed slide would square it off into an ordinary
+     photograph of a camera. */
+  "1949": { plate: ar("bolex-masterpiece-1948", BESIDE_R), mode: "beside" },
 
   "1950": { plate: sc("reporter-1967-projector", BESIDE_L), mode: "beside" },
   "1952": { plate: sc("stereo-manual-1952", BESIDE_R), mode: "beside" },
