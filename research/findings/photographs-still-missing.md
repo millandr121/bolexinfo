@@ -127,3 +127,49 @@ and no photograph of any of them has been found in a collection that
 states its terms. 1920 has the only real chance: Hermes typewriter
 advertising from the 1920s would illustrate what the Yverdon plant was
 opened to build.
+
+## The Home Movies pages already surveyed
+
+Both volumes were walked page by page and the Bolex advertisements
+sorted by eye off a contact sheet. Recording them with page numbers so
+that picking one later is a choice rather than a second search. Fetch
+a page with `pdftoppm -r 300 -png -f N -l N <volume>.pdf out`.
+
+**`homemovies06unse`, 1939.** Formal and technical, mostly; the
+American Bolex Company at 155 East 44th Street, New York.
+
+| Page | What it is |
+| --- | --- |
+| 135 | **Used, on 1938.** "When professional cameramen buy", with the H-8 price table |
+| 157 | "Compare feature by feature", a woman holding the camera |
+| 281 | "Thoroughbreds", horses |
+| 325 | "Pedigreed", a dog show |
+| 348 | "Aristocrats, the masters of action", riders |
+| 447 | "Cherished moments", a child |
+| 499 | "Only Bolex 16 and 8mm cameras have these 7 exclusive features", December |
+| 25, 66, 280 | "Bolex because…", with the projector and accessory range |
+
+**`homemovies15unse`, 1948.** Warmer and more illustrated; the company
+has moved to 521 Fifth Avenue.
+
+| Page | What it is |
+| --- | --- |
+| 193 | **Used, on 1942.** "The Winner, on points", the L-8 |
+| 256 | **Used, on 1949.** "Masterpiece", an H-16 |
+| 73 | A skier, with the H-16 |
+| 133 | "Star performer", a ballerina, Model H-16 |
+| 366 | "The secret of Bolex superiority" |
+| 418, 472 | "Craftsmanship: proud heritage for 130 years", a watchmaker at his bench. **This is the 1814 candidate above** |
+| 685 | "At Christmas, as throughout the year, better pictures with Bolex" |
+| 210 | A Davega dealer page, prices rather than pictures |
+
+**`homemovies08unse`, 1941, is not surveyed** and is unlikely to repay
+it: it falls between the bare years, and the one thing it was checked
+for, the L-8, is not in it.
+
+Two cautions for whoever picks next. The 1949 slide is already an
+H-16 and the 1938 slide is already an H turret body, so a third of
+either would read as the same picture twice. And the entries these
+would serve are mostly about companies rather than machines, which is
+the case the "a picture must show what the entry names" rule is
+strictest about.
