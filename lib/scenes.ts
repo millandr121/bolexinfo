@@ -481,6 +481,12 @@ const BY_YEAR: Record<string, Placement> = {
      the opening of the whole page, so it is not used twice. */
   "1941": { plate: sc("b8-portrait-1946", BESIDE_L), mode: "beside" },
 
+  /* The L-8, photographed six years after the entry announces it and
+     named on the page, which is a longer gap than most here and is
+     printed on the slide. Nothing closer exists: the 1941 volume
+     predates the camera and the next one is 1948. */
+  "1942": { plate: ar("bolex-l8-1948-winner", BESIDE_L), mode: "beside" },
+
   /* The entry announces the first Bolex Reporter. */
   "1947": { plate: sc("tops-in-its-field", BEHIND_IN), mode: "behind" },
 

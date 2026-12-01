@@ -216,6 +216,9 @@ test("a timeline placement is backed by the entry's own words", () => {
     /* The entry announces the H-16 Standard among others; the camera
        in the advertisement carries an H 16 turret plate. 1948. */
     "bolex-masterpiece-1948": /H-16/i,
+    /* The entry announces the L-8 and the advertisement is about the
+       L-8 and nothing else. The slide says 1948, six years after. */
+    "bolex-l8-1948-winner": /L-8/i,
   };
   for (const p of ARCHIVAL_PHOTOGRAPHS) {
     if (p.year === undefined) continue;
