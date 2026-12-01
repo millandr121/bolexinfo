@@ -502,6 +502,75 @@ export const ARCHIVAL_PHOTOGRAPHS: readonly ArchivalPhotograph[] = [
     source: "https://archive.org/details/filmo-camera-what-you-see-you-get-1925",
     licence: PUBLIC_DOMAIN,
   },
+  /*
+   * Home Movies, and why it is usable.
+   *
+   * The two below come out of bound volumes of Home Movies, the Los
+   * Angeles amateur monthly, scanned by the Library of Congress for the
+   * Media History Digital Library. The Library states on each item that it
+   * is "unaware of any copyright restrictions", which is the same footing
+   * as the pre-1931 trade press already here and not an assumption made on
+   * this end.
+   *
+   * It matters because it breaks a wall. Everything else in this file from
+   * a magazine is pre-1931, since that is where American copyright reliably
+   * runs out, and the practical effect was that the chronology could be
+   * illustrated up to 1930 and then not at all. These volumes are 1939 and
+   * 1948, and they are full of Paillard's American advertising, which is
+   * the only widely published photography of these cameras when they were
+   * new. There are three volumes in all: 1939, 1941 and 1948.
+   */
+  {
+    slug: "bolex-h8-1939-ad",
+    src: "/archival/bolex-h8-1939-ad.webp",
+    alt:
+      "A full-page advertisement headed When Professional Cameramen Buy, with " +
+      "BOLEX IS THE PREDOMINANT CHOICE reversed out of a black band across the " +
+      "top. A Paillard Bolex H camera fills the left of the page, three lenses " +
+      "on its turret and a long telephoto at the front, photographed against " +
+      "white. A list of features runs up the lower left and a price table sits " +
+      "at the foot beside a small photograph of a woman holding the camera.",
+    title: "The American Bolex Company prices the H-8",
+    when: "1939",
+    year: "1938",
+    note:
+      "The price table is the point: \"Model H-8 with Hugo Meyer f 1.5 12.5mm " +
+      "lens $275.00\", and under it \"Model H-8 for Double Eight film and H-16 " +
+      "for 16mm film\". This is the camera announced the year before, being " +
+      "sold in America a year later, by the company at 155 East 44th Street " +
+      "that was its sole distributor. The body shown is an H turret camera; " +
+      "the 8 and the 16 are outwardly the same machine, which is rather the " +
+      "point of the page.",
+    photographer: "Uncredited; published by the American Bolex Company, New York",
+    collection: "Library of Congress, via the Media History Digital Library",
+    reference: "Home Movies, April 1939, page 151",
+    source: "https://archive.org/details/homemovies06unse",
+    licence: PUBLIC_DOMAIN,
+  },
+  {
+    slug: "bolex-masterpiece-1948",
+    src: "/archival/bolex-masterpiece-1948.webp",
+    alt:
+      "A full-page advertisement on a torn-edged sheet of textured paper. A " +
+      "Paillard Bolex H-16 is photographed in three-quarter view with a leather " +
+      "carrying handle and three lenses on the turret, the largest a 75mm. A " +
+      "card clipped to the page reads BOLEX, and the word Masterpiece is set in " +
+      "script beneath.",
+    title: "Masterpiece",
+    when: "1948",
+    year: "1949",
+    note:
+      "The turret plate reads H 16 F 25. Paillard sold the H-16 on being Swiss " +
+      "and hand-built rather than on any one feature: \"fashioned from the " +
+      "finest materials by consummately skilled Swiss craftsmen\". The copy " +
+      "names no model and gives no price, which for a camera costing what this " +
+      "one did was the confident thing to do.",
+    photographer: "Uncredited; published by the American Bolex Company, New York",
+    collection: "Library of Congress, via the Media History Digital Library",
+    reference: "Home Movies, May 1948",
+    source: "https://archive.org/details/homemovies15unse",
+    licence: PUBLIC_DOMAIN,
+  },
 ];
 
 /** Photographs belonging to a given chronology year, if any. */

@@ -64,3 +64,62 @@ there was a picture that would have filled a hole and told a reader
 something false: the 521 for the 501, the 521 for the 510, and an
 unidentified body for the 250. An empty frame says "we do not have
 this", which is true. The alternative says something that is not.
+
+---
+
+# The bare timeline years, 1 December 2026
+
+Fourteen left of the original twenty-six: 1814, 1898, 1907, 1917,
+1920, 1931, 1932, 1935, 1936, 1942, 1948, 1956, 1962, 1963. Two closed
+today, 1938 and 1949, from Home Movies. See `sources.md` for how that
+source works.
+
+Sorted by what each would actually take, rather than by date.
+
+## Reachable now, with more of the same work
+
+**1942, 1936, 1935.** Home Movies vol 8 is 1941 and has not been
+mined at all. It cannot show the L-8, which is 1942, but the 1948
+volume reaches back in retrospectives and the 1939 one covers the
+American Bolex Company that the 1936 entry founds. Worth a pass.
+
+**1956, 1962.** Wikimedia Commons has CC-licensed modern photographs
+of the exact cameras: `Paillard-Bolex H16 Reflex camera 1956.jpg`
+(CC BY 4.0, 4032x3024, Manuel Schmalstieg) would carry 1956. The
+four-year rule only binds the earliest chapter, so a modern photograph
+is allowed later on as long as the slide prints its real date, which
+is how the 1875 slide already works.
+
+## Blocked on the calendar
+
+**1931, 1932.** Nothing published in those years is public domain in
+the United States until 1 January 2027 and 2028 respectively. There is
+no work to do here; there is a date.
+
+## Blocked on a decision, not on a search
+
+**1814.** Home Movies for 1948 carries an American Bolex Company
+advertisement headed "Craftsmanship: proud heritage for 130 years",
+showing a watchmaker at a bench. It is page 418 of `homemovies15unse`,
+and it is the best illustration of that entry that could ever exist,
+because the entry is a company founded in 1814 and photography did not
+exist yet.
+
+Using it means adding "1814" to the ANACHRONISMS set in
+`tests/timeline-plates.test.ts`, whose own comment says that adding to
+it "is a decision, not a convenience: the next bare year does not get
+in just because it is bare". The precedent is good — 1875 carries the
+works in 1996 and 1910 carries Victor's 1930 advertising, both company
+entries that nobody photographed — and the case here is stronger,
+since the advertisement is itself about the 1814 founding. It was left
+alone rather than decided while nobody was about to disagree.
+
+## Probably never
+
+**1898, 1907, 1917, 1920.** Birt Acres' Birtac, Bell & Howell's
+founding, their 17.5mm prototype, Paillard opening at Yverdon. All
+four are pre-1931 and so would be free to use if a photograph existed,
+and no photograph of any of them has been found in a collection that
+states its terms. 1920 has the only real chance: Hermes typewriter
+advertising from the 1920s would illustrate what the Yverdon plant was
+opened to build.
