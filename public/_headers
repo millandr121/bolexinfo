@@ -1,10 +1,55 @@
+# How long each kind of file may be kept.
+#
+# Cloudflare Pages serves everything with `max-age=0, must-revalidate` unless
+# told otherwise, which means a reader's browser asks again about every file
+# on every visit. Measured on 6 December 2026: the HTML came back
+# `cf-cache-status: DYNAMIC` and every asset `max-age=14400, must-revalidate`,
+# with a time to first byte around 0.42s from a machine in the same region as
+# the edge that served it. A cached edge hit is tens of milliseconds, so the
+# headroom is real.
+#
+# The HTML is deliberately left alone. Caching a page at the edge needs a
+# Cache Rule in the dashboard rather than a header here, and it trades a
+# faster first byte for the chance of serving yesterday's page after a
+# deployment. The files below carry no such risk, which is why they are the
+# part done in code.
+
+# Hashed by content: the filename contains a digest of the bytes, so this URL
+# can never return anything different. If the file changes the hash changes
+# and it is a different URL. A year, and `immutable` so a browser does not
+# even revalidate on a reload. This is the big one: ten of these load on
+# every page, and they were being re-checked every four hours for files that
+# mathematically cannot have changed. Fonts live here too.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photographs: Michael's own, the ones sourced since, and the timeline plates.
+# Not content-hashed, so a week rather than a year. A plate that gets recropped
+# should reach people in days. 35 MB between them.
+/images/*
+  Cache-Control: public, max-age=604800
+/sourced/*
+  Cache-Control: public, max-age=604800
+/archival/*
+  Cache-Control: public, max-age=604800
+
+# Scans of documents printed in 1959 and 1971. These are as fixed as anything
+# on this site gets, and at 26 MB they are the most expensive thing to fetch
+# twice. A month, which still leaves room to replace one with a better scan.
+/manuals/*
+  Cache-Control: public, max-age=2592000
+
 # Headers for the preserved original site.
 #
-# Both rules below exist because the archived pages must not be edited: adding
-# a meta tag or stripping a script from them would alter the record. A header
-# changes how they are served without changing a byte of what is served.
+# The first two rules exist because the archived pages must not be edited:
+# adding a meta tag or stripping a script from them would alter the record. A
+# header changes how they are served without changing a byte of what is served.
 
 /original/*
+  # Frozen by definition. These pages are a record of what the site looked
+  # like in 2013 and will never be rewritten, so a month costs nothing.
+  Cache-Control: public, max-age=2592000
+
   # The preserved pages are a second copy of content the modern pages already
   # carry. Indexing both would split the archive against itself and risk
   # surfacing the 2000s markup ahead of the restoration.
