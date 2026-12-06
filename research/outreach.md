@@ -26,8 +26,8 @@ anywhere on the site.** Same as with Michael's work.
 | 1 | **Forum technicians** | cinetinker@gmail.com · bolextech@gmail.com | Permission to quote, and possibly their own material |
 | 8c–8e | **Ditto, Wilhelm, Bornand** | see each draft | Three specific directory gaps |
 | 11 | **A wanted post** | the group, and any forum | Scans, bulletins, the June 1971 price list |
-| 5 | **Martine Desarzens** | notrehistoire.ch only (private person) | The only Bogopolsky material found anywhere |
-| 7 | **notrehistoire contributors** | notrehistoire.ch only (private people) | More than they have uploaded, usually |
+| 5 | **Martine Desarzens** | via info@notrehistoire.ch (she publishes none) | The only Bogopolsky material found anywhere |
+| 7 | **notrehistoire contributors** | via info@notrehistoire.ch — check the licence first | More than they have uploaded, usually |
 | 6 | **Bolex International SA** | contact form on bolex.com | The best early photographs that exist. Expect silence. |
 | 3 | **Michael Tisdale** | — | Not drafted. Andrew's decision alone. |
 
@@ -251,11 +251,45 @@ Holds the only Bogopolsky material found on any source:
 `La caméra de Paillard & Cie SA; le cinéma de Jacques Boolsky` and
 `La camera de Paillard et le cinéma de Boolsky`, both reserved.
 
-**Contact: through notrehistoire.ch, and only through it.** She is a
-private person, not an institution or a business, and the platform's
-own messaging is where she chose to be reachable. No email is published
-and none should be hunted for. The same goes for every private
-contributor in section 7.
+**Contact: she publishes no address, so go via the platform.** She is
+a private person rather than an institution, and no email of hers
+should be hunted for. That much stands. But the platform itself has a
+published address and offers to help, which an earlier version of this
+file wrongly said did not exist:
+
+**info@notrehistoire.ch** — "Pour tout contact avec la plateforme", on
+notrehistoire.ch/pages/nous-contacter. The site is run by FONSART and
+is entirely JavaScript-rendered, which is why an ordinary fetch of it
+comes back blank; it has to be read in a browser.
+
+**Read their rights page first: notrehistoire.ch/pages/lic.** It sets
+out three licences and it decides how much of this section is even
+needed:
+
+- **CC BY-NC-ND** — usable "sans qu'elles doivent vous adresser une
+  demande préalable", with the author credited, no commercial use and
+  no modification. **No ask required at all.** That is exactly how
+  this site already uses several notrehistoire images.
+- **Domaine public** — free use, no credit required.
+- **Tous droits réservés** — "l'utilisation de ce document doit faire
+  préalablement l'objet d'une autorisation qui vous est adressée
+  puisque vous en êtes l'auteur". Permission comes **from the
+  contributor**, not from FONSART. So the platform cannot grant this
+  for her; it can only help you reach her.
+
+They also say "nous sommes à votre disposition pour tous
+renseignements complémentaires ... en nous écrivant à
+info@notrehistoire.ch", so asking them how to reach a member is a fair
+use of that address.
+
+Worth knowing while surveying: Swiss copyright runs 70 years from the
+author's death, and **50 years from creation for photographs without
+individual character**. A plain record shot of a factory from the
+1950s may already be out of copyright on that second rule.
+
+The same applies to every private contributor in section 7: check the
+licence on the item before spending an ask, because a third of them
+may need no ask.
 
 > Objet: Vos documents sur Paillard et Jacques Boolsky
 >
