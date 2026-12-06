@@ -15,6 +15,31 @@ anywhere on the site.** Same as with Michael's work.
 
 ---
 
+## The list, in the order worth sending
+
+| # | Who | Where | What it unblocks |
+| --- | --- | --- | --- |
+| 9 | **Super8Data**, Carlos Pradera Jordana | carlos_pradera@yahoo.es | Seven of the nine object pages with no photograph. Nothing else will. |
+| 4 | **Musée d'Yverdon et région** | notrehistoire.ch, or the museum | The only pictures anywhere of Bolexes being built and repaired |
+| 10 | **Pacific Rim Camera**, Mike Otto | staff@pacificrimcamera.com | Two missing price lists for $35, and a courtesy long overdue |
+| 8a | **The Facebook group**, a post | Andrew posts as a member | Technicians confirming their own entries |
+| 1 | **Forum technicians** | cinematography.com profiles | Permission to quote, and possibly their own material |
+| 8c–8e | **Ditto, Wilhelm, Bornand** | see each draft | Three specific directory gaps |
+| 11 | **A wanted post** | the group, and any forum | Scans, bulletins, the June 1971 price list |
+| 5 | **Martine Desarzens** | notrehistoire.ch | The only Bogopolsky material found anywhere |
+| 7 | **notrehistoire contributors** | notrehistoire.ch | More than they have uploaded, usually |
+| 6 | **Bolex International SA** | bolex.com | The best early photographs that exist. Expect silence. |
+| 3 | **Michael Tisdale** | — | Not drafted. Andrew's decision alone. |
+
+**Section 2 is mostly spent.** It was written to chase an H-9
+photograph from Instagram or a Catawiki seller. The Science Museum
+Group turns out to hold one as object co241086 under CC BY-NC-SA,
+which needs no permission at all, only a download from a connection
+their server will answer. That is a step in run-at-home.md now. Keep
+the draft for the next photographer, but do not spend the ask here.
+
+---
+
 ## 1. The forum technicians
 
 To Dom Jaeger, Simon Wyss, Jean-Louis Seguin and others whose posts would
@@ -363,3 +388,198 @@ easy no.
 > If he does, I need the town, what he takes in, and whatever contact
 > he is happy to have public. If he would rather not, that is the end
 > of it and I will not mention him.
+
+---
+
+## 9. Super8Data (filmkorn.org)
+
+**The single biggest unblock on the object pages.** Seven of the nine
+models with no photograph are late Super 8 machines, and Super8Data has
+photographed all of them. Wikimedia Commons, museum-digital and every
+Bolex document Pacific Rim holds were swept and closed none of these;
+see findings/photographs-still-missing.md. This is asking, not
+searching, and there is no second route.
+
+The models: the **250**, the **5122 Sound Macrozoom**, the **564 XL
+Auto Focus Sound**, and the projectors **SM 80 Programmatic**, **Sound
+714**, **Sound 715** and **Sound 815**.
+
+**Contact: Carlos Pradera Jordana, Barcelona — carlos_pradera@yahoo.es**
+(a plain mailto link in the site's own footer). The domain reads German
+and the site is in English, but it is run from Spain, so Spanish is
+probably the kinder opener.
+
+Worth knowing before writing: the footer and page title both say
+**"copyleft"** and nowhere says what that means in practice. No terms,
+no licence named, and the individual model pages carry no credit line
+at all. That is a good sign about intent and not something to rely on,
+which is the exact reason to ask.
+
+> Subject: Photographs of seven Bolex Super 8 machines
+>
+> Hello,
+>
+> I look after bolexcollector.org, which keeps Michael Tisdale's
+> BolexCollector.com online and carries it on. It is an archive with no
+> advertising and nothing for sale.
+>
+> Seven models in the catalogue have an entry, specifications and no
+> photograph at all, and they are all late Super 8: the 250, the 5122
+> Sound Macrozoom, the 564 XL Auto Focus Sound, and the SM 80
+> Programmatic, Sound 714, Sound 715 and Sound 815 projectors. I have
+> been through Wikimedia Commons, the European museum collections and
+> every piece of Bolex sales literature I can find, and none of them
+> has a picture of any of these. Super8Data has all seven.
+>
+> Would you let me use your photographs of those machines? Every one
+> would be credited to Super8Data by name on the page it appears on,
+> with a link back to your entry for that model, and I would use
+> whatever size you prefer. If you would rather I used only some of
+> them, or none, that is a fine answer too.
+>
+> Your database is the only place several of these cameras are
+> properly recorded, and I would rather ask than take.
+>
+> Thanks for your time,
+> Andrew
+
+Spanish, probably the better one to send:
+
+> Asunto: Fotografías de siete aparatos Bolex Super 8
+>
+> Hola Carlos,
+>
+> Me ocupo de bolexcollector.org, un sitio que mantiene en línea
+> BolexCollector.com de Michael Tisdale y lo continúa. Es un archivo,
+> sin publicidad y sin nada a la venta.
+>
+> Hay siete modelos en el catálogo que tienen ficha y características
+> técnicas pero ninguna fotografía, y todos son Super 8 tardíos: la
+> 250, la 5122 Sound Macrozoom, la 564 XL Auto Focus Sound, y los
+> proyectores SM 80 Programmatic, Sound 714, Sound 715 y Sound 815. He
+> revisado Wikimedia Commons, las colecciones de museos europeos y toda
+> la documentación comercial de Bolex que he podido encontrar, y
+> ninguna tiene imagen de estos aparatos. Super8Data los tiene los
+> siete.
+>
+> ¿Me permitiría usar sus fotografías de esos modelos? Cada una
+> llevaría el crédito a Super8Data en la página donde aparezca, con un
+> enlace a su ficha de ese modelo, y usaría el tamaño que usted
+> prefiera. Si prefiere que use solo algunas, o ninguna, también me
+> parece bien.
+>
+> He visto que el sitio dice "copyleft" pero no encuentro las
+> condiciones concretas, así que prefiero preguntar antes que suponer.
+>
+> Su base de datos es el único lugar donde varias de estas cámaras
+> están documentadas en condiciones, y prefiero pedir permiso a
+> servirme.
+>
+> Muchas gracias por su tiempo,
+> Andrew
+
+---
+
+## 10. Pacific Rim Camera
+
+**Contact: staff@pacificrimcamera.com**, or 503-370-7461, or Pacific
+Rim Camera, PO Box 1589, Silverton, OR 97381. Their orders page says
+"the best way to contact us is by email" and that an order can be just
+an email listing what you want, with item numbers. Payment by PayPal,
+card, cheque or money order once they reply with availability and
+postage. **Mike Otto** founded it and writes the website, so the note
+is addressed to him.
+
+Two separate things in one note, and the second one is overdue.
+
+**The purchase.** Their shop catalogue, which is a different thing from
+the free reference library the archive has swept four times, sells the
+paper itself. Three items close two known gaps and one nobody knew
+existed:
+
+| Item | What | Price |
+| --- | --- | --- |
+| 83708 | Bolex price list, February 1969 | $10.00 |
+| 78425 | Bolex price list, July 1971 (the EX+ copy) | $10.00 |
+| 135524 | Bolex price list, June 1969, eight pages | $15.00 |
+
+**The courtesy.** The site already hosts recompressed copies of fifteen
+of their scanned technical bulletins, credited to them on the page with
+a link to their library and a note saying their originals are sharper.
+That was done without asking, on the reasoning that a library existing
+in one place exists conditionally. They should be told, and offered the
+chance to say no.
+
+> Subject: Three price lists, and a thank you
+>
+> Hello Mike,
+>
+> I look after bolexcollector.org, a preservation site for
+> Paillard-Bolex cameras. It keeps Michael Tisdale's BolexCollector.com
+> readable now that the original is down. No advertising, nothing for
+> sale.
+>
+> First, I would like to buy three items from your catalogue:
+>
+> - 83708, Bolex price list, February 1969, $10.00
+> - 78425, Bolex price list, July 1971, EX+, $10.00
+> - 135524, Bolex price list, June 1969, eight pages, $15.00
+>
+> Could you tell me how you would like me to pay and where to send it?
+>
+> Second, and more importantly, a thank you and a confession. Your
+> reference library is the best single source of Bolex paper anywhere,
+> and I have leaned on it heavily. Fifteen of your scanned technical
+> bulletins are hosted on my site, recompressed so they load on a
+> phone, each one credited to Pacific Rim Camera with a link to your
+> library and a note that your originals are larger and sharper and
+> worth going to.
+>
+> I did that without asking, on the reasoning that a library which
+> exists in one place exists conditionally, which is the whole lesson
+> of this project. But it is your work and your scanning, so if you
+> would rather I linked to you instead of hosting copies, or credited
+> you differently, tell me and I will change it the same day.
+>
+> Thanks either way. The library has been enormously useful.
+>
+> Andrew
+
+---
+
+## 11. A "wanted" post, for the group and the forums
+
+Not a permission ask. A public list of what is missing, because the
+only route left for most of it is somebody who owns one. Worth posting
+once in the Bolex group and once on any forum that will have it, and
+worth repeating in a year.
+
+> **Things this archive is still missing, if anyone has them**
+>
+> I run bolexcollector.org, which is Michael Tisdale's
+> BolexCollector.com brought back online and carried on. A few gaps
+> have turned out to be unclosable by searching, so I am asking
+> instead. If you have any of these, even a phone photograph of the
+> pages would do.
+>
+> **Michael's ephemera scans.** Ninety-five of the full-size scans on
+> his ephemera pages were never captured before the site went down.
+> Only the thumbnails survive, and the pages say so. These were
+> photographs of his own collection, so they existed nowhere else. If
+> you ever saved any of those pages, or have the same piece of
+> advertising yourself, it would fill a real hole.
+>
+> **Bolex Technical Bulletins.** Fifteen survive and are hosted on the
+> site. The series runs to at least 36. Missing: 3, 5, 7 to 12, 15 to
+> 18, 20 to 23, 25, 28 to 30, and 34.
+>
+> **Price lists.** A June 1971 Super 8 list is named by its successor
+> and has not been found anywhere.
+>
+> **Photographs of nine machines** that have an entry and no picture:
+> the H-9, the 250, the 5122 Sound Macrozoom and the 564 XL Auto Focus
+> Sound, and the projectors 501, 510, SM 80 Programmatic, Sound 714,
+> Sound 715 and Sound 815.
+>
+> Everything gets credited to whoever provides it, by whatever name
+> they want, and nothing is sold or carries advertising.
