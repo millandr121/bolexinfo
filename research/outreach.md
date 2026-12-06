@@ -20,15 +20,15 @@ anywhere on the site.** Same as with Michael's work.
 | # | Who | Where | What it unblocks |
 | --- | --- | --- | --- |
 | 9 | **Super8Data**, Carlos Pradera Jordana | carlos_pradera@yahoo.es | Seven of the nine object pages with no photograph. Nothing else will. |
-| 4 | **Musée d'Yverdon et région** | notrehistoire.ch, or the museum | The only pictures anywhere of Bolexes being built and repaired |
+| 4 | **Musée d'Yverdon**, Corinne Sandoz | corinne.sandoz@musee-yverdon-region.ch | The only pictures anywhere of Bolexes being built and repaired |
 | 10 | **Pacific Rim Camera**, Mike Otto | staff@pacificrimcamera.com | Two missing price lists for $35, and a courtesy long overdue |
 | 8a | **The Facebook group**, a post | Andrew posts as a member | Technicians confirming their own entries |
-| 1 | **Forum technicians** | cinematography.com profiles | Permission to quote, and possibly their own material |
+| 1 | **Forum technicians** | cinetinker@gmail.com · bolextech@gmail.com | Permission to quote, and possibly their own material |
 | 8c–8e | **Ditto, Wilhelm, Bornand** | see each draft | Three specific directory gaps |
 | 11 | **A wanted post** | the group, and any forum | Scans, bulletins, the June 1971 price list |
-| 5 | **Martine Desarzens** | notrehistoire.ch | The only Bogopolsky material found anywhere |
-| 7 | **notrehistoire contributors** | notrehistoire.ch | More than they have uploaded, usually |
-| 6 | **Bolex International SA** | bolex.com | The best early photographs that exist. Expect silence. |
+| 5 | **Martine Desarzens** | notrehistoire.ch only (private person) | The only Bogopolsky material found anywhere |
+| 7 | **notrehistoire contributors** | notrehistoire.ch only (private people) | More than they have uploaded, usually |
+| 6 | **Bolex International SA** | contact form on bolex.com | The best early photographs that exist. Expect silence. |
 | 3 | **Michael Tisdale** | — | Not drafted. Andrew's decision alone. |
 
 **Section 2 is mostly spent.** It was written to chase an H-9
@@ -43,8 +43,25 @@ the draft for the next photographer, but do not spend the ask here.
 ## 1. The forum technicians
 
 To Dom Jaeger, Simon Wyss, Jean-Louis Seguin and others whose posts would
-be quoted. They can be reached through cinematography.com itself, or in
-Jean-Louis Seguin's case through his repair business.
+be quoted. They can be reached through cinematography.com itself, or at
+the addresses below.
+
+**Contacts:**
+
+- **Dom Jaeger**, Cinetinker, Melbourne — **cinetinker@gmail.com**. His
+  own business address, and he is already in the directory. The
+  strongest name on this list: 95 posts across 70 threads, 2010 to
+  2025, and other members send people to him unprompted.
+- **Jean-Louis Seguin**, Montreal — **bolextech@gmail.com**. Secondhand:
+  another member posted it on the forum in 2016 as the way to reach
+  him, so it is public but it did not come from him. Worth opening with
+  that rather than pretending otherwise.
+- **Simon Wyss**, Äsch, Basel-Landschaft — no email found. The directory
+  has **+41 77 406 65 65**. Otherwise his cinematography.com profile.
+
+Everyone else: message them through their cinematography.com profile.
+Do not go looking for private addresses; the forum is where they chose
+to be reachable.
 
 > Subject: Preserving the cinematography.com Bolex forum
 >
@@ -115,60 +132,115 @@ published on notrehistoire.ch under "Tous droits réservés":
 - `Paillard SA (Sainte-Croix)`
 
 Nothing else found anywhere shows Bolex cameras actually being built or
-repaired. They are a public museum, they chose to publish these openly,
-and the request is non-commercial heritage use, so this is a far better
-prospect than a company.
+repaired. They are a public museum and the request is non-commercial
+heritage use, so this is a far better prospect than a company.
 
-Reachable through notrehistoire.ch or the museum directly.
+**Contact: Corinne Sandoz, conservatrice des collections —
+corinne.sandoz@musee-yverdon-region.ch**, which is the address the
+museum itself prints on its image-ordering page. General enquiries go
+to info@musee-yverdon-region.ch. Place Pestalozzi 11, 1400
+Yverdon-les-Bains (the administration also gives Le Château, Case
+Postale 251, 1401 Yverdon-les-Bains). Tel +41 24 520 75 88
+(administration), +41 24 425 93 10 (château). The director is Vincent
+Fontana. Write in French.
 
-> Subject: Using a few of your Bolex photos
+**Read this before sending: it is not a favour, it is a service, and
+that is better.** The museum runs a "Commande d'images" page, and the
+terms there change the shape of the ask:
+
+- **"Dès CHF 50.-, selon devis."** From 50 francs, by quote.
+- The fee "comprend la recherche dans les collections, la
+  numérisation, le transfert du fichier haute définition ainsi que la
+  cession des droits d'auteur pour l'usage annoncé". So it buys a
+  proper high-resolution scan **and the rights for the stated use**,
+  which is cleaner than any permission a private collector can give.
+- Scientific publications with a university, HE or museum affiliation
+  "peuvent prétendre à la gratuité, sur demande". This archive has no
+  such affiliation, so assume it pays. It is worth mentioning what the
+  site is and letting them decide rather than claiming a concession.
+- Their credit line is **© MYR**.
+
+And the detail that makes this the biggest opportunity on the list:
+the museum "conserve près d'un demi-million de clichés photographiques
+du Nord vaudois, couvrant tous les domaines et tout le 20e siècle".
+Half a million negatives of the region across the whole century, of
+which the five on notrehistoire are whatever somebody happened to
+upload. **Paillard was the largest employer in the area.** So the
+question to ask is not only about those five, it is what else is in
+the drawer, and the search is included in the fee.
+
+> Objet: Demande d'images, usine Paillard et atelier Bolex
 >
-> Bonjour,
+> Bonjour Madame Sandoz,
 >
-> I look after bolexcollector.org, a small preservation site for
-> Paillard-Bolex cameras. It keeps Michael Tisdale's BolexCollector.com
-> readable while the original site is down. There is no advertising on
-> it and nothing is for sale. It is just an archive.
+> Je m'occupe de bolexcollector.org, un site d'archives consacré aux
+> caméras Paillard-Bolex. Il maintient en ligne le site
+> BolexCollector.com de Michael Tisdale, hors service depuis quelque
+> temps, et le poursuit. Il n'y a aucune publicité et rien n'est à
+> vendre.
 >
-> I came across your photos on notrehistoire.ch, the Paillard assembly
-> line at Yverdon and the Bolex repair workshop. They are the only
-> pictures I have found anywhere of these cameras actually being built
-> and repaired, which is a real gap in what is online about Bolex.
+> J'ai vu sur notrehistoire.ch vos photographies de l'usine Paillard à
+> Yverdon et de l'atelier de réparation Bolex. Ce sont les seules
+> images que j'aie trouvées, où que ce soit, montrant ces caméras en
+> cours de fabrication et de réparation. C'est une lacune réelle dans
+> tout ce qui existe en ligne sur Bolex.
 >
-> Would you be happy for me to use a few of them on the site? I would
-> credit the Musée d'Yverdon et région on every photo and link back to
-> notrehistoire.ch. If you would rather I used only one or two, or
-> smaller versions, that is completely fine, and if the answer is no
-> that is fine too.
+> J'ai lu votre page Commande d'images et je suis prêt à passer
+> commande dans les conditions habituelles. Deux questions:
 >
-> Thanks very much,
+> 1. Pourriez-vous m'établir un devis pour deux ou trois de ces
+>    images, en haute définition, pour une publication en ligne non
+>    commerciale? Je crédite © MYR sur chaque image.
+>
+> 2. Votre collection compte près d'un demi-million de clichés du Nord
+>    vaudois, et Paillard était le principal employeur de la région.
+>    Au-delà de ce qui est sur notrehistoire, qu'est-ce que le fonds
+>    contient sur Paillard, Bolex ou l'usine d'Yverdon? Je serais très
+>    intéressé par ce qui montre les ateliers, les ouvrières et
+>    ouvriers, ou les machines.
+>
+> Je précise que le site n'a aucune affiliation universitaire ou
+> muséale, donc je ne prétends à aucune gratuité. Je préfère payer et
+> faire les choses correctement.
+>
+> Avec mes meilleures salutations,
 > Andrew
 
-French version, probably the better one to send:
+English, if it is ever needed:
 
-> Objet: Utilisation de quelques-unes de vos photos Bolex
+> Subject: Image order, Paillard works and the Bolex repair shop
 >
-> Bonjour,
+> Dear Ms Sandoz,
 >
-> Je m'occupe de bolexcollector.org, un petit site de préservation
-> consacré aux caméras Paillard-Bolex. Il garde accessible le site
-> BolexCollector.com de Michael Tisdale pendant que l'original est hors
-> ligne. Il n'y a aucune publicité et rien n'est à vendre, c'est
-> simplement une archive.
+> I look after bolexcollector.org, an archive site about
+> Paillard-Bolex cameras. It keeps Michael Tisdale's
+> BolexCollector.com online now that the original has gone down, and
+> carries it on. There is no advertising and nothing is for sale.
 >
-> J'ai vu vos photos sur notrehistoire.ch, la chaîne de montage Paillard
-> à Yverdon et l'atelier de réparation Bolex. Ce sont les seules images
-> que j'ai trouvées montrant ces caméras en cours de fabrication et de
-> réparation, ce qui manque vraiment dans ce qui existe en ligne sur
-> Bolex.
+> I found your photographs on notrehistoire.ch of the Paillard works
+> at Yverdon and the Bolex repair workshop. They are the only images I
+> have found anywhere of these cameras actually being built and
+> repaired, which is a real gap in what exists online about Bolex.
 >
-> Accepteriez-vous que j'en utilise quelques-unes sur le site? Je
-> crédite le Musée d'Yverdon et région sur chaque photo et je mets un
-> lien vers notrehistoire.ch. Si vous préférez que je n'en prenne qu'une
-> ou deux, ou en plus petite taille, cela me va très bien, et si c'est
-> non, aucun souci.
+> I have read your Commande d'images page and I am happy to order on
+> the usual terms. Two questions:
 >
-> Merci beaucoup,
+> 1. Could you quote me for two or three of those images at high
+>    resolution, for non-commercial online publication? Every one
+>    would be credited © MYR.
+>
+> 2. Your collection holds close to half a million negatives of the
+>    Nord vaudois, and Paillard was the region's largest employer.
+>    Beyond what is on notrehistoire, what does the collection hold on
+>    Paillard, Bolex or the Yverdon works? I would be particularly
+>    interested in anything showing the workshops, the people working
+>    in them, or the machinery.
+>
+> To be clear, the site has no university or museum affiliation, so I
+> am not claiming the concession. I would rather pay and do this
+> properly.
+>
+> Kind regards,
 > Andrew
 
 ---
@@ -178,7 +250,12 @@ French version, probably the better one to send:
 Holds the only Bogopolsky material found on any source:
 `La caméra de Paillard & Cie SA; le cinéma de Jacques Boolsky` and
 `La camera de Paillard et le cinéma de Boolsky`, both reserved.
-Reachable through notrehistoire.ch.
+
+**Contact: through notrehistoire.ch, and only through it.** She is a
+private person, not an institution or a business, and the platform's
+own messaging is where she chose to be reachable. No email is published
+and none should be hunted for. The same goes for every private
+contributor in section 7.
 
 > Objet: Vos documents sur Paillard et Jacques Boolsky
 >
@@ -226,6 +303,11 @@ English, if easier:
 bolex.com states that all pictures on it are the property of Bolex
 International SA and may not be reproduced without written permission,
 so nothing from there is used. They still trade from Sainte-Croix.
+
+**Contact: the form on bolex.com.** No address is recorded here, and
+bolex.com answers automated requests with a 406, so it could not be
+read from the build session to find one. Get it from the site in a
+browser, or use their contact form.
 
 Worth asking, but expect silence. A company has no particular reason to
 answer, and the material we most want (the early factory, Moïse
@@ -293,6 +375,21 @@ Written to be sent by Andrew as a group member. Laid back, short, no
 em dashes. The point of each is to get a person to confirm their own
 details so the listing stops resting on hearsay, and to give them an
 easy no.
+
+**Addresses already in the directory**, for the ones you would write to
+rather than post at:
+
+| Who | Where | Contact |
+| --- | --- | --- |
+| Dom Jaeger, Cinetinker | Melbourne, Australia | cinetinker@gmail.com |
+| Guido Wilhelm | Milan, Italy | wtv.milan@gmail.com |
+| Pigeon Creek Camera | Janetville, Ontario | contact@pigeoncreekcamera.com |
+| Du-All Camera | Westfield, New Jersey | duall529@aol.com · +1 212-643-1042 |
+| Visual Products | Wellington, Ohio | sales@visualproducts.com · +1 440-647-4999 |
+| Abdul Setoua, Cine Repair | Queens, New York | cinerepair@aol.com |
+| Simon Wyss | Äsch, Switzerland | +41 77 406 65 65 |
+| High Line Camera Rentals | Los Angeles | +1 213-444-2422 |
+| TCS Cinevideo | Brooklyn, New York | +1 212-247-6517 |
 
 ### 8a. A post to the group
 
