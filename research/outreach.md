@@ -120,6 +120,67 @@ the ask is small.
 Not drafted. Nothing is sent to him without Andrew deciding to, and the
 site says nothing about permission in the meantime.
 
+### What we know about reaching him, as of 7 December 2026
+
+**His published address is dead.** The contact page preserved at
+`archive/wayback/contact.html` gives it as an image rather than text,
+deliberately, with the note "to prevent spam, you'll have to manually
+enter the email address". The image is `archive/wayback/images/name.jpg`
+and it reads **mtisdale@bolexcollector.com**.
+
+That address cannot receive anything. bolexcollector.com has **no MX
+records at all**, so there is nowhere for mail to be delivered.
+
+**But the domain is alive, and that is the urgent part.** RDAP from
+Verisign:
+
+| | |
+| --- | --- |
+| Status | active |
+| Registered | 11 December 2005 |
+| **Expires** | **11 December 2026** |
+| Last changed | 10 November 2025 |
+| Registrar | DreamHost, LLC |
+
+Two readings of that, and the second is why this is written down.
+
+Someone was still paying for it thirteen months ago, which is a
+reasonable sign that Michael was still about in late 2025.
+
+And last year's renewal landed on 10 November, a month before the
+anniversary. This year that month has come and gone with no change to
+the record. **It looks like it is not renewing.** That is an inference
+from one date and not a fact, but the stake is a twenty-one-year-old
+domain that the forum corpus links to from dozens of posts.
+
+What happens next, in the ordinary course: expiry on the 11th, then
+roughly a month of grace in which only the registrant can renew at the
+normal price, then about a month of redemption at a punitive price,
+then it drops and anyone may register it. So nothing is lost on the
+11th. Somewhere around February it could become anyone's, and a domain
+with two decades of inbound links is worth something to people who
+point them at advertising.
+
+**Live routes he published himself**, from the same contact page:
+
+- Twitter, **@bolexcollector**
+- A Facebook page for Bolex Collector, separate from the users' group
+- The users' group itself, where somebody may simply know him
+
+**He is not in the forum corpus.** 1,929 posts across 571 threads
+mention bolexcollector.com constantly and he never posted under his own
+name. So there is no cinematography.com profile to message.
+
+### If the domain does drop
+
+Worth thinking about before it happens rather than in a hurry
+afterwards. Registering it to protect it, and to point it at the
+archive or simply hold it for him, is a defensible thing for a
+preservation project to do, and far better than the alternative. It is
+also still his, and taking it while he cannot be reached is a different
+act from being given it. If it is done, the honest version is to say
+publicly that it is being held for him and to mean it.
+
 ---
 
 ## 4. Musée d'Yverdon et région (MYR)
