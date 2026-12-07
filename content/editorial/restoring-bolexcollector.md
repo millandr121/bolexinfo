@@ -60,3 +60,15 @@ which is the only way a reference like this stays useful.
 
 If you have something that belongs here, a correction, a model that is missing,
 a scan of a brochure or a photograph, please [send it](/suggest).
+
+## Who this is not
+
+This archive is independent. It is not connected with Bolex International
+S.A., with Paillard, or with any company that made or sells this equipment.
+Bolex and Paillard are their owners' names and marks, used here to refer to
+the cameras those companies made, which is the only way to write about them.
+
+Nothing here is for sale and the site carries no advertising. Where a
+document, photograph or scan belongs to somebody else, the page it appears
+on says so and says who. If something of yours is here and you would rather
+it were not, [say so](/suggest) and it comes down.

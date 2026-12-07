@@ -347,30 +347,98 @@ Worth asking, but expect silence. A company has no particular reason to
 answer, and the material we most want (the early factory, Moïse
 Paillard, Bogopolsky) may not be theirs to give anyway.
 
-> Subject: A few old photos for a Bolex archive
+**Send this one last, and not before the Musée d'Yverdon has answered.**
+That museum holds half a million negatives of the region where Paillard
+was the largest employer, and it will sell high-resolution scans with
+the rights included for about CHF 50. If it delivers, most of what this
+letter asks for arrives from somebody who wants to supply it, and there
+is no reason to spend an ask here at all.
+
+Two things that changed before this draft, and the letter now rests on
+both:
+
+- **The site says it is not them.** Until 7 December 2026 nothing
+  anywhere on bolexcollector.org said the archive was unaffiliated with
+  Bolex International. That line is now in the footer of every page and
+  in About. It is the honest position and it removes the only objection
+  with any teeth, so it should be in place before anyone at the company
+  reads the site.
+- **There is something worth showing now.** The timeline runs 1814 to
+  1970 with period advertising, the service manuals are up, and the
+  catalogue is nearly complete. A link does more work than a paragraph
+  of description.
+
+On the two service manuals: see the optional paragraph at the end. It is
+a real decision and it is not obviously right either way.
+
+> Subject: Bolex history, from an independent archive
 >
 > Hello,
 >
-> I run bolexcollector.org. It is a preservation site for
-> Paillard-Bolex cameras and projectors, and it keeps Michael Tisdale's
-> BolexCollector.com readable while the original is offline. There is
-> no advertising on it and nothing is for sale.
+> I look after bolexcollector.org. It keeps Michael Tisdale's
+> BolexCollector.com readable now that the original has gone offline,
+> and carries it on. It is an independent archive, not connected with
+> Bolex International, and the site says so on every page. There is no
+> advertising and nothing is for sale.
 >
-> The part I am stuck on is the early history. There is very little
-> online about the first decades, and the historical photos on your
-> company page are the best I have seen. I noticed the site says they
-> cannot be reproduced without permission, so I have not used any.
+> It may be worth thirty seconds of your time to look at:
+> bolexcollector.org/timeline
 >
-> Would you consider letting me use a few of them? I am thinking of
-> the early factory and the founders rather than anything current. I
-> would credit Bolex International SA on each one and link to your
-> site. Even two or three would make a real difference to the
-> timeline.
+> The part I cannot solve is the early history. The chronology runs
+> from Moïse Paillard in 1814 to 1970, and the first century of it is
+> almost entirely unillustrated, because nothing from those years is
+> published anywhere under terms that let me use it. The historical
+> photographs on your own site are the best I have seen. I noticed
+> they may not be reproduced without permission, so I have used none
+> of them.
 >
-> Happy to send a link to what I have built so far if that helps.
+> Would you consider letting me use a few? What I am short of is the
+> early factory at Sainte-Croix, Moïse Paillard, and Jacques
+> Bogopolsky. Three or four would change the whole first half of the
+> timeline. Each one would be credited to Bolex International S.A.
+> with a link to your site, at whatever size you prefer, and removed
+> the day you asked.
 >
-> Thanks for your time,
+> I realise there is nothing much in this for you, so I will say the
+> one thing there might be: the people reading this site are the ones
+> still running sixty-year-old H-16s, and most of what they need to
+> keep doing that is no longer printed anywhere. That is the whole
+> reason the archive exists.
+>
+> Thanks for your time either way.
+>
 > Andrew
+> mail@bolexcollector.org
+
+**Who to send it to.** bolex.com answers automated requests with a 406,
+so no address could be read from here; find their contact route in a
+browser. If all there is is a web form, keep it short, because forms
+truncate and nobody forwards a wall of text. If you can find a named
+person who handles heritage, archives or communications, write to them
+instead: a general company inbox is where this kind of letter goes to
+die.
+
+**The optional paragraph, if you decide to volunteer the manuals.**
+Paste it before the sign-off:
+
+> I should also mention something rather than leave you to find it.
+> Two Bolex service manuals are hosted on the site, the Paillard 1961
+> spare parts and service instructions and your own 1971 edition. They
+> came from scans that have been public on the Internet Archive since
+> 2022. I put them up because the cameras have long outlived the
+> service network and the people repairing them now have nowhere else
+> to get this, and the page says plainly that nobody asked. If you
+> would rather they were not there, tell me and they come down the
+> same day.
+
+Weigh it honestly. Saying it first is the better thing to do and it is
+the version that cannot rebound later. It is also the version most
+likely to produce a removal request, because a company's legally safe
+answer is always no, whatever anybody there thinks personally. The
+argument for leaving it out is not concealment: the manuals page already
+states in public that no permission was asked and that the files come
+down if the holder objects. That position is already on the record and
+it does not need to be put in front of a legal department to be true.
 
 ---
 
