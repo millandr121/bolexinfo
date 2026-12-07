@@ -798,9 +798,10 @@ chance to say no.
 > existed at all until I saw it in your catalogue.
 >
 > So I would be buying them to read and to publish the prices from,
-> crediting Pacific Rim as the source. If that is not something you
-> are happy with, say so and I will still buy them, I just will not
-> publish from them.
+> crediting Pacific Rim as the source each time, the same way the
+> eleven from your library are credited now. Telling you rather than
+> asking, since prices and model numbers are facts and I do not think
+> either of us owns those. But I would rather you heard it from me.
 >
 > **And a question about your scans.** Fifteen of your scanned Bolex
 > technical bulletins are hosted on my site. They are recompressed so
@@ -826,6 +827,34 @@ off and makes the easy answer no. They are hosted, credited and
 offered for takedown on the page already; the only thing actually
 missing is Mike's decision, so the letter asks for it and leaves the
 rest alone.
+
+### Why buy them at all, if the contents are probably public domain
+
+Because public domain is not the same as publicly available. Being
+free of copyright does not conjure a scan into existence, and no copy
+of the February 1969, June 1969 or July 1971 lists exists anywhere
+online. What $35 buys is not a right, it is the only reachable copy of
+the information.
+
+It is also how that library goes on existing. Pacific Rim gives away
+75 scanned Bolex documents for nothing, and this archive has mined
+every one of them. The shop is what pays for the shop keeping the
+paper. Buying three sheets from the people whose free library the
+prices section was built out of is the cheapest possible way to be a
+good customer of something this project depends on.
+
+And the public domain status is probable rather than proven. It turns
+on whether a copyright notice was printed, and that can only be
+checked by holding the document. Buying it is how the question gets
+answered.
+
+**One thing the draft used to get wrong.** It promised that if Pacific
+Rim were unhappy, the prices would not be published. That was
+over-deferring to the point of misleading: prices, model numbers and
+dates are facts, nobody owns them, and a promise to suppress them on a
+reseller's preference is not one to make or keep. The letter now says
+what it will do and credits them for it, which is the honest version
+and costs the relationship nothing.
 
 ### On whether they may sell these at all
 
