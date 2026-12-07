@@ -135,3 +135,62 @@ announcements before relying on this long term.
 The outreach drafts in `outreach.md` can go out from this address
 rather than a personal one, which is the point: the museums and
 archives among them answer a project, not a stranger.
+
+---
+
+## Sending does not actually work, 7 December 2026
+
+The first real outreach bounced. Yahoo rejected a message to
+`carlos_pradera@yahoo.es`:
+
+> 550 5.7.9 This mail has been blocked because the sender is
+> unauthenticated. Yahoo requires this sender to authenticate with
+> DKIM. SPF alone is not sufficient. Authentication results:
+> DKIM = FAILURE - SPF bolexcollector.org with ip 209.85.221.181 =
+> FAILURE.
+
+Both halves are true, and checking the DNS says exactly why.
+
+**SPF fails** because the only record is the one Cloudflare adds for
+receiving: `v=spf1 include:_spf.mx.cloudflare.net ~all`. That
+authorises Cloudflare's inbound servers and nothing else. The mail was
+sent through Gmail, whose address 209.85.221.181 is not in it.
+
+**DKIM fails** because there is no key at all: `google._domainkey` does
+not resolve. There is no DMARC record either.
+
+### Why the obvious fix is not enough
+
+Adding Google to SPF is necessary and will not solve it, because Yahoo
+says in terms that **SPF alone is not sufficient**. The message needs a
+DKIM signature for bolexcollector.org, and **a free Gmail account using
+"Send mail as" cannot sign for a custom domain.** Only a paid Workspace
+account, or a mail provider that hosts the domain, can publish a key
+and sign with it.
+
+### The three ways out
+
+1. **Send from the plain Gmail address instead.** It authenticates, it
+   arrives, it costs nothing and it works today. Put bolexcollector.org
+   in the signature. Unglamorous and correct while anything is urgent.
+2. **Zoho Mail's free plan**, one user on a custom domain, which does
+   publish DKIM. The usual free answer for exactly this.
+3. **Google Workspace**, about USD 7 a month, which makes the existing
+   Gmail setup work properly.
+
+Whichever is chosen, add SPF and DMARC at the same time:
+
+```
+TXT  @        v=spf1 include:_spf.mx.cloudflare.net include:<provider> ~all
+TXT  _dmarc   v=DMARC1; p=none; rua=mailto:mail@bolexcollector.org
+```
+
+`p=none` only asks for reports; tighten it later once the sending
+provider is known to be signing.
+
+### What this means for mail already sent
+
+Only Yahoo bounced loudly. The others may have been accepted and filed
+as spam, which looks identical to silence from this end. **Treat every
+message sent before this is fixed as possibly undelivered**, and resend
+from an address that authenticates rather than reading no reply as a no.
