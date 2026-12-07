@@ -171,15 +171,23 @@ point them at advertising.
 mention bolexcollector.com constantly and he never posted under his own
 name. So there is no cinematography.com profile to message.
 
-### If the domain does drop
+### Getting it, decided 7 December 2026
 
-Worth thinking about before it happens rather than in a hurry
-afterwards. Registering it to protect it, and to point it at the
-archive or simply hold it for him, is a defensible thing for a
-preservation project to do, and far better than the alternative. It is
-also still his, and taking it while he cannot be reached is a different
-act from being given it. If it is done, the honest version is to say
-publicly that it is being held for him and to mean it.
+Andrew's call: acquire it if it drops. The reasoning is not sentiment.
+The forum corpus links to bolexcollector.com from dozens of posts,
+every one of those links is dead today, and a redirect to the archive
+would bring all of them back at once. Twenty years of people pointing
+at his work would start working again. The alternative, if somebody
+else catches it, is those same links pointing at advertising.
+
+**It is still his, though, and that governs how it is held.** Taking a
+domain while its owner cannot be reached is a different act from being
+given one. If this happens, the site says plainly that the domain is
+held for Michael Tisdale and will be returned on request, and that has
+to be true rather than decorative.
+
+The full plan, with dates, is in run-at-home.md, because every step of
+it needs an account and a credit card rather than a build session.
 
 ---
 
