@@ -709,40 +709,103 @@ That was done without asking, on the reasoning that a library existing
 in one place exists conditionally. They should be told, and offered the
 chance to say no.
 
-> Subject: Three price lists, and a thank you
+> Subject: Three price lists, and a question about your scans
 >
 > Hello Mike,
 >
 > I look after bolexcollector.org, a preservation site for
-> Paillard-Bolex cameras. It keeps Michael Tisdale's BolexCollector.com
-> readable now that the original is down. No advertising, nothing for
-> sale.
+> Paillard-Bolex cameras. It keeps Michael Tisdale's
+> BolexCollector.com readable now that the original is down. There is
+> no advertising and nothing is for sale.
 >
-> First, I would like to buy three items from your catalogue:
+> **The price lists.** I would like to buy three items from your
+> catalogue:
 >
 > - 83708, Bolex price list, February 1969, $10.00
 > - 78425, Bolex price list, July 1971, EX+, $10.00
 > - 135524, Bolex price list, June 1969, eight pages, $15.00
 >
-> Could you tell me how you would like me to pay and where to send it?
+> How would you like me to pay, and where should I send it?
 >
-> Second, and more importantly, a thank you and a confession. Your
-> reference library is the best single source of Bolex paper anywhere,
-> and I have leaned on it heavily. Fifteen of your scanned technical
-> bulletins are hosted on my site, recompressed so they load on a
-> phone, each one credited to Pacific Rim Camera with a link to your
-> library and a note that your originals are larger and sharper and
-> worth going to.
+> It is worth saying what I want them for. The site has a prices
+> section built from dated Paillard and Bolex lists, so that somebody
+> can see what an H-16 actually cost in a given year and what came
+> with it. Eleven of those lists are in your reference library and I
+> have used every one. February 1969 and July 1971 are both named by
+> their successors as the lists they replaced, so I know they existed
+> and I have never found them anywhere else. June 1969 I did not know
+> existed at all until I saw it in your catalogue.
 >
-> I did that without asking, on the reasoning that a library which
-> exists in one place exists conditionally, which is the whole lesson
-> of this project. But it is your work and your scanning, so if you
-> would rather I linked to you instead of hosting copies, or credited
-> you differently, tell me and I will change it the same day.
+> So I would be buying them to read and to publish the prices from,
+> crediting Pacific Rim as the source. If that is not something you
+> are happy with, say so and I will still buy them, I just will not
+> publish from them.
+>
+> **And a question about your scans.** Fifteen of your scanned Bolex
+> technical bulletins are hosted on my site. They are recompressed so
+> they load on a phone, each one credited to Pacific Rim Camera, each
+> linking back to your library, and each carrying a note that your
+> originals are larger and sharper and worth going to.
+>
+> I put them up because a library that exists in one place exists
+> conditionally, which is the whole reason this project exists. But
+> they are your scans and your work, so I would rather you decided:
+> are you happy for them to stay? If you would prefer I linked to you
+> instead of hosting copies, or credited you differently, or took them
+> down altogether, tell me and it is done the same day.
 >
 > Thanks either way. The library has been enormously useful.
 >
 > Andrew
+> mail@bolexcollector.org
+
+**Why this is framed as a question rather than an apology.** The first
+draft called the hosted bulletins a confession, which invites a telling
+off and makes the easy answer no. They are hosted, credited and
+offered for takedown on the page already; the only thing actually
+missing is Mike's decision, so the letter asks for it and leaves the
+rest alone.
+
+### On whether they may sell these at all
+
+Worth writing down, because it comes up every time somebody sells old
+paper.
+
+**Yes, and it is not a close question.** They are selling a physical
+object they own, not information and not a work. Once a lawful copy of
+something has been sold, the owner of that copy may resell it. It is
+the same rule that makes second-hand bookshops legal. Copyright governs
+making new copies; it does not follow a particular piece of paper
+around forever.
+
+**Scanning and publishing is the different right**, and there Pacific
+Rim is in exactly the same position as this archive: neither of us owns
+the copyright in Paillard's literature.
+
+**Which matters less than it sounds, for two reasons.**
+
+*The prices themselves are not protected at all.* Model numbers, dates
+and dollar figures are facts, and facts carry no copyright however much
+work went into collecting them. The prices section can publish those
+freely no matter who owns the paper.
+
+*And these documents are very likely public domain anyway.* Under US
+law before March 1989, a work published without a copyright notice lost
+protection outright. Trade price lists almost never carried one.
+Checked by eye on `02226`, the April 1979 Bolex (U.S.A.) Inc. list:
+company name, address, telephone, list number, "prices and
+specifications subject to change without notice", and **no copyright
+notice anywhere on either page**.
+
+So when the three lists arrive, **look for a © mark before anything
+else**. If there is none, and for a 1969 American dealer sheet there
+almost certainly will not be, they can be published whole rather than
+mined for figures.
+
+One thing buying them does *not* do: owning the paper is not owning the
+copyright. The purchase gets the artefact and a better scan. It does
+not change the copyright position, which is why the notice is the thing
+to look for.
 
 ---
 
