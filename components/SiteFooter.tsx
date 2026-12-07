@@ -23,7 +23,13 @@ const FOOTER_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-[var(--line)]">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 text-[var(--fg-soft)]">
+      {/*
+        The extra bottom padding clears the browse shelf's trigger, which is
+        fixed to the bottom edge of the viewport on every object page. With
+        the footer's old py-5 the last line of small print sat behind it and
+        was unreadable on exactly the pages that have the most of it.
+      */}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-5 pb-16 text-[var(--fg-soft)]">
         {/* No wordmark here: it sits in the sticky header on every page, and
             repeating it cost the footer a whole row at phone widths. */}
         <nav
@@ -50,6 +56,22 @@ export function SiteFooter() {
         <p className="mt-2.5 font-[family-name:var(--font-mono)] text-[0.66rem] leading-relaxed">
           Michael Tisdale&rsquo;s BolexCollector.com, preserved and carried on. His work kept
           as he wrote it, with what has been learned since.
+        </p>
+
+        {/*
+          Who this is not, on every page rather than buried in About.
+          
+          The site is named after a trademark, is written entirely about one
+          manufacturer's products, and reproduces that manufacturer's own
+          literature. All of that is ordinary and permitted: you cannot write
+          about a camera without naming it. What makes it ordinary rather
+          than arguable is saying plainly that the archive is not the
+          company, which until now the site never actually said anywhere.
+        */}
+        <p className="mt-2 font-[family-name:var(--font-mono)] text-[0.62rem] leading-relaxed opacity-70">
+          An independent archive, not connected with Bolex International S.A. or Paillard.
+          Bolex and Paillard are their owners&rsquo; marks, used here to refer to the cameras
+          they made.
         </p>
       </div>
     </footer>
