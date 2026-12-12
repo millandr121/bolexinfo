@@ -131,8 +131,15 @@ and it reads **mtisdale@bolexcollector.com**.
 That address cannot receive anything. bolexcollector.com has **no MX
 records at all**, so there is nowhere for mail to be delivered.
 
-**But the domain is alive, and that is the urgent part.** RDAP from
-Verisign:
+**Update, 12 December 2026: it renewed.** Expiration moved to
+2027-12-11, changed at 08:54 UTC the morning after it expired. The
+reading below, that it looked like lapsing, was wrong. It is kept
+because the dates are still the record of what was known and when.
+Whether a person or an auto-renewal did it cannot be told from the
+registry, but the account's payment method works. See run-at-home.md
+section 4.
+
+**The domain is alive.** RDAP from Verisign, as read on 7 December:
 
 | | |
 | --- | --- |

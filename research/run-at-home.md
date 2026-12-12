@@ -112,64 +112,41 @@ figures are what matter.
 The one that is still missing after that is **June 1971, Super 8**,
 which they do not have. It stays a watching brief.
 
-## 4. bolexcollector.com, on a clock
+## 4. bolexcollector.com renewed itself. Stand down.
 
-**Michael's original domain expires 11 December 2026.** It is still
-registered, at DreamHost, and was renewed on 10 November 2025. This
-year that same November came and went without a renewal, which reads
-like it is lapsing. Decided 7 December 2026: acquire it if it does.
+**Checked 12 December 2026: the domain did not lapse.** RDAP now reads
+expiration **2027-12-11**, moved on a year, with "last changed"
+**2026-12-12 at 08:54 UTC**. That is about ten hours after it expired.
+Still at DreamHost, nameservers unchanged.
 
-### Why, in one line
+So the whole acquisition plan written here on 7 December is off. No
+backorder, no drop window, nothing to watch in February. It was a
+reasonable call on the evidence at the time, and the evidence was
+wrong: last year's renewal came a month early and this year's came the
+morning after, which read as a lapse and was not one.
 
-The forum corpus links to bolexcollector.com from dozens of posts and
-every one of those links is dead. A redirect to the archive revives
-all of them. If a domain investor catches it instead, they point at
-advertising.
+**What it actually tells us, kept separate from what it might.**
 
-### The window, from ICANN's own rules
+Certain: a payment method on that account worked on 12 December 2026,
+and the registration runs to December 2027.
 
-| Stage | Length | Who can act |
-| --- | --- | --- |
-| Auto-renew grace | 1 to 45 days, the registrar picks | Michael, normally |
-| Redemption grace | 30 days, mandatory | Michael, at a penalty fee |
-| Pending delete | 5 days | nobody |
-| Released | — | first come, first served |
+Not certain: whether a person did it. Registrars commonly process
+auto-renewals on or just after the expiry date rather than before, so
+this may be a machine. It may equally be Michael acting on the notice
+ICANN requires the registrar to send within five days of expiry.
 
-So it becomes registerable somewhere between **16 January and 1 March
-2027**. Nothing at all happens on the 11th except the DNS going dark.
+Either way the earlier worry in outreach.md, that renewal warnings
+were being delivered to mtisdale@bolexcollector.com and bouncing into
+a domain that could not receive them, did not play out. Something got
+through, or nothing needed to.
 
-### What to do, in order
+**What does not change.** Reaching him still matters, and this is
+mildly encouraging rather than discouraging: the account is live. The
+routes are unchanged and are in outreach.md section 3.
 
-1. **Before the 11th: keep trying to reach him.** If he renews, this
-   whole section is moot and that is the best outcome by a distance.
-   @bolexcollector on Twitter, the Bolex Collector Facebook page, or
-   somebody in the users' group who knows him.
-2. **Now: place backorders** at two or three drop-catch services.
-   They cost nothing unless they succeed and they lapse harmlessly if
-   he renews. Expect somewhere around $20 to $100 on success, and an
-   auction if more than one person wants it, which for an aged .com
-   with real backlinks is likely.
-3. **From the 11th: watch for a registrar auction.** ICANN explicitly
-   permits the registrar to auction a name during the grace period, so
-   DreamHost may sell it directly rather than let it drop. That could
-   be the actual route and it comes first.
-4. **Mid-January onward: the drop window.**
-5. **If it is acquired:** a 301 from every bolexcollector.com path to
-   the matching bolexcollector.org one where there is a match, and to
-   the homepage where there is not. The old URL structure is in
-   `archive/wayback/`, so the mapping can be built from what is
-   already held rather than guessed.
-6. **And say so.** A line on the About page: the domain is held for
-   Michael Tisdale and returns to him whenever he asks. See the note
-   in outreach.md on why that has to be meant rather than said.
-
-**One sad possibility worth naming.** ICANN requires the registrar to
-send at least two renewal warnings before expiry and another within
-five days after. His registrant address is very likely
-mtisdale@bolexcollector.com, which has no MX records and cannot
-receive anything. If so, the warnings about the domain dying are being
-delivered to an address that only works while it lives, and nobody is
-reading them.
+**How to check, for whatever comes next.** `https://rdap.org/domain/`
+followed by any domain redirects to the right registry and returns
+status and dates for any TLD. No account, no cost, authoritative.
 
 ## 5. Nothing else, yet
 
