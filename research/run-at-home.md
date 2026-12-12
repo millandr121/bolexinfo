@@ -112,41 +112,60 @@ figures are what matter.
 The one that is still missing after that is **June 1971, Super 8**,
 which they do not have. It stays a watching brief.
 
-## 4. bolexcollector.com renewed itself. Stand down.
+## 4. bolexcollector.com: still undecided, and a way to reach him
 
-**Checked 12 December 2026: the domain did not lapse.** RDAP now reads
-expiration **2027-12-11**, moved on a year, with "last changed"
-**2026-12-12 at 08:54 UTC**. That is about ten hours after it expired.
-Still at DreamHost, nameservers unchanged.
+**Corrected twice on 12 December 2026. Read the whole thing before
+acting on any part of it.**
 
-So the whole acquisition plan written here on 7 December is off. No
-backorder, no drop window, nothing to watch in February. It was a
-reasonable call on the evidence at the time, and the evidence was
-wrong: last year's renewal came a month early and this year's came the
-morning after, which read as a lapse and was not one.
+The registry's thin record showed the expiration moving to 2027-12-11
+and that was written up here as "it renewed, stand down". That was
+wrong. The registrar's own RDAP, at
+`https://dreamhost.rdap.tucows.com/domain/BOLEXCOLLECTOR.COM`, gives
+the status as:
 
-**What it actually tells us, kept separate from what it might.**
+> active, **auto renew period**
 
-Certain: a payment method on that account worked on 12 December 2026,
-and the registration runs to December 2027.
+`autoRenewPeriod` is an EPP status, and it means the **registry**
+renewed the domain automatically when it expired. Not a person. ICANN
+defines it as the grace period after expiry during which, if the
+registrar deletes the name, the registry credits the renewal fee back
+to them.
 
-Not certain: whether a person did it. Registrars commonly process
-auto-renewals on or just after the expiry date rather than before, so
-this may be a machine. It may equally be Michael acting on the notice
-ICANN requires the registrar to send within five days of expiry.
+So nobody has decided anything. DreamHost has been billed for a year
+they may not have been paid for, and they have roughly 45 days to
+delete the domain and take the credit. If they do, it goes to
+redemption, then pending delete, then it drops. **The original window
+of roughly 16 January to 1 March stands.**
 
-Either way the earlier worry in outreach.md, that renewal warnings
-were being delivered to mtisdale@bolexcollector.com and bouncing into
-a domain that could not receive them, did not play out. Something got
-through, or nothing needed to.
+**The signal to watch**, at `https://rdap.org/domain/bolexcollector.com`:
 
-**What does not change.** Reaching him still matters, and this is
-mildly encouraging rather than discouraging: the account is live. The
-routes are unchanged and are in outreach.md section 3.
+| Status reads | Means |
+| --- | --- |
+| `auto renew period` | undecided, still in the grace window |
+| `active` alone, after about 45 days | somebody paid, it is his for a year |
+| `redemption period` | being deleted, the clock is running |
+| `pending delete` | five days, and backorders matter now |
 
-**How to check, for whatever comes next.** `https://rdap.org/domain/`
-followed by any domain redirects to the right registry and returns
-status and dates for any TLD. No account, no cost, authoritative.
+### The find that actually matters
+
+The registrant is behind DreamHost's privacy service, Proxy Protection
+LLC, so no name or address is exposed. But the proxy publishes a
+working forwarding address:
+
+**bolexcollector.com@proxy.dreamhost.com**
+
+That is what a WHOIS privacy relay is for. Mail sent there is
+forwarded to the registrant's real address, whatever it now is. It
+does not depend on mtisdale@bolexcollector.com, which has no MX
+records and bounces.
+
+It is free to try, it is the designed mechanism, and it is the best
+route to him found anywhere in this project. Caveats worth holding:
+proxies filter hard, and if his underlying address is also dead it
+goes nowhere. Neither is a reason not to send.
+
+The phone and street address on that record (Brea, California) belong
+to the proxy service, not to him. His own About page says Atlanta.
 
 ## 5. Nothing else, yet
 
