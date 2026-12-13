@@ -167,7 +167,54 @@ goes nowhere. Neither is a reason not to send.
 The phone and street address on that record (Brea, California) belong
 to the proxy service, not to him. His own About page says Atlanta.
 
-## 5. Nothing else, yet
+## 5. The Cloudflare cache rule serves stale HTML after a deploy
+
+Found 2026-12-13, taking the 16 Pro photographs down. The deploy was
+green, the image files were already 404 at the edge, and
+`bolexinfo.pages.dev` served the corrected page. `bolexcollector.org`
+still served the old HTML, with the five photographs still in it, for
+minutes afterwards.
+
+Proof it was the edge and not the build:
+
+```
+curl -sI https://bolexcollector.org/cameras/16pro
+  cache-control: public, max-age=0, must-revalidate
+  cf-cache-status: HIT
+  age: 116
+
+curl -s "https://bolexcollector.org/cameras/16pro?x=12345" | grep -c 16pro100
+  0            # same URL, cache missed, page is clean
+```
+
+The origin sends `max-age=0, must-revalidate` on HTML, and Cloudflare
+does not cache HTML by default. A `HIT` on that response means the cache
+rule added in December is overriding both and holding pages at the edge.
+
+**That is a consequence of the caching advice in this project, and it was
+given without this caveat.** For a near-finished site that serves the
+same pages for weeks it is the right trade. For a takedown it is the
+wrong one: the one time the site must stop serving something
+immediately, it keeps serving it.
+
+Two things to do, in the dashboard:
+
+1. **After any deploy that removes something, purge.** Caching →
+   Configuration → Purge Everything. The site is small, so a cold cache
+   costs nothing worth counting.
+2. **Change the rule so it does not hold HTML.** Either scope it to the
+   static paths that carry their own `Cache-Control` from
+   `public/_headers` (`/_next/static/*`, `/images/*`, `/sourced/*`,
+   `/archival/*`, `/manuals/*`, `/original/*`), or set its Edge TTL to
+   "Respect origin TTL" so `must-revalidate` is honoured. The hashed
+   asset paths are immutable and are where the speed comes from; HTML is
+   a few kilobytes and gains little from being held.
+
+`tests/headers.test.ts` checks that this repo never sends a long cache
+on HTML. It passes, and it passed throughout. The rule lives in the
+Cloudflare dashboard, outside the repository, where no test can see it.
+
+## 6. Nothing else, yet
 
 Everything else the site needs can be done from the session. This file
 is here so that when something cannot be, it does not get lost in a
