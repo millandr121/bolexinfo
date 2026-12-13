@@ -154,3 +154,42 @@ test(
     }
   },
 );
+
+/*
+ * The 16 Pro photographs are offline pending permission. Cesar Ballesteros
+ * Dominguez was credited for them but never asked, and a credit is not a
+ * permission: it is the weaker half of the argument this site makes about
+ * Michael Tisdale's own pages.
+ *
+ * Taking them down meant touching four places — the images array, the
+ * thumbnail, the staged media directory, the build output. This test is the
+ * one that notices if any of them comes back. Restoring the photographs is a
+ * decision for whoever gets an answer from him, and it includes deleting
+ * this test. See research/pending-media/16pro/PROVENANCE.md.
+ */
+test(
+  "nothing serves the 16 Pro photographs while permission is pending",
+  { skip: !fs.existsSync("out/cameras/16pro.html") },
+  () => {
+    const page = fs.readFileSync("out/cameras/16pro.html", "utf8");
+    assert.ok(
+      !page.includes("/sourced/cameras/16pro"),
+      "the 16 Pro page is serving photographs that are on hold pending permission",
+    );
+    assert.ok(
+      !page.includes("Ballesteros"),
+      "the 16 Pro page still credits a photographer whose photographs are on hold",
+    );
+
+    const index = fs.readFileSync("out/cameras.html", "utf8");
+    assert.ok(
+      !index.includes("/sourced/cameras/16pro"),
+      "the cameras index is still thumbnailing a 16 Pro photograph that is on hold",
+    );
+
+    assert.ok(
+      !fs.existsSync("public/sourced/cameras/16pro"),
+      "the 16 Pro photographs are staged for deployment again",
+    );
+  },
+);
