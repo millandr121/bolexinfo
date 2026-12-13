@@ -115,11 +115,22 @@ carry serial ranges.
 - **Where it belongs in Michael's sequence**, if it is to join the
   prev/next chain rather than sit at the end.
 
-## The photographs — published
+## The photographs — offline, pending permission
 
 Five images of a 16 Pro 100, 2000px wide, photographed by **Cesar
-Ballesteros Dominguez** and credited to him on the page and in the data.
+Ballesteros Dominguez**. Published with his credit from 18 November to
+**13 December 2026**, then taken down: he was credited but never asked, and
+a credit is not a permission. He is being written to.
 
-Cut out to transparent WebP and served from `/sourced/`, never from
-`/images/`: the archive is a record of what BolexCollector.com held, and a
-photograph taken since is not part of that record however good it is.
+The page stands without them. Everything on it comes from Paillard's own
+brochure, so the entry loses its photographs and none of its evidence.
+
+Held, not deleted, in `research/pending-media/16pro/` — the JPEG masters
+and the five WebP files, with the restore steps in its PROVENANCE.md.
+`tests/attribution.test.ts` fails if a `/sourced/cameras/16pro` reference
+reappears in the built site.
+
+The rule they were published under still holds for whatever replaces them:
+sourced media is served from `/sourced/`, never from `/images/`. The
+archive is a record of what BolexCollector.com held, and a photograph taken
+since is not part of that record however good it is.

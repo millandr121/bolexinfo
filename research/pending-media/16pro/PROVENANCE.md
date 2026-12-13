@@ -1,17 +1,36 @@
-# Unpublished — provenance unknown
+# On hold — taken offline 2026-12-13, pending permission
 
 Five photographs of a Bolex 16 Pro 100, supplied 2026-11-18, 2000px wide.
+Credited to **Cesar Ballesteros Dominguez**. White sweep, even lighting,
+plainly shot as a set.
 
-They are staged here and **not published**, because nobody has yet said
-where they came from. They look like dealer or auction photography: white
-sweep, even lighting, plainly shot as a set.
+They were published on `/cameras/16pro` from 18 November to 13 December
+2026. They are now **offline** at the owner's instruction, while he writes
+to ask whether they may be used.
 
-- If they are the site owner's own, they can be published at once.
-- If they were saved from a listing, a forum or a group post, the
-  photographer holds the copyright, and publishing them would make this
-  archive do the thing it exists not to do.
+Crediting a photographer is not the same as having his permission, and that
+distinction is the whole argument this site makes about Michael Tisdale's
+pages. A credit without a yes is the weaker half of it.
 
-Needed: who took them, or where they were found.
+What was done to take them down:
+
+- the `images` array removed from the `16pro` entry in
+  `data/models/cameras.json`, so nothing references them;
+- the thumbnail entry removed from `data/thumbnails.json`, so the cameras
+  index falls back to its no-photograph card;
+- the five WebP files moved out of `media/sourced/cameras/16pro/` into
+  `webp/` beside these masters, so `scripts/stage-archive.ts` no longer
+  copies them into `public/sourced/` and nothing ships;
+- `tests/attribution.test.ts` pins it, so a `/sourced/cameras/16pro`
+  reference reappearing anywhere in the built site fails the suite.
+
+Nothing is deleted. If he says yes, put the five WebP files back under
+`media/sourced/cameras/16pro/`, restore the `images` array from git
+(`git show ec74124 -- data/models/cameras.json`), restore the thumbnail,
+drop the test's `16pro` case, and record the permission in
+`research/outreach.md`.
+
+Do not publish them again on the strength of a credit alone.
 
 | file | view |
 |---|---|
