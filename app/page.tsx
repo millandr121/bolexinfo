@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CHAPTER_PLATES } from "@/lib/plates";
 import { Icon } from "@/components/Icons";
-import { LookupCta } from "@/components/LookupCta";
 import { OriginalFrame } from "@/components/OriginalFrame";
 import { SerialLookup } from "@/app/serials/SerialLookup";
 import { getSerialDataset } from "@/lib/content";
@@ -67,12 +66,10 @@ export default function HomePage() {
                 are.
               </p>
             )}
-            {/* Why the filter offers two kinds and not three: the recovered
-                lens and accessory pages carry no serial tables at all. */}
-            <p className="slip-note">
-              Lenses and accessories were never serial-numbered.{" "}
-              <Link href="/serials">The complete table →</Link>
-            </p>
+              <p className="home-links">
+                <Link href="/serials">Identify my Bolex</Link>
+                <Link href="/cameras">Browse the cameras</Link>
+              </p>
           </div>
               <ul className="doors" aria-label="Start here">
                 {DOORS.map((d) => (
@@ -110,10 +107,6 @@ export default function HomePage() {
               <p>
                 Sixty-seven cameras, twenty-seven projectors, the lenses and accessories that went
                 with them, and the paper that sold them, verified and kept.
-              </p>
-              <p className="home-links">
-                <LookupCta>Identify my Bolex</LookupCta>
-                <Link href="/cameras">Browse the cameras</Link>
               </p>
             </div>
         </section>
