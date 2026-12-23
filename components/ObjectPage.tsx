@@ -3,11 +3,12 @@ import { Reveal } from "./Reveal";
 import { ImageGallery } from "./ImageGallery";
 import { ArchiveCompare } from "./ArchiveCompare";
 import { ModelNotes } from "./ModelNotes";
-import { partitionSpecs } from "@/lib/specs";
 import type { ModelRecord } from "@/lib/museum";
 import { getNotes } from "@/lib/notes";
 import { PriceAsk } from "./PriceAsk";
 import { originalArchiveHref } from "@/lib/archive";
+import { CataloguePage } from "./CataloguePage";
+import { inkForFormat, plateFor, type ObjectSection } from "@/lib/plates";
 import { hasControls } from "@/lib/controls";
 import { BrowseCarousel } from "@/components/BrowseCarousel";
 import type { BrowseSection } from "@/lib/browse";
@@ -62,20 +63,9 @@ function SourceList({
  * One template keeps the record consistent and gives lenses and accessories
  * something to inherit.
  *
- * The layout answers two complaints about the old single-column version: that
- * the pages scrolled too far, and that the photographs felt dropped in beside
- * the text rather than part of it. Three things follow from that:
- *
- *  - A lead photograph anchors the top of the page, in the same grid row as
- *    the identifying facts, so the object and its description are read
- *    together instead of in sequence.
- *  - The short specifications — dimensions, weight, speeds, mount — are lifted
- *    out into a compact grid near the top, where they take a couple of rows
- *    instead of one full-width row each.
- *  - Only the prose specifications keep a full reading measure below.
- *
- * Nothing is hidden or dropped to achieve this: `partitionSpecs` is a pure
- * regrouping, and both groups are always rendered.
+ * The specifications are all on the catalogue sheet at the top, in the
+ * order the original gave them and in its words (CataloguePage.tsx). Below
+ * it come the untouched photographs, the serial table and the notes.
  */
 export function ObjectPage({
   model,
@@ -90,8 +80,8 @@ export function ObjectPage({
 }) {
   const archiveHref = originalArchiveHref(model.originalPath);
   const notes = getNotes(model.originalPath);
-  const { glance, detail } = partitionSpecs(model.specs);
   const hasImages = model.images.length > 0;
+  const plate = plateFor(section.href.slice(1) as ObjectSection, model.slug, hasImages);
   /* The right-hand column earns its place if it has either thing to carry. */
   /* Photographers of anything not recovered from the archive. */
   const credits = [
@@ -110,21 +100,28 @@ export function ObjectPage({
   };
 
   return (
-    <article className="pt-14 pb-8">
-      <Reveal>
-        <nav
-          aria-label="Breadcrumb"
-          className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[var(--fg-soft)]"
-        >
-          <Link href={section.href} className="hover:text-[var(--accent)]">
-            {section.label}
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span aria-current="page">{model.name}</span>
-        </nav>
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          {model.name}
-        </h1>
+    <article className="equipment pb-8">
+      {/*
+       * The opening. The name is set as large as the page allows with the
+       * object standing in front of it.
+       */}
+      <CataloguePage
+        name={model.name}
+        ink={inkForFormat(model.format)}
+        plate={plate}
+        tab={model.introduced}
+        crumb={
+          <>
+            <Link href={section.href}>{section.label}</Link>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{model.name}</span>
+          </>
+        }
+        lead={model.summary && <p>{model.summary}</p>}
+        leadLength={(model.summary?.length ?? 0) + 160}
+        entries={model.specs.map((spec) => ({ label: spec.label, text: spec.value }))}
+        facts={
+          <>
         {/*
          * Where the original published a numbered figure set, it is offered
          * as a real link rather than the 100×100 icon it used to hide behind
@@ -139,7 +136,7 @@ export function ObjectPage({
             <span aria-hidden="true">→</span>
           </Link>
         )}
-        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 font-[family-name:var(--font-mono)] text-sm border-y border-[var(--line)] py-4">
+        <dl className="facts flex flex-wrap gap-x-10 gap-y-3 text-sm">
           {model.format && <Fact label="Format">{model.format}</Fact>}
           <Fact label="Introduced">{model.introduced ?? "Not known"}</Fact>
           {archiveHref && (
@@ -153,7 +150,9 @@ export function ObjectPage({
             </Fact>
           )}
         </dl>
-      </Reveal>
+          </>
+        }
+      />
 
       {/*
        * Hero. The photograph and the text share one grid row on wide screens,
@@ -163,7 +162,7 @@ export function ObjectPage({
        */}
       {/* The rail is unconditional: with no photographs and no serial
           table it still carries the note saying why there is no table. */}
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+      <div className="mt-16 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
         {
           /*
            * The rail sticks while the specifications scroll past it, so the
@@ -201,77 +200,6 @@ export function ObjectPage({
         }
 
         <div className="order-2 min-w-0 lg:order-1">
-          {model.summary && (
-            <Reveal delay={0.05}>
-              <p className="max-w-2xl text-lg leading-relaxed">
-                {model.summary}
-              </p>
-            </Reveal>
-          )}
-
-          {glance.length > 0 && (
-            <Reveal delay={0.08}>
-              <section
-                aria-label="Key specifications"
-                className={model.summary ? "mt-8" : ""}
-              >
-                <h2 className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
-                  At a glance
-                </h2>
-                {/* An odd number of facts left the last cell of the grid
-                    empty, showing as a filled rectangle of the rule colour.
-                    The final entry widens to close it. */}
-                <dl className="mt-4 grid grid-cols-2 gap-px border border-[var(--line)] bg-[var(--line)] [&>*:last-child:nth-child(odd)]:col-span-2">
-                  {glance.map((spec) => (
-                    <div key={spec.label} className="bg-[var(--bg)] px-4 py-3">
-                      <dt className="font-[family-name:var(--font-mono)] text-[0.6rem] uppercase tracking-[0.16em] text-[var(--fg-soft)]">
-                        {spec.label}
-                      </dt>
-                      <dd className="mt-1 text-sm leading-snug">
-                        {spec.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            </Reveal>
-          )}
-
-          {/*
-           * The detail specifications stay inside the text column rather than
-           * starting a new full-width band below the grid. Keeping them here
-           * closes the gap that otherwise opened under a short summary, and
-           * gives the photograph something to stay beside.
-           *
-           * Set small and tight. This is reference matter that is scanned
-           * for one row, not read through: a dozen entries at body size
-           * with generous rows ran most of a screen on their own and put
-           * the writing below the fold. The label column narrows with it,
-           * since the labels are two or three words.
-           */}
-          {detail.length > 0 && (
-            <Reveal delay={0.1}>
-              <section aria-label="Specifications" className="mt-12 max-w-3xl">
-                <h2 className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
-                  Specifications in detail
-                </h2>
-                <dl className="mt-3 border-t border-[var(--line)] text-sm">
-                  {detail.map((spec) => (
-                    <div
-                      key={spec.label}
-                      className="grid gap-0.5 border-b border-[var(--line)] py-2 sm:grid-cols-[9rem_1fr] sm:gap-5"
-                    >
-                      <dt className="pt-px font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.12em] text-[var(--fg-soft)]">
-                        {spec.label}
-                      </dt>
-                      <dd className="leading-snug">{spec.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            </Reveal>
-          )}
-
           {/*
            * The writing sits in the same column, so the rail stays beside
            * it instead of the page widening out under the specifications.

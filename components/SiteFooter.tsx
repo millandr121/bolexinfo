@@ -22,14 +22,14 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-[var(--line)]">
+    <footer className="site-footer">
       {/*
         The extra bottom padding clears the browse shelf's trigger, which is
         fixed to the bottom edge of the viewport on every object page. With
         the footer's old py-5 the last line of small print sat behind it and
         was unreadable on exactly the pages that have the most of it.
       */}
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-5 pb-16 text-[var(--fg-soft)]">
+      <div className="sheet pt-5 pb-16 text-[var(--fg-soft)]">
         {/* No wordmark here: it sits in the sticky header on every page, and
             repeating it cost the footer a whole row at phone widths. */}
         <nav

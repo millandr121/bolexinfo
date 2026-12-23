@@ -1,11 +1,11 @@
 import { VIEW_INIT_SCRIPT } from "@/lib/view-preference";
-import { THEME_INIT_SCRIPT } from "@/lib/theme-preference";
-import { FEATURED_INIT_SCRIPT } from "@/lib/featured";
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces";
-import "@fontsource-variable/archivo";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource-variable/roboto-serif/wdth.css";
+import "@fontsource/courier-prime/400.css";
+import "@fontsource/courier-prime/700.css";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/eb-garamond";
+import "@fontsource-variable/eb-garamond/wght-italic.css";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -21,10 +21,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  /* One colour, because the site has one default. A device-conditional
-     theme colour would paint the browser chrome dark around a light page
-     for anyone whose machine is set that way. */
-  themeColor: "#f5f1e8",
+  /* One colour, because the site has one: cream paper. */
+  themeColor: "#f6efdc",
 };
 
 export const metadata: Metadata = {
@@ -64,14 +62,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
        * replaces it.
        */}
       <script dangerouslySetInnerHTML={{ __html: VIEW_INIT_SCRIPT }} />
-      {/* Picks the rotating front-page card, before paint, for the same reason. */}
-      <script dangerouslySetInnerHTML={{ __html: FEATURED_INIT_SCRIPT }} />
-      {/*
-       * Sets the theme before the first paint — the stored choice if there
-       * is one, light otherwise. Deciding after hydration instead would
-       * show anyone who has chosen dark a flash of the light page first.
-       */}
-      <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       {/*
        * Entrance animations start from `opacity: 0` in the server-rendered
        * HTML and are revealed by the client. With scripting unavailable that
@@ -90,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8">
+        <main id="main" className="flex-1 sheet">
           {children}
         </main>
         <SiteFooter />

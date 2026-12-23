@@ -1,3 +1,5 @@
+import { CataloguePage } from "./CataloguePage";
+import { plateFor } from "@/lib/plates";
 import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { ImageGallery } from "./ImageGallery";
@@ -56,30 +58,75 @@ export function LensItemPage({ item }: { item: LensItem }) {
   };
 
   return (
-    <article className="pt-14 pb-8 max-w-5xl">
+    <article className="equipment pb-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Reveal>
-        <nav
-          aria-label="Breadcrumb"
-          className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[var(--fg-soft)]"
-        >
-          <Link href="/lenses" className="hover:text-[var(--accent)]">
-            Lenses
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span aria-current="page">{item.name}</span>
-        </nav>
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-[560] tracking-tight">
-          {item.name}
-        </h1>
-      </Reveal>
-
-      <Reveal>
-        <dl className="rule mt-8 grid grid-cols-2 gap-x-8 gap-y-4 pt-6 sm:grid-cols-4">
+      <CataloguePage
+        name={item.name}
+        ink="lake"
+        plate={plateFor("lenses", item.slug, images.length)}
+        tab={item.year ?? (item.decade ? `${item.decade}s` : null)}
+        crumb={
+          <>
+            <Link href="/lenses">Lenses</Link>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{item.name}</span>
+          </>
+        }
+        lead={item.description ? (
+            <p className="whitespace-pre-line">
+              {item.description}
+            </p>
+          ) : item.catalogue ? (
+            /*
+              No description from Michael, but the catalogue says what it
+              was and who it was for, which is most of what a reader wants.
+              Better to lead with the document than with an apology.
+            */
+            <p className="">
+              Offered by the American Bolex Company for{" "}
+              {item.catalogue.offeredFor} in its {item.catalogue.year}{" "}
+              catalogue, listed there as &ldquo;
+              {item.catalogue.asPrinted}&rdquo;
+              {item.catalogue.price ? ` at ${item.catalogue.price}` : ""}. The
+              original site recorded the lens without describing it, so what is
+              known of it is what the catalogue says.{" "}
+              <Link
+                href={`/suggest?page=${encodeURIComponent(`/lenses/${item.slug}`)}`}
+                rel="nofollow"
+                className="text-[var(--accent)] underline underline-offset-4"
+              >
+                If you know more, tell us
+              </Link>
+              .
+            </p>
+          ) : (
+            <p className=" text-[var(--fg-soft)]">
+              The original site listed this lens without describing it: the{" "}
+              <Link
+                href={`/lenses/${item.from.page}`}
+                className="text-[var(--accent)] underline underline-offset-4"
+              >
+                {item.maker} page
+              </Link>{" "}
+              gives its name and the mount it takes, and puts its writing into
+              the account of the company instead. If you know this lens,{" "}
+              <Link
+                href={`/suggest?page=${encodeURIComponent(`/lenses/${item.slug}`)}`}
+                rel="nofollow"
+                className="text-[var(--accent)] underline underline-offset-4"
+              >
+                tell us about it
+              </Link>
+              .
+            </p>
+          )}
+        entries={[]}
+        facts={
+          <dl className="facts grid grid-cols-2 gap-x-8 gap-y-4">
           {item.codes.length > 0 && (
             <Fact label={item.codes.length > 1 ? "Codes" : "Code"}>
               <span className="font-[family-name:var(--font-mono)] text-base">
@@ -100,66 +147,11 @@ export function LensItemPage({ item }: { item: LensItem }) {
             {lensDateLabel(item)}
           </Fact>
         </dl>
-      </Reveal>
+        }
+      />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
         <Reveal>
-          {/*
-            Forty-one of these have no description at all. That is not a
-            gap in the extraction: on the Wollensak, Meyer and Goerz pages
-            he listed the lenses that existed and wrote about the company
-            instead. Saying so is better than an empty column, and better
-            than pretending the page is incomplete.
-          */}
-          {item.description ? (
-            <p className="whitespace-pre-line text-lg leading-relaxed">
-              {item.description}
-            </p>
-          ) : item.catalogue ? (
-            /*
-              No description from Michael, but the catalogue says what it
-              was and who it was for, which is most of what a reader wants.
-              Better to lead with the document than with an apology.
-            */
-            <p className="text-lg leading-relaxed">
-              Offered by the American Bolex Company for{" "}
-              {item.catalogue.offeredFor} in its {item.catalogue.year}{" "}
-              catalogue, listed there as &ldquo;
-              {item.catalogue.asPrinted}&rdquo;
-              {item.catalogue.price ? ` at ${item.catalogue.price}` : ""}. The
-              original site recorded the lens without describing it, so what is
-              known of it is what the catalogue says.{" "}
-              <Link
-                href={`/suggest?page=${encodeURIComponent(`/lenses/${item.slug}`)}`}
-                rel="nofollow"
-                className="text-[var(--accent)] underline underline-offset-4"
-              >
-                If you know more, tell us
-              </Link>
-              .
-            </p>
-          ) : (
-            <p className="text-lg leading-relaxed text-[var(--fg-soft)]">
-              The original site listed this lens without describing it: the{" "}
-              <Link
-                href={`/lenses/${item.from.page}`}
-                className="text-[var(--accent)] underline underline-offset-4"
-              >
-                {item.maker} page
-              </Link>{" "}
-              gives its name and the mount it takes, and puts its writing into
-              the account of the company instead. If you know this lens,{" "}
-              <Link
-                href={`/suggest?page=${encodeURIComponent(`/lenses/${item.slug}`)}`}
-                rel="nofollow"
-                className="text-[var(--accent)] underline underline-offset-4"
-              >
-                tell us about it
-              </Link>
-              .
-            </p>
-          )}
-
           {item.sources.length > 0 && (
             <section className="rule mt-10 pt-4" aria-labelledby="notes">
               <h2

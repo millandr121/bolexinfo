@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { Thumb } from "./Thumb";
+import { PlateCard } from "./PlateCard";
+import { plateFor } from "@/lib/plates";
 import { ACCESSORY_TYPES, type AccessoryItem } from "@/lib/accessory-types";
 
 /**
@@ -114,22 +114,18 @@ export function AccessoryBrowser({ items }: { items: readonly AccessoryItem[] })
 
       {groups.map((group) => (
         <section key={group.key} className="mt-12" aria-label={group.label}>
-          <h2 className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
+          <h2 className="part">
             {group.label}
           </h2>
-          <ul className="mt-4 grid gap-px border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="spreads">
             {group.items.map((item) => (
               <li key={item.slug}>
-                <Link
+                <PlateCard
                   href={`/accessories/${item.slug}`}
-                  className="group flex h-full items-start gap-4 bg-[var(--bg)] p-5 transition-colors duration-300 hover:bg-[var(--bg-raised)]"
+                  name={item.name}
+                  src={plateFor("accessories", item.slug, item.images.length)}
                 >
-                  <Thumb src={item.images[0]?.src} />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-[family-name:var(--font-display)] text-lg font-[560] transition-colors group-hover:text-[var(--accent)]">
-                      {item.name}
-                    </h3>
-                    <p className="mt-2 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--fg-soft)]">
+                    <p className="mt-1 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--fg-soft)]">
                       {dateLabel(item)}
                       {by === "year" && <> · {item.type}</>}
                     </p>
@@ -142,8 +138,7 @@ export function AccessoryBrowser({ items }: { items: readonly AccessoryItem[] })
                         ))}
                       </p>
                     )}
-                  </div>
-                </Link>
+                </PlateCard>
               </li>
             ))}
           </ul>

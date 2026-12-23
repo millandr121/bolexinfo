@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { TechnicianDirectory } from "@/components/TechnicianDirectory";
@@ -23,11 +24,15 @@ export default function TechniciansPage() {
   const checked = TECHNICIANS.filter((t) => t.evidence.kind === "site").length;
 
   return (
-    <div className="pt-14 pb-8 max-w-3xl">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Bolex Technicians
-        </h1>
+    <div className="pb-8 narrow">
+      <Chapter
+        as="p"
+        compact
+        word="Technicians"
+        plate="technicians"
+        verse={["What a pair of hands put together", "a pair of hands can put right."]}
+      >
+        <h1 className="poster-title">Bolex Technicians</h1>
         <p className="mt-4 leading-relaxed text-[var(--fg-soft)]">
           A spring-wound Bolex is a mechanism, and a mechanism that has sat for forty years
           wants cleaning and relubricating before it is trusted with film. These are the
@@ -55,7 +60,7 @@ export default function TechniciansPage() {
           )}
           .
         </p>
-      </Reveal>
+      </Chapter>
 
       <TechnicianDirectory technicians={TECHNICIANS} />
 

@@ -86,7 +86,6 @@ export function AnswersSearch() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Describe the problem, or name the part"
           aria-label="Search what people worked out"
-          autoFocus
           className="w-full border border-[var(--line)] bg-[var(--bg-raised)] px-4 py-4 text-lg outline-none focus:border-[var(--accent)]"
         />
       </div>
@@ -109,7 +108,7 @@ export function AnswersSearch() {
                 type="button"
                 onClick={() => {
                   setQuery(e);
-                  input.current?.focus();
+                  input.current?.focus({ preventScroll: true });
                 }}
                 className="border border-[var(--line)] px-3 py-1.5 text-sm text-[var(--fg-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >

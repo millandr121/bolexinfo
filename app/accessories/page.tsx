@@ -1,6 +1,6 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Reveal } from "@/components/Reveal";
 import { AccessoryBrowser } from "@/components/AccessoryBrowser";
 import { getAccessoryItems } from "@/lib/accessory-items";
 import { getAddedAccessoryItems } from "@/lib/added-accessories";
@@ -21,11 +21,12 @@ export default function AccessoriesPage() {
   const dated = items.filter((i) => i.year).length;
 
   return (
-    <div className="pt-14 pb-8">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Accessories
-        </h1>
+    <div className="pb-8">
+      <Chapter
+        word="Accessories"
+        plate="accessories"
+        verse={["Reels and their cans,", "filters, grips, a second eye:", "everything that travelled", "in the case beside it."]}
+      >
         <p className="mt-4 max-w-2xl text-[var(--fg-soft)] leading-relaxed">
           Most were made by Paillard in Switzerland, joined over the years by the American Bolex
           Company&rsquo;s own line and by aftermarket makers. {items.length + added.length} objects,
@@ -42,7 +43,7 @@ export default function AccessoriesPage() {
           decade of the page they were documented on, which is all that is known. A decade is
           never shown as though it were a year.
         </p>
-      </Reveal>
+      </Chapter>
 
       <AccessoryBrowser items={[...added, ...items]} />
 
