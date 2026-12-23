@@ -1377,37 +1377,37 @@ body:has(.home) .site-footer { margin-top: 0; border-top: 0; }
      downward over the page, so the photograph never jumps as you type. */
   .slip-place { position: relative; z-index: 5; height: 11.4rem; }
 
-  /* Everything below is a share of --stage, what is left of the window
-     under the words, so both faces and the whole camera are in view on a
-     short laptop and a tall monitor alike. The photograph is cut only where
-     the page itself ends: the left edge, and the green ledge at its foot. */
-  .home { --stage: max(29rem, calc(100svh - 17.8rem)); --size: min(calc((100vw - 2.4 * var(--pad)) / 3.72), calc(var(--stage) * 0.62)); }
+  /*
+   * The photograph runs the full width of the window and dissolves only
+   * upward, into the paper behind the headline and the search.
+   *
+   * It is placed by its own content: 25vw down is the top of the father's
+   * hair, which is set just over the foot of the word, and 83vw down is
+   * below both chins, which is where the page cuts it. Both follow the
+   * window's width, so nobody loses half a face on a different screen.
+   */
+  .home { --size: min(calc((100vw - 2.4 * var(--pad)) / 3.72), max(15rem, 37svh)); --lift: calc(0.8rem + 0.83 * var(--size) - 25vw); }
+  .home-info { position: relative; z-index: 2; }
   .home-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
   .home-stage > * { grid-area: 1 / 1; }
-  .home .poster { min-height: var(--stage); --size: inherit; }
+  .home .poster { height: calc(var(--lift) + 83vw); --size: inherit; overflow: visible; clip-path: inset(-40vw 0 0); }
   /* Two copies of one photograph: the whole of it behind the word, the
      people again in front. They must share every measurement, or the picture
      shows double, so both are set here and nowhere else. */
   .home .poster .poster-picture, .home .poster .poster-front {
     position: absolute !important;
     left: 0 !important;
-    top: calc(var(--stage) * 0.085) !important;
-    width: min(64vw, calc(var(--stage) * 1.24)) !important;
+    top: var(--lift) !important;
+    width: 100% !important;
     height: auto !important;
     margin: 0 !important;
   }
-  .home .poster .poster-picture img {
-    width: 100%;
-    height: auto;
-    -webkit-mask: none;
-    mask: linear-gradient(transparent 8%, #000 34%) intersect, linear-gradient(to left, transparent 1%, #000 36%);
-  }
-  .home .poster .fig { left: auto; right: var(--pad); left: auto; right: var(--bleed); bottom: 0.9rem; width: min(25rem, 33vw); max-width: none; padding: 0; background: none; color: var(--fg-soft); }
+  .home .poster .poster-picture img { width: 100%; height: auto; -webkit-mask: linear-gradient(transparent 1%, #000 27%); mask: linear-gradient(transparent 1%, #000 27%); }
+  .home .poster .fig { left: var(--bleed); bottom: 0.9rem; font-size: 0.68rem; }
   .home .search-slip { position: absolute; inset: 0 0 auto; }
   .home .search-slip [aria-live] > ul { max-height: 22rem; overflow-y: auto; }
-  .home-counts { align-self: end; justify-self: end; width: min(25rem, 33vw); padding: 0 0 2.1rem; font-size: 1rem; line-height: 1.35; position: relative; z-index: 3; }
+  .home-counts { align-self: end; justify-self: end; width: min(27rem, 40vw); margin-bottom: 1.4rem; padding: 1rem 1.2rem 0.6rem; background: #fdf9ee; font-size: 1rem; line-height: 1.35; position: relative; z-index: 3; box-shadow: 0 1.2rem 2rem -1.2rem rgb(60 30 10 / 0.5); }
   .home .home-links { margin-top: 0; }
-  .home .poster .fig { font-size: 0.64rem; }
   .home + .wheel { margin-top: 0; padding-inline: calc(var(--bleed) - 1rem); }
   .wheel li { flex-basis: 33.333%; }
 }
