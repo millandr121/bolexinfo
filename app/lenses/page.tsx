@@ -1,6 +1,6 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Reveal } from "@/components/Reveal";
 import { LensBrowser } from "@/components/LensBrowser";
 import { getLensItems } from "@/lib/lens-items";
 import { getRecoveredSection } from "@/lib/recovered";
@@ -19,11 +19,12 @@ export default function LensesPage() {
   const added = items.filter((i) => i.added).length;
 
   return (
-    <div className="pt-14 pb-8">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Lenses
-        </h1>
+    <div className="pb-8">
+      <Chapter
+        word="Lenses"
+        plate="lenses"
+        verse={["Glass from Aarau,", "to bring a face in close", "or hold a whole valley."]}
+      >
         <p className="mt-4 max-w-2xl text-[var(--fg-soft)] leading-relaxed">
           The optics supplied on, or computed specifically for, Bolex cameras. {items.length}{" "}
           lenses, each with its own page.
@@ -45,7 +46,7 @@ export default function LensesPage() {
             </>
           )}
         </p>
-      </Reveal>
+      </Chapter>
 
       <LensBrowser items={items} />
 

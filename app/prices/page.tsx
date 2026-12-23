@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { PriceFinder } from "@/components/PriceFinder";
@@ -17,17 +18,19 @@ export default function PricesPage() {
   const years = [...new Set(points.map((p) => p.year))].sort((a, b) => a - b);
 
   return (
-    <div className="pt-14 pb-8 max-w-3xl">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Prices
-        </h1>
+    <div className="pb-8 narrow">
+      <Chapter
+        compact
+        word="Prices"
+        plate="prices"
+        verse={["What it cost", "when it was in the window."]}
+      >
         <p className="mt-4 leading-relaxed text-[var(--fg-soft)]">
           What Bolex equipment cost <span className="text-[var(--fg)]">new</span>, from
           Paillard&rsquo;s own dated price lists, {years[0]} to {years[years.length - 1]}, in{" "}
           <span className="text-[var(--fg)]">US dollars</span>.
         </p>
-      </Reveal>
+      </Chapter>
 
       {/*
        * The lookup first. Someone arriving here is holding a camera and

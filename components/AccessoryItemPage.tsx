@@ -1,3 +1,5 @@
+import { CataloguePage } from "./CataloguePage";
+import { plateFor } from "@/lib/plates";
 import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { ImageGallery } from "./ImageGallery";
@@ -40,30 +42,28 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
   };
 
   return (
-    <article className="pt-14 pb-8 max-w-5xl">
+    <article className="equipment pb-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Reveal>
-        <nav
-          aria-label="Breadcrumb"
-          className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[var(--fg-soft)]"
-        >
-          <Link href="/accessories" className="hover:text-[var(--accent)]">
-            Accessories
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span aria-current="page">{item.name}</span>
-        </nav>
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          {item.name}
-        </h1>
-      </Reveal>
-
-      <Reveal>
-        <dl className="rule mt-8 grid grid-cols-2 gap-x-8 gap-y-4 pt-6 sm:grid-cols-3">
+      <CataloguePage
+        name={item.name}
+        ink="orange"
+        plate={plateFor("accessories", item.slug, images.length)}
+        tab={item.year ?? (item.decade ? `${item.decade}s` : null)}
+        crumb={
+          <>
+            <Link href="/accessories">Accessories</Link>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{item.name}</span>
+          </>
+        }
+        lead={<p className="whitespace-pre-line">{item.description}</p>}
+        entries={[]}
+        facts={
+          <dl className="facts grid grid-cols-2 gap-x-8 gap-y-4">
           <Fact label="Type">{item.type}</Fact>
           {item.codes && item.codes.length > 0 && (
             <Fact label={item.codes.length > 1 ? "Codes" : "Code"}>
@@ -79,13 +79,11 @@ export function AccessoryItemPage({ item }: { item: AccessoryItem }) {
             <Fact label="Exact year">Not stated</Fact>
           )}
         </dl>
-      </Reveal>
+        }
+      />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
         <Reveal>
-          <p className="whitespace-pre-line text-lg leading-relaxed">
-            {item.description}
-          </p>
 
           {/*
            * His footnotes, carried with the object that cites them rather

@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { SuggestionForm } from "@/components/SuggestionForm";
@@ -11,11 +12,15 @@ export const metadata: Metadata = {
 
 export default function SuggestPage() {
   return (
-    <div className="pt-14 pb-8">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Suggest an edit
-        </h1>
+    <div className="pb-8">
+      <Chapter
+        as="p"
+        compact
+        word="Suggest"
+        plate="father"
+        verse={["If you have had one open,", "you know something we do not."]}
+      >
+        <h1 className="poster-title">Suggest an edit</h1>
         <div className="mt-5 max-w-2xl space-y-4 text-[var(--fg-soft)] leading-relaxed">
           <p>
             Most of what is here was recovered from one collector&rsquo;s work over twenty years,
@@ -29,7 +34,7 @@ export default function SuggestPage() {
             what you sent and to whom.
           </p>
         </div>
-      </Reveal>
+      </Chapter>
 
       <Reveal>
         <SuggestionForm />

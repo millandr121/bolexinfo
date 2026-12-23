@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
@@ -24,17 +25,18 @@ export default function UpdatesPage() {
   const span = years.length > 0 ? `${years[years.length - 1]}–${years[0]}` : "";
 
   return (
-    <div className="pt-14 pb-8 max-w-3xl">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Updates
-        </h1>
+    <div className="pb-8 narrow">
+      <Chapter
+        word="Updates"
+        plate="field"
+        verse={["The work goes on", "a little at a time."]}
+      >
         <p className="mt-4 leading-relaxed text-[var(--fg-soft)]">
           The archive&rsquo;s record of itself: what was added and when. Michael Tisdale kept it
           as he built the site{span ? `, from ${span}` : ""}, and it carries on below with the
           work done since.
         </p>
-      </Reveal>
+      </Chapter>
 
       {recent.length > 0 && (
         <Reveal delay={0.05}>

@@ -1,6 +1,6 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Reveal } from "@/components/Reveal";
 import { EphemeraBrowser } from "@/components/EphemeraBrowser";
 import { getEphemeraItems } from "@/lib/ephemera-items";
 import { getRecoveredSection } from "@/lib/recovered";
@@ -19,11 +19,12 @@ export default function EphemeraPage() {
   const dated = items.filter((i) => i.year).length;
 
   return (
-    <div className="pt-14 pb-8">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Ephemera
-        </h1>
+    <div className="pb-8">
+      <Chapter
+        word="Ephemera"
+        plate="ephemera"
+        verse={["Paper meant to last a season.", "It has outlived the shops", "that handed it across the counter."]}
+      >
         <p className="mt-4 max-w-2xl text-[var(--fg-soft)] leading-relaxed">
           The printed life of the company: period advertising, dealer catalogues, promotional
           brochures and the <em>Bolex Reporter</em>. {items.length} pieces scanned from the
@@ -37,7 +38,7 @@ export default function EphemeraPage() {
           {dated} carry a year, read from the original descriptions. The rest are known only to
           their decade, and are kept under it rather than hidden.
         </p>
-      </Reveal>
+      </Chapter>
 
       <EphemeraBrowser items={items} />
 

@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
@@ -35,18 +36,22 @@ export const metadata: Metadata = {
  */
 export default function AnswersPage() {
   return (
-    <div className="pt-14 pb-16">
-      <Reveal>
+    <div className="pb-16">
+      <Chapter
+        as="p"
+        compact
+        word="Answers"
+        plate="answers"
+        verse={["Somebody, somewhere,", "has had this same camera open", "on this same kind of table."]}
+      >
+        <h1 className="poster-title">Community Answers</h1>
         <p className="font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-[0.2em] text-[var(--accent)]">
           Searching the forums
         </p>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-[560] tracking-tight sm:text-5xl">
-          Community Answers
-        </h1>
         <p className="mt-4 max-w-2xl leading-relaxed text-[var(--fg-soft)]">
           Describe your problem in your own words.
         </p>
-      </Reveal>
+      </Chapter>
 
       <Reveal delay={0.1}>
         <div className="mt-10 max-w-3xl">

@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
@@ -20,11 +21,12 @@ export default function LinksPage() {
   const total = categories.reduce((n, c) => n + c.entries.length, 0);
 
   return (
-    <div className="pt-14 pb-8 max-w-3xl">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Links
-        </h1>
+    <div className="pb-8 narrow">
+      <Chapter
+        word="Links"
+        plate="window"
+        verse={["Other windows", "worth standing at."]}
+      >
         {intro && <p className="mt-4 leading-relaxed text-[var(--fg-soft)]">{intro}</p>}
         {/*
          * These were one collector's recommendations, made while the site was
@@ -38,7 +40,7 @@ export default function LinksPage() {
           {total} links in {categories.length} sections, as listed on the original site. External
           sites are beyond this archive&rsquo;s keeping, so some may have moved or closed since.
         </p>
-      </Reveal>
+      </Chapter>
 
       {/*
        * Added now, not recovered — and kept visibly apart from the rest of the

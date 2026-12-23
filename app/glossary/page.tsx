@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
@@ -59,11 +60,12 @@ export default function GlossaryPage() {
   const archiveHref = originalArchiveHref(page?.originalPath);
 
   return (
-    <div className="pt-14 pb-8 max-w-3xl">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Glossary
-        </h1>
+    <div className="pb-8 narrow">
+      <Chapter
+        word="Glossary"
+        plate="glossary"
+        verse={["Every part has a name.", "Learn the names", "and the machine opens."]}
+      >
         <p className="mt-4 text-[var(--fg-soft)] leading-relaxed">
           Bolex and filmmaking terminology, as defined on the original site.
         </p>
@@ -72,7 +74,7 @@ export default function GlossaryPage() {
             {total} terms
           </p>
         )}
-      </Reveal>
+      </Chapter>
 
       {glossary.length > 0 ? (
         <>

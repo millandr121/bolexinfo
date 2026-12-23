@@ -24,6 +24,7 @@ npm-debug.log*
 /public/images/
 /public/sourced/
 /public/archival/
+/public/plates/
 /public/original/
 /public/search-index.json
 /public/feed.xml

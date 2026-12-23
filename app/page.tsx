@@ -1,21 +1,33 @@
 import Link from "next/link";
-import { Reveal } from "@/components/Reveal";
+import { Chapter } from "@/components/Chapter";
+import { Specimen } from "@/components/Specimen";
+import { PlateCard } from "@/components/PlateCard";
+import { CHAPTER_PLATES } from "@/lib/plates";
 import { OriginalFrame } from "@/components/OriginalFrame";
 import { SerialLookup } from "@/app/serials/SerialLookup";
-import { LookupCta } from "@/components/LookupCta";
-import { Icon } from "@/components/Icons";
 import { getSerialDataset } from "@/lib/content";
 import { serialModels } from "@/lib/serial-models";
 import { FEATURED_LINKS } from "@/lib/featured";
 import { FACEBOOK_GROUP_URL } from "@/lib/community";
 
-/*
- * The three cards' icons. Sized to read at a glance without competing with
- * the heading under them, and quiet until the card is hovered — they are
- * there to make the row scannable, not to be the loudest thing on the page.
- */
-const CARD_ICON =
-  "h-7 w-7 text-[var(--fg-soft)] group-hover:text-[var(--accent)] transition-colors duration-300";
+const COLLECTION = [
+  { href: "/cameras", name: "Cameras", line: "From the Auto Cine to the last Super 8.", src: "/plates/chapter/h8.webp", ink: "red" },
+  { href: "/projectors", name: "Projectors", line: "Silent, sound, and every gauge between.", src: "/plates/chapter/duo.webp", ink: "green" },
+  { href: "/lenses", name: "Lenses", line: "Switar, Yvar, Pan Cinor and the rest.", src: "/plates/chapter/lenses.webp", ink: "lake" },
+  { href: "/accessories", name: "Accessories", line: "Grips, meters, titlers, housings.", src: "/plates/chapter/accessories.webp", ink: "orange" },
+  { href: "/ephemera", name: "Ephemera", line: "The paper that sold them.", src: "/plates/chapter/ephemera.webp", ink: "navy" },
+] as const;
+
+const COVERS = [
+  { src: "catalogue-1946-cover", alt: "Bolex catalogue, 1946" },
+  { src: "reporter-1971-orange", alt: "Bolex Reporter, 1971, an orange cover crossed by strips of film" },
+  { src: "ballerina-1955", alt: "Brochure for the H16 with filter slot, a ballerina on pointe" },
+  { src: "reporter-buying-guide", alt: "Bolex Reporter, 16mm product buying guide, magenta" },
+  { src: "stereo-manual-1952", alt: "Bolex Stereo instruction manual, 1952, red" },
+  { src: "reporter-1970-canyon", alt: "Bolex Reporter, 1970, a river in a blue canyon" },
+  { src: "two-new-16mm", alt: "Brochure for two new 16mm models, orange" },
+  { src: "reporter-eyes-cover", alt: "Bolex Reporter, 1968, two eyes on black" },
+] as const;
 
 export default function HomePage() {
   const dataset = getSerialDataset();
@@ -42,151 +54,161 @@ export default function HomePage() {
         {/*
          * The front page leads with the lookup because that is what people
          * arrive holding: a camera with a number stamped inside the film
-         * chamber and no idea what it is. A statistics row used to sit here
-         * instead, and a count of 54 models answers nobody's question.
-         *
-         * The lookup's results render in normal flow above the three cards, so
-         * typing a serial pushes them down rather than covering them — the
-         * page grows into an answer instead of swapping to a different view.
+         * chamber and no idea what it is. The Rex 4 sits behind the search
+         * slip and runs off the page, so what shows past it is the half with
+         * the lens on.
          */}
-        <section className="pt-14 sm:pt-16 pb-12">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-            <Reveal>
-              <p className="font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-[0.2em] text-[var(--accent)]">
-                A resource for Bolex collectors and enthusiasts
-              </p>
-              <h1 className="mt-3.5 font-[family-name:var(--font-display)] text-[2.4rem] sm:text-5xl leading-[1.04] tracking-[-0.02em] font-[560]">
-                Everything Bolex
-                <br />
-                ever made, in one place
-              </h1>
-              {/* The counts that used to sit in a statistics row, said as a
-                  sentence instead. A test keeps the words honest if the
-                  catalogue ever grows. */}
-              <p className="mt-5 max-w-[29rem] leading-[1.65] text-[var(--fg-soft)]">
-                Sixty-seven cameras, twenty-seven projectors, the lenses and accessories that went
-                with them, and the paper that sold them, verified and kept.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <LookupCta>Identify my Bolex</LookupCta>
-                <Link
-                  href="/cameras"
-                  className="tap-target border border-[var(--fg)] px-6 text-[0.8rem] uppercase tracking-[0.08em] hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-200"
-                >
-                  Browse the cameras
-                </Link>
-              </div>
-            </Reveal>
+        <section className="home">
+          <Chapter
+            as="p"
+            word="Bolex"
+            plate="rex4"
+            verse={["Wind the spring until it holds.", "Turn the lens to the window.", "Everything after that", "is light."]}
+          >
+            <p className="fig">A resource for Bolex collectors and enthusiasts</p>
+            <h1 className="home-title">Everything Bolex ever made, in one place</h1>
+            {/* A test keeps these counts honest if the catalogue grows. */}
+            <p>
+              Sixty-seven cameras, twenty-seven projectors, the lenses and accessories that went
+              with them, and the paper that sold them, verified and kept.
+            </p>
+          </Chapter>
 
-            {/*
-             * The lookup sits beside the headline rather than under it, so the
-             * first screen carries both what this place is and the one tool
-             * most people came for. Typing grows this card downward, which
-             * grows the row and pushes the three links below it down the page
-             * — the answer arrives without anything being covered up.
-             */}
-            <Reveal delay={0.1}>
-              <div id="identify" className="border border-[var(--line)] bg-[var(--bg-raised)] p-6 sm:p-7 scroll-mt-28">
-                {dataset.ranges.length > 0 ? (
-                  <SerialLookup rows={dataset.ranges} models={models} />
-                ) : (
-                  <p className="text-sm leading-relaxed text-[var(--fg-soft)]">
-                    The serial tables have not been extracted yet. The lookup activates as soon
-                    as they are.
-                  </p>
-                )}
-                {/* Why the filter offers two kinds and not three: the recovered
-                    lens and accessory pages carry no serial tables at all. */}
-                <p className="mt-5 border-t border-[var(--line)] pt-4 font-[family-name:var(--font-mono)] text-[0.66rem] leading-relaxed text-[var(--fg-soft)]">
-                  Lenses and accessories were never serial-numbered.{" "}
-                  <Link href="/serials" className="text-[var(--accent)] hover:underline underline-offset-4">
-                    The complete table →
-                  </Link>
-                </p>
-              </div>
-            </Reveal>
+          {/* Typing grows the slip downward, so the answer arrives without
+              covering anything. */}
+          <div id="identify" className="search-slip">
+            {dataset.ranges.length > 0 ? (
+              <SerialLookup rows={dataset.ranges} models={models} />
+            ) : (
+              <p>The serial tables have not been extracted yet.</p>
+            )}
+            <p className="mt-4 text-sm">
+              Lenses and accessories were never serial-numbered.{" "}
+              <Link href="/serials" className="text-[var(--accent)] underline underline-offset-4">
+                The complete table →
+              </Link>
+            </p>
           </div>
         </section>
 
-        {/*
-         * Three doors, where the statistics used to be. Two are fixed because
-         * they answer the two questions that follow identifying a camera —
-         * where are the other owners, and who can service this — and the third
-         * changes between visits so the page can point somewhere different
-         * without growing a fourth and fifth card.
-         */}
-        {/*
-         * The page stops here, on purpose.
-         *
-         * It used to carry a collections grid, a paragraph about the
-         * restoration and a dedication panel below this row — all of it
-         * reachable from the navigation and the footer already, and all of it
-         * standing between a visitor and the two things this page is for:
-         * identifying a camera, and the three doors below. A front page that
-         * repeats the whole site is a front page nobody reads.
-         */}
-        <section aria-label="Start here" className="rule pt-12 pb-20">
-          <ul className="grid sm:grid-cols-3 gap-px bg-[var(--line)] border border-[var(--line)]">
-            <li>
-              <a
-                href={FACEBOOK_GROUP_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex h-full flex-col bg-[var(--bg)] p-7 hover:bg-[var(--bg-raised)] transition-colors duration-300"
-              >
-                <Icon name="facebook" className={CARD_ICON} />
-                <h2 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-[560] group-hover:text-[var(--accent)] transition-colors duration-300">
-                  Ask the group{" "}
-                  <span aria-hidden="true" className="text-xs text-[var(--accent)] align-middle">
-                    ↗
-                  </span>
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
-                  Advice, answers, manuals, and buying and selling. The Bolex group on
-                  Facebook, busy most days.
-                </p>
-              </a>
-            </li>
+        <section aria-labelledby="collection">
+          <h2 id="collection" className="part">
+            The collection
+          </h2>
+          <ul className="spreads">
+            {COLLECTION.map((c) => (
+              <li key={c.href}>
+                <PlateCard href={c.href} name={c.name} src={c.src} ink={c.ink}>
+                  <p className="mt-1.5 text-lg leading-snug text-[var(--fg-soft)]">{c.line}</p>
+                </PlateCard>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-            <li>
-              <Link
-                href="/technicians"
-                className="group flex h-full flex-col bg-[var(--bg)] p-7 hover:bg-[var(--bg-raised)] transition-colors duration-300"
-              >
-                <Icon name="wrench" className={CARD_ICON} />
-                <h2 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-[560] group-hover:text-[var(--accent)] transition-colors duration-300">
-                  Find a technician
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">
-                  Who services, repairs and converts these cameras, and how current each
-                  listing is.
-                </p>
-              </Link>
-            </li>
+        <Specimen
+          title="H-16 Rex 4"
+          subtitle="The spring-wound Bolex"
+          note="Sainte-Croix, Switzerland"
+          no="No 1"
+          motto="Wound by hand."
+          lines={["A hundred feet of film", "Three lenses on a turret", "Twelve to sixty-four frames a second"]}
+          src="/plates/chapter/cameras.webp"
+          alt={CHAPTER_PLATES.cameras.alt}
+          panel="#a9cdbd"
+          figures={[
+            { src: "/plates/lenses/switar-10mm-f-1-6-rx.webp", caption: "the Switar, 10mm" },
+            { src: "/plates/accessories/matte-box.webp", caption: "the matte box, fitted" },
+          ]}
+        >
+          <Link href="/cameras/h16rex4" className="specimen-link">
+            Read its page
+          </Link>
+        </Specimen>
 
-            {/*
-             * All three rotating cards are in the HTML and CSS shows one, from
-             * the attribute set before paint. Picking in React instead would
-             * mean the server and the client disagreed about what to render,
-             * and no card flashes past on the way to another this way.
-             */}
-            {FEATURED_LINKS.map((link, i) => (
-              <li key={link.href} className="featured-slot" data-slot={i}>
-                <Link
-                  href={link.href}
-                  className="group flex h-full flex-col bg-[var(--bg)] p-7 hover:bg-[var(--bg-raised)] transition-colors duration-300"
-                >
-                  <Icon name={link.icon} className={CARD_ICON} />
-                  <h2 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-[560] group-hover:text-[var(--accent)] transition-colors duration-300">
-                    {link.label}
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--fg-soft)]">{link.blurb}</p>
+        <Chapter
+          as="h2"
+          word="Look up"
+          plate="father"
+          verse={["He is told to keep still.", "He does not keep still.", "It is the best thing", "on the whole roll."]}
+        />
+
+        {/* Whole covers, uncropped, in frames. */}
+        <section className="covers" aria-label="Catalogues and covers">
+          <ul>
+            {COVERS.map((c) => (
+              <li key={c.src}>
+                <Link href="/ephemera">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/sourced/scenes/${c.src}.webp`} alt={c.alt} loading="lazy" />
                 </Link>
               </li>
             ))}
           </ul>
         </section>
 
+        <section className="clockwork">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/plates/chapter/mechanism.webp" alt={CHAPTER_PLATES.mechanism.alt} loading="lazy" />
+            <figcaption className="fig">{CHAPTER_PLATES.mechanism.caption}</figcaption>
+          </figure>
+          <div>
+            <h2>Take the side off and it is a clock.</h2>
+            <p>
+              Paillard was making watch movements and music boxes at Sainte-Croix long before it
+              made a camera. It shows.
+            </p>
+            <p>
+              <Link href="/timeline">Read how Bolex came to be</Link>
+            </p>
+          </div>
+        </section>
+
+        <section aria-label="Start here" className="pt-6">
+          <ul className="contents">
+            <li>
+              <a href={FACEBOOK_GROUP_URL} target="_blank" rel="noreferrer">
+                <h3>Ask the group ↗</h3>
+                <p>
+                  Advice, answers, manuals, and buying and selling. The Bolex group on Facebook,
+                  busy most days.
+                </p>
+              </a>
+            </li>
+            <li>
+              <Link href="/technicians">
+                <h3>Find a technician</h3>
+                <p>
+                  Who services, repairs and converts these cameras, and how current each listing is.
+                </p>
+              </Link>
+            </li>
+            <li>
+              <Link href="/manuals">
+                <h3>Manuals</h3>
+                <p>The factory service books, every part drawn and numbered.</p>
+              </Link>
+            </li>
+            {/* All the rotating entries are in the HTML and CSS shows one,
+                from the attribute set before paint. */}
+            {FEATURED_LINKS.map((link, i) => (
+              <li key={link.href} className="featured-slot" data-slot={i}>
+                <Link href={link.href}>
+                  <h3>{link.label}</h3>
+                  <p>{link.blurb}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <Chapter
+          as="p"
+          word="Summer"
+          plate="lake"
+          verse={["Somebody runs out of the water.", "Four seconds, perhaps five.", "You have had it", "ever since."]}
+        />
       </div>
     </>
   );

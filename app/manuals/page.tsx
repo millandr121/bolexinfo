@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
@@ -21,11 +22,12 @@ export default function ManualsPage() {
   const pages = sorted.reduce((n, m) => n + m.pages, 0);
 
   return (
-    <div className="pt-14 pb-8 max-w-3xl">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Manuals
-        </h1>
+    <div className="pb-8 narrow">
+      <Chapter
+        word="Manuals"
+        plate="manuals"
+        verse={["Turn to the drawing.", "Find the number.", "Follow the line to the part."]}
+      >
         <p className="mt-4 leading-relaxed text-[var(--fg-soft)]">
           Two kinds of document, and the difference matters. The factory service manuals were
           written for the bench: every part drawn in the order it comes off the camera, numbered so
@@ -33,7 +35,7 @@ export default function ManualsPage() {
           procedure. The technical bulletins were written for the shop counter, and are charts and
           descriptions rather than repairs.
         </p>
-      </Reveal>
+      </Chapter>
 
       {/*
        * Service manuals first. Somebody arriving at this page from a search

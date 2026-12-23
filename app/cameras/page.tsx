@@ -1,9 +1,8 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PlateCard } from "@/components/PlateCard";
+import { INK, inkForFormat, plateFor } from "@/lib/plates";
 import { distinctionFor } from "@/lib/distinction";
-import { Reveal } from "@/components/Reveal";
-import { Thumb } from "@/components/Thumb";
-import { thumbnailFor } from "@/lib/thumbnails";
 import { getCameras } from "@/lib/content";
 import { getCameraRecords, type ModelRecord } from "@/lib/museum";
 
@@ -58,56 +57,38 @@ export default function CamerasPage() {
     .filter((g) => g.models.length > 0);
 
   return (
-    <div className="pt-14 pb-8">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Cameras
-        </h1>
+    <div className="pb-8">
+      <Chapter
+        word="Cameras"
+        plate="cameras"
+        verse={["A spring to wind,", "a turret to turn,", "a hundred feet of film", "and the light going gold."]}
+      >
         <p className="mt-4 max-w-2xl text-[var(--fg-soft)] leading-relaxed">
           Paillard built these at Sainte-Croix for four decades, from the first H-16 of 1935
           to the Super 8 Macrozoom series. {models.length} models, with their specifications,
           serial ranges and photographs.
         </p>
-      </Reveal>
+      </Chapter>
 
       {groups.map((group) => (
-        <section key={group.format} className="mt-14" aria-label={group.format}>
-          <Reveal>
-            <h2 className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[var(--accent)]">
-              {group.format}
-            </h2>
-          </Reveal>
-          <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--line)] border border-[var(--line)]">
-            {group.models.map((model, i) => (
-              <Reveal key={model.slug} as="li" delay={Math.min(i * 0.03, 0.25)}>
-                <Link
+        <section key={group.format} aria-label={group.format}>
+          <h2 className="part" style={{ color: INK[inkForFormat(group.format)] }}>{group.format}</h2>
+          <ul className="spreads">
+            {group.models.map((model) => (
+              <li key={model.slug}>
+                <PlateCard
                   href={`/cameras/${model.slug}`}
-                  className="group flex h-full items-start gap-4 bg-[var(--bg)] p-5 hover:bg-[var(--bg-raised)] transition-colors duration-300"
+                  name={model.name}
+                  year={model.introduced}
+                  ink={inkForFormat(model.format)}
+                  src={plateFor("cameras", model.slug, model.images.length)}
                 >
-                  <Thumb src={thumbnailFor("cameras", model.slug, model.images)} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-[family-name:var(--font-display)] text-lg font-[560] group-hover:text-[var(--accent)] transition-colors duration-200">
-                        {model.name}
-                      </h3>
-                      <span className="font-[family-name:var(--font-mono)] text-xs text-[var(--fg-soft)] shrink-0">
-                        {model.introduced ?? ""}
-                      </span>
-                    </div>
-                    {/*
-                      What makes this one different, not how many rows
-                      its page holds. See lib/distinction.ts: a model
-                      whose summary only says its own name again gets
-                      no line rather than a filled-in one.
-                    */}
-                    {distinctionFor(model) && (
-                      <p className="mt-2 text-sm leading-snug text-[var(--fg-soft)]">
-                        {distinctionFor(model)}
-                      </p>
-                    )}
-                  </div>
-                </Link>
-              </Reveal>
+                  {/* What makes this one different. See lib/distinction.ts. */}
+                  {distinctionFor(model) && (
+                    <p className="mt-1.5 leading-snug text-[var(--fg-soft)]">{distinctionFor(model)}</p>
+                  )}
+                </PlateCard>
+              </li>
             ))}
           </ul>
         </section>

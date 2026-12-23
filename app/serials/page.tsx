@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { SourceNote } from "@/components/RecoveryBadge";
@@ -19,17 +20,21 @@ export default function SerialsPage() {
   const { note, landmarks } = getSerialLandmarks();
 
   return (
-    <div className="pt-14 pb-8">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Serial Number Lookup
-        </h1>
+    <div className="pb-8">
+      <Chapter
+        as="p"
+        compact
+        word="Serials"
+        plate="serials"
+        verse={["A few small figures", "stamped into the metal,", "and a year inside them."]}
+      >
+        <h1 className="poster-title">Serial Number Lookup</h1>
         <p className="mt-4 max-w-2xl text-[var(--fg-soft)] leading-relaxed">
           Enter a serial number to identify which Paillard-Bolex models it could be, when it
           was made, and how to tell the candidates apart. Cameras and projectors were serial
           catalogued; lenses and accessories were not.
         </p>
-      </Reveal>
+      </Chapter>
 
       <Reveal delay={0.1}>
         <div className="mt-10 max-w-2xl">

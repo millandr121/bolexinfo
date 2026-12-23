@@ -1,66 +1,34 @@
 @import "tailwindcss";
 
 /*
- * BolexCollector design tokens.
+ * The site as a book.
  *
- * The palette is drawn from the materials of the subject itself: warm ivory
- * paper of 1950s Paillard catalogs, near-black leatherette, machined metal,
- * and the muted vermilion of the Bolex wordmark. Dark mode is designed, not
- * inverted: charcoal like a projection room, with imagery allowed to glow.
+ * An illustrated book on cream stock: huge condensed letters, period
+ * photographs in their own colour, and a typewriter for everything said
+ * quietly. The inks come out of Paillard's own Kodachromes (lib/plates.ts).
+ *
+ * Light only. A book has no dark mode.
  */
 @theme {
-  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  --font-display: "Roboto Serif Variable", Rockwell, Georgia, serif;
+  --font-sans: "EB Garamond Variable", Garamond, Georgia, serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
 
-  --color-paper: #f5f1e8;
-  --color-paper-raised: #fdfbf5;
-  --color-ink: #211d18;
-  --color-ink-soft: #575047;
-  --color-line: #d8d1c2;
-  /*
-   * Reading Room. The accent is the deep teal already present in the original
-   * site's own stylesheet (#01494a in style40.css) rather than a colour chosen
-   * from nothing — so the modern edition and the preserved one share a note,
-   * and the link colour stops competing with the photographs for attention the
-   * way the oxblood did.
-   */
-  /*
-   * Where the menus replace the rail.
-   *
-   * Measured, not guessed: the wordmark is 251px, the menus 372px and
-   * the controls 250px, and the row overflows at 920px and fits at
-   * 940px. 59rem (944px) is the first comfortable step above that.
-   *
-   * It used to switch at Tailwind's `lg` (1024px), so a browser window
-   * merely narrower than full screen fell back to the phone's sideways
-   * scrolling rail on a display with room for the menus and more. A
-   * first attempt at 54rem was wrong in the other direction — it came
-   * from measuring the controls with a selector that caught only part
-   * of them, and the header overflowed its own width from 864 to 920.
-   */
-  --breakpoint-menus: 59rem;
-
+  --color-paper: #f7f0de;
+  --color-paper-raised: #fdf9ee;
+  --color-ink: #1f1b17;
+  --color-ink-soft: #5e4a40;
+  --color-line: #d9cbab;
+  --color-sun: #dd9410;
   --color-accent: #01494a;
   --color-accent-soft: #0a6b66;
   --color-brass: #8c6d3f;
-  /*
-   * The archive strip. Its own colour rather than the link accent: the strip
-   * is furniture, not a link, and the teal read as clinical against the warm
-   * 1990s page below it. This is the brass note taken darker, so cream text
-   * clears 6:1 on it — warm like the catalogue paper the subject came in,
-   * and plainly ours rather than a continuation of the preserved page.
-   */
+  /* The archive strip above the preserved site. */
   --color-strip: #6f4b23;
 
-  --color-night: #14110e;
-  --color-night-raised: #1d1915;
-  --color-bone: #e9e2d3;
-  --color-bone-soft: #a89f90;
-  --color-night-line: #352f28;
-  /* The same teal lifted for a dark ground, where #01494a would disappear. */
-  --color-ember: #5fb0aa;
-  --color-ember-soft: #7ec4bf;
+  /* Where the menus replace the panel. Measured against the wordmark, the
+     menus and the two controls at this type size. */
+  --breakpoint-menus: 59rem;
 }
 
 :root {
@@ -70,39 +38,15 @@
   --fg-soft: var(--color-ink-soft);
   --line: var(--color-line);
   --accent: var(--color-accent);
-  /* Only used for the hover state of a filled accent button. */
   --accent-soft: var(--color-accent-soft);
-  color-scheme: light;
-}
+  --sun: var(--color-sun);
+  --plate: var(--color-paper-raised);
 
-/*
- * Dark is a choice, not a default.
- *
- * The device's `prefers-color-scheme` used to decide this. It meant a
- * reader whose machine switches itself at sunset opened a site made of
- * 1950s catalogue paper and found it black, having asked for nothing of
- * the kind. Light is what this site looks like; the toggle in the header
- * sets `data-theme` and the rule below does the rest.
- */
-:root[data-theme="dark"] {
-  --bg: var(--color-night);
-  --bg-raised: var(--color-night-raised);
-  --fg: var(--color-bone);
-  --fg-soft: var(--color-bone-soft);
-  --line: var(--color-night-line);
-  --accent: var(--color-ember);
-  --accent-soft: var(--color-ember-soft);
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --bg: var(--color-paper);
-  --bg-raised: var(--color-paper-raised);
-  --fg: var(--color-ink);
-  --fg-soft: var(--color-ink-soft);
-  --line: var(--color-line);
-  --accent: var(--color-accent);
-  --accent-soft: var(--color-accent-soft);
+  /* The page's side margin, and the distance from the text block to the
+     edge of the window, which is how far a plate has to travel to run off. */
+  --pad: clamp(1.1rem, 4vw, 2.6rem);
+  --sheet: 76rem;
+  --bleed: max(var(--pad), calc(50vw - var(--sheet) / 2 + var(--pad)));
   color-scheme: light;
 }
 
@@ -110,6 +54,10 @@ html {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  /* Garamond is small on the body; everything is in rem, so this lifts the
+     whole book rather than one paragraph of it. */
+  font-size: 112.5%;
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* So the decade rail's plain anchors glide instead of jumping. The
@@ -221,18 +169,9 @@ html {
  * multiplied by the plate colour *is* the plate colour, so the hard white
  * rectangle dissolves and the subject appears to sit directly on the page.
  *
- * In dark mode the plate stays light on purpose — these subjects are dark
- * metal, and dropping them onto a dark ground would erase them. A lit plate in
- * a dark room is how a gallery shows a print, and it keeps contrast honest.
+ * These are the untouched photographs. The printed plates are separate files.
  */
-:root,
-:root[data-theme="light"] { --plate: var(--color-paper); }
-:root[data-theme="dark"] { --plate: #ddd5c4; }
-
-.plate {
-  background: var(--plate);
-  isolation: isolate; /* keeps the blend inside the plate, not the page */
-}
+.plate { background: var(--plate); isolation: isolate; }
 .plate img { mix-blend-mode: multiply; }
 
 /* Document scans (period ads, catalogues) are artefacts, not products: their
@@ -514,11 +453,13 @@ html:not([data-featured]) .featured-slot[data-slot="0"] {
  * label on a list item.
  */
 .entry-year {
-  font-family: var(--font-mono);
-  font-size: clamp(3rem, 9vw, 5.6rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 50%;
+  font-size: clamp(4.5rem, 15vw, 11rem);
   line-height: 0.95;
   letter-spacing: -0.045em;
-  color: var(--accent);
+  color: #c8281e;
   font-variant-numeric: tabular-nums;
 }
 
@@ -592,10 +533,9 @@ html:not([data-featured]) .featured-slot[data-slot="0"] {
   gap: clamp(1.5rem, 4vw, 3.5rem);
   grid-template-columns: 1fr;
   padding: 5rem 0 2rem;
-  /* Not the flat foreground colour: a near-black ground under a
-     photograph that is itself mostly black loses the picture. */
-  background: color-mix(in srgb, var(--fg) 88%, #6b5f52);
-  color: var(--bg);
+  /* Paper, with the light coming in at the top corner. */
+  background: linear-gradient(200deg, #f2d08c, #f7f0de 62%);
+  color: var(--fg);
 }
 .entry[data-mode="beside"] .entry-frame {
   justify-self: center;
@@ -604,7 +544,7 @@ html:not([data-featured]) .featured-slot[data-slot="0"] {
 }
 .entry[data-mode="beside"] .entry-image {
   object-fit: contain;
-  filter: drop-shadow(0 22px 44px rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 22px 44px rgb(74 40 12 / 0.32));
 }
 .entry[data-mode="beside"] .entry-words {
   /* Against the column and not the window: a fixed 34rem overflowed a
@@ -614,7 +554,7 @@ html:not([data-featured]) .featured-slot[data-slot="0"] {
   justify-self: center;
   padding-bottom: 0;
 }
-.entry[data-mode="beside"] .entry-year { color: var(--bg); opacity: 0.95; }
+.entry[data-mode="beside"] .entry-year { color: var(--fg); }
 
 @media (min-width: 64rem) {
   .entry[data-mode="beside"] {
@@ -817,11 +757,9 @@ html:has(.cinema .entry) {
   gap: clamp(1.5rem, 5vw, 4rem);
   grid-template-columns: 1fr;
   padding: 4rem 0 6rem;
-  /* Not `--fg`: a near-black ground under a photograph that is itself
-     mostly black (the moon, for one) loses the picture altogether.
-     A warm charcoal keeps the print floating on something. */
-  background: color-mix(in srgb, var(--fg) 88%, #6b5f52);
-  color: var(--bg);
+  /* Paper, with the light coming in at the top corner. */
+  background: linear-gradient(200deg, #f2d08c, #f7f0de 62%);
+  color: var(--fg);
 }
 /*
  * An explicit height, not a max-height.
@@ -841,7 +779,7 @@ html:has(.cinema .entry) {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 24px 48px rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 24px 48px rgb(74 40 12 / 0.32));
 }
 .cinema-plate[data-kind="portrait"] .plate-words {
   width: min(28rem, 88vw);
@@ -903,7 +841,7 @@ html:has(.cinema .entry) {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.26));
+  filter: drop-shadow(0 18px 40px rgb(74 40 12 / 0.32));
 }
 .cinema-plate[data-kind="inset"] .plate-words { max-width: 32rem; text-align: center; }
 .cinema-plate[data-kind="inset"] .plate-caption {
@@ -1212,8 +1150,366 @@ html:has(.cinema .entry) {
     0 0 10px rgb(0 0 0 / 55%);
 }
 
-:root[data-theme="light"] .decades a {
+.decades a {
   text-shadow:
     0 1px 2px rgb(255 255 255 / 90%),
     0 0 10px rgb(255 255 255 / 70%);
+}
+
+/* ————————————————————————————————————————————————————————————
+ * The book.
+ *
+ * Unlayered on purpose: these rules sit above Tailwind's utilities, which
+ * is what lets one stylesheet re-set two dozen existing pages.
+ * ———————————————————————————————————————————————————————————— */
+
+body {
+  overflow-x: clip;
+  position: relative;
+  background:
+    url("/paper.webp") 0 0 / 300px,
+    var(--bg);
+}
+
+.sheet {
+  width: 100%;
+  max-width: var(--sheet);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* —— the running head ———————————————————————————————————— */
+
+.site-header { background: rgb(247 240 222 / 0.94); }
+.wordmark { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1; color: var(--color-ink); }
+.site-footer { margin-top: 7rem; border-top: 2px solid var(--fg); position: relative; }
+
+/* —— type ————————————————————————————————————————————————— */
+
+h1, h2, h3, h4 { font-family: var(--font-display); }
+h1, h2, h3, h4, .wordmark, [class*="font-display"] {
+  font-weight: 760 !important;
+  font-stretch: 60%;
+  letter-spacing: -0.012em;
+}
+.uppercase { text-transform: none; letter-spacing: 0; }
+[class*="font-mono"] { letter-spacing: 0; }
+h2[class*="font-mono"] {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem) !important;
+  line-height: 1.02;
+  color: var(--fg);
+}
+[class*="text-[0.6"], [class*="text-[0.5"] { font-size: 0.78rem; line-height: 1.45; }
+[class*="text-[0.7"], .text-xs { font-size: 0.82rem; }
+.text-sm { font-size: 0.98rem; }
+[class*="text-[0.5em]"] { font-size: 0.5em; }
+
+.verse, .fig, .crumb { font-family: var(--font-mono); }
+.verse { font-size: 0.92rem; line-height: 1.4; }
+.verse span span { display: block; }
+.fig { font-size: 0.72rem; line-height: 1.4; color: var(--fg-soft); }
+.crumb { font-size: 0.8rem; color: var(--fg-soft); margin-bottom: 1rem; }
+.crumb a:hover { color: var(--accent); }
+
+.prose-archive { font-size: 1.14rem; line-height: 1.62; }
+.prose-archive h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.9; color: #c8281e; }
+.prose-archive h2 { font-size: 2.1rem; }
+.prose-archive h3 { font-size: 1.55rem; }
+.prose-archive blockquote { border: 0; padding-left: 2rem; font-family: var(--font-mono); font-style: normal; font-size: 1rem; }
+
+/* —— a poster ———————————————————————————————————————————————
+ *
+ * --ink is the colour, --w the width of the word in ems. It is sized to run
+ * the width of the window whatever it says, up to most of its height.
+ */
+.poster {
+  --size: min(calc((100vw - 2.4 * var(--pad)) / var(--w)), 74svh, 34rem);
+  --h: min(125vw, 84svh);
+  position: relative;
+  margin-inline: calc(-1 * var(--bleed));
+  padding: 1.2rem var(--bleed) 0;
+  overflow: clip;
+  isolation: isolate;
+}
+.word {
+  font-family: var(--font-display);
+  font-size: var(--size);
+  font-weight: 800 !important;
+  font-stretch: 50%;
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  margin-inline: calc(var(--pad) - var(--bleed));
+  /* Room for a descender inside the painted box, taken back underneath. */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.14em;
+  text-align: center;
+  white-space: nowrap;
+  /* Ink on toothy paper: the grain is in the letters, never the photograph. */
+  background: url("/grain.webp") 0 0 / 260px, var(--ink);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.poster-verse { display: flex; justify-content: space-between; gap: 2rem; margin: 0 0 0.9rem; }
+.poster-verse > span:last-child { padding-top: 1.1rem; }
+.poster-words { position: relative; z-index: 3; max-width: 27rem; font-size: 1.12rem; line-height: 1.45; padding-block: 1.5rem 2rem; }
+.poster-words p { color: var(--fg); }
+.lede { font-size: 1.16rem; line-height: 1.45; }
+
+/* The colour the object stands in, rising from the foot of the page and
+   breaking up into dots before it reaches the word. */
+.poster[data-kind="cut"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 58%;
+  background: var(--ink);
+  opacity: 0.9;
+  mask: url("/dots.webp") 0 0 / auto 100% repeat-x;
+  -webkit-mask: url("/dots.webp") 0 0 / auto 100% repeat-x;
+}
+.poster[data-kind="cut"] { padding-bottom: 0; }
+.poster[data-kind="cut"] .poster-words { padding: 1.4rem; margin-block: 0 2.5rem; background: rgb(253 249 238 / 0.95); }
+.poster-picture { position: relative; z-index: 2; margin: calc(var(--size) * -0.3) calc(-1 * var(--bleed)) 0; }
+.poster[data-kind="cut"] .poster-picture img { display: block; width: auto; max-width: 96vw; max-height: 74svh; margin-inline: auto calc(-1 * 3vw); }
+.poster[data-kind="cut"] .fig { position: absolute; right: var(--pad); bottom: 0.6rem; padding: 0.15rem 0.45rem; background: rgb(253 249 238 / 0.92); max-width: 60%; }
+
+.poster[data-long] .word {
+  font-size: clamp(2.7rem, 7.6vw, 6.4rem);
+  white-space: normal;
+  text-align: left;
+  margin-inline: 0;
+  max-width: 16ch;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+.poster[data-long] { --size: 6rem; }
+.poster[data-kind="bare"] .word { text-align: left; margin-inline: 0; font-size: min(var(--size), 11rem); }
+.poster[data-kind="bare"][data-long] .word { font-size: clamp(2.7rem, 7.6vw, 6.4rem); }
+
+/* A whole photograph: its own colour, edge to edge, its top edge dissolving
+   into the paper behind the word. */
+.poster[data-kind="scene"] .poster-picture { margin-top: calc(var(--size) * -0.42); z-index: -1; }
+.poster[data-kind="scene"] .poster-picture img, .poster-front { display: block; width: 100%; height: var(--h); object-fit: cover; object-position: 50% 24%; }
+.poster[data-kind="scene"] .poster-picture img { mask: linear-gradient(transparent, #000 34%); -webkit-mask: linear-gradient(transparent, #000 34%); }
+.poster[data-kind="scene"] .fig { padding-top: 0.5rem; }
+.poster-front { position: relative; z-index: 2; width: calc(100% + 2 * var(--bleed)); max-width: none; margin: calc(-1 * var(--h)) calc(-1 * var(--bleed)) 0; }
+
+@media (min-width: 56rem) {
+  .poster[data-kind="cut"] {
+    display: grid;
+    grid-template-columns: minmax(20rem, 27rem) minmax(0, 1fr);
+    column-gap: 3rem;
+    min-height: calc(100svh - 5rem);
+    grid-template-rows: auto auto 1fr;
+  }
+  .poster[data-kind="cut"] > .poster-verse, .poster[data-kind="cut"] > .word { grid-column: 1 / -1; }
+  .poster[data-kind="cut"] .poster-words { grid-column: 1; grid-row: 3; align-self: end; margin-bottom: 3rem; }
+  .poster[data-kind="cut"] .poster-picture { grid-column: 2; grid-row: 3; align-self: end; margin: calc(var(--size) * -0.46) calc(-1 * var(--bleed)) 0 -10rem; }
+  .poster[data-kind="cut"] .poster-picture img { max-height: 82svh; max-width: 100%; margin-right: -3vw; }
+  .poster[data-side="left"] { grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem) !important; }
+  .poster[data-side="left"] .poster-words { grid-column: 2 !important; }
+  .poster[data-side="left"] .poster-picture { grid-column: 1 !important; margin-inline: calc(-1 * var(--bleed)) -8rem !important; }
+  .poster[data-side="left"] .poster-picture img { margin-inline: 0 auto !important; }
+  .poster[data-side="left"] .fig { right: auto; left: var(--pad); }
+  .poster[data-kind="scene"] .poster-words { columns: 1; max-width: 38rem; }
+  .poster-verse > span:last-child { margin-right: 22vw; }
+  .poster { --h: min(58vw, 92svh); }
+  .poster[data-compact] { --h: min(40vw, 58svh); }
+  .poster[data-compact][data-kind="cut"] { min-height: 0; }
+  .poster[data-compact][data-kind="cut"] .poster-picture img { max-height: 56svh; }
+}
+
+.narrow > :not(.poster) { max-width: 46rem; }
+
+/* —— the catalogue spreads —————————————————————————————————
+ *
+ * Seven and five, then three fours: the rhythm of a made-up spread, where
+ * something is always the largest thing on the page.
+ */
+.spreads { display: grid; gap: 3.2rem 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; }
+.spreads > li { display: flex; }
+.plate-card { display: flex; flex-direction: column; width: 100%; }
+.plate-card__picture { display: flex; align-items: flex-end; justify-content: center; height: 11rem; }
+.plate-card__picture img { max-width: 100%; max-height: 100%; object-fit: contain; transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.plate-card__none { align-self: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-soft); }
+.plate-card__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem; margin-top: 0.8rem; }
+.plate-card__title h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1; color: var(--ink, var(--fg)); }
+.plate-card__year { font-family: var(--font-mono); font-size: 0.82rem; color: var(--fg-soft); }
+.plate-card p { max-width: 32rem; }
+.plate-card:hover h3 { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plate-card:hover img { scale: 1.035; }
+}
+@media (max-width: 40rem) {
+  .spreads > li:nth-child(5n + 1) { grid-column: 1 / -1; }
+  .spreads > li:nth-child(5n + 1) .plate-card__picture { height: 17rem; }
+}
+@media (min-width: 56rem) {
+  .spreads { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5rem 2.5rem; }
+  .spreads > li { grid-column: span 4; }
+  .spreads > li:nth-child(5n + 1) { grid-column: span 7; }
+  .spreads > li:nth-child(5n + 2) { grid-column: span 5; }
+  .plate-card__picture { height: 17rem; }
+  .spreads > li:nth-child(5n + 1) .plate-card__picture,
+  .spreads > li:nth-child(5n + 2) .plate-card__picture { height: 27rem; }
+  .spreads > li:nth-child(5n + 1) h3 { font-size: 3rem; }
+}
+.part { margin-top: 6rem; font-family: var(--font-display); font-size: clamp(3rem, 9vw, 7rem); line-height: 0.9; }
+
+/* —— the front page ———————————————————————————————————————— */
+
+.home { position: relative; }
+.home ~ .poster { margin-top: 6rem; }
+.home .poster-picture img { max-width: 112% !important; max-height: 92svh !important; margin-right: -14vw !important; }
+.poster-title { font-size: 1.7rem; line-height: 1; margin-bottom: 0.7rem; }
+.home-title { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1; margin-bottom: 0.8rem; }
+.search-slip {
+  position: relative;
+  z-index: 4;
+  padding: 1.5rem;
+  background: rgb(253 249 238 / 0.97);
+  border-top: 0.5rem solid #c8281e;
+  box-shadow: 0 1rem 2.4rem -1rem rgb(60 30 10 / 0.5);
+  scroll-margin-top: 8rem;
+}
+@media (min-width: 56rem) {
+  .home .search-slip { width: 25rem; margin: -13rem 0 0 29.5rem; }
+  .home .fig { display: none; }
+}
+
+.clockwork { margin: 0 calc(-1 * var(--bleed)); background: #000; color: #f7f0de; display: grid; align-items: center; }
+.clockwork figure { position: relative; margin: 0; }
+.clockwork img { display: block; width: 100%; max-height: 44rem; object-fit: contain; }
+.clockwork .fig { position: absolute; right: 1rem; bottom: 0.6rem; color: #bfb49c; }
+.clockwork > div { padding: 2.5rem var(--bleed); font-size: 1.2rem; }
+.clockwork h2 { font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 0.92; color: #eda71c; margin-bottom: 1.4rem; text-wrap: balance; }
+.clockwork p + p { margin-top: 1rem; }
+.clockwork a { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 56rem) { .clockwork { grid-template-columns: 1fr 1fr; } .clockwork > div { padding-left: 1rem; } }
+
+.contents { display: grid; gap: 0 3rem; border-top: 2px solid var(--fg); margin-block: 5rem; }
+.contents a { display: flex; align-items: baseline; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); height: 100%; }
+.contents h3 { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; white-space: nowrap; }
+.contents p { color: var(--fg-soft); line-height: 1.35; }
+.contents a:hover h3 { color: #c8281e; }
+@media (min-width: 56rem) { .contents { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 40rem) { .contents a { display: block; } }
+
+/* ————————————————————————————————————————————————————————————
+ * The equipment pages: a sheet from the 1965 catalogue.
+ * ———————————————————————————————————————————————————————————— */
+
+.equipment {
+  --font-display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
+}
+.equipment h1, .equipment h2, .equipment h3 { font-family: var(--font-display); font-weight: 850 !important; font-stretch: 125%; letter-spacing: -0.02em; }
+.equipment h2[class] { font-size: clamp(1.15rem, 1.9vw, 1.5rem) !important; line-height: 1.1; }
+.equipment h3[class] { font-size: 1rem; }
+.equipment p, .equipment li, .equipment dd { font-size: 0.92rem; line-height: 1.45; }
+.equipment .fig, .equipment .crumb, .equipment [class*="text-[0.6"] { font-size: 0.78rem; }
+
+.cat {
+  position: relative;
+  margin: 1.2rem calc(-0.5 * var(--pad)) 0;
+  padding: 1.4rem var(--pad) 3.4rem;
+  background: #fdfaf1;
+  box-shadow: 0 0 0 1px rgb(90 66 30 / 0.1), 0 1.6rem 3rem -2rem rgb(70 46 14 / 0.5);
+}
+.cat .crumb { font-family: var(--font-sans); margin: 0 0 1.2rem; }
+.cat h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.3rem, 7.4vw, 5.6rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.cat h1[data-long] { font-size: clamp(1.6rem, 4.3vw, 3.3rem); line-height: 1; max-width: 20ch; }
+.cat-lead { margin-bottom: 1rem; }
+.cat .cat-lead p { font-size: 1rem; line-height: 1.42; font-weight: 500; }
+.cat .cat-lead a { color: inherit; }
+.cat .facts { margin-bottom: 1.1rem; gap: 0.7rem 1.6rem; }
+.cat .facts dt { font-weight: 700; font-style: normal; font-size: 0.74rem; color: var(--ink); }
+.cat .facts dd { font-family: var(--font-sans); font-weight: 500; font-stretch: 100%; font-size: 0.92rem; margin: 0; }
+.cat .tap-target { border: 0; padding: 0; min-height: 34px; margin: 0 0 0.4rem; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cat-picture { margin: 0.8rem calc(-0.6 * var(--pad)) 1rem 0; }
+.cat-picture img { display: block; max-width: 100%; max-height: 26rem; margin-inline: auto 0; }
+.cat-entries > div { break-inside: avoid; }
+.cat-entries { font-size: 0.85rem; line-height: 1.4; }
+.cat-entries > div { line-height: inherit; margin-bottom: 0.12rem; }
+.cat-entries dt, .cat-entries dd { display: inline; font-size: inherit !important; line-height: inherit !important; }
+.cat-entries dt { font-weight: 800; text-transform: uppercase; letter-spacing: 0.005em; }
+.cat-entries dd { margin: 0; }
+.cat-foot { position: absolute; inset: auto 0 0; height: 0; border-top: 3px solid var(--ink); }
+.cat-foot span { position: absolute; left: 0; bottom: 0; padding: 0.55rem 1rem 0.6rem; background: var(--ink); color: #fff; font-weight: 800; font-size: 0.95rem; }
+
+@media (max-width: 55.99rem) {
+  .cat-sheet { display: flex; flex-direction: column; margin-top: 0.6rem; }
+  .cat-picture { order: -1; }
+}
+@media (min-width: 56rem) {
+  .cat { padding-top: 1.8rem; }
+  .cat-sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.06fr); column-gap: 2.2rem; grid-template-rows: auto 1fr; margin-top: 1.6rem; }
+  .cat-left { grid-column: 1; grid-row: 1 / span 2; }
+  .cat-picture { grid-column: 2; grid-row: 1; margin: -3.2rem calc(-0.6 * var(--pad)) 1.6rem 0; }
+  .cat-picture img { max-height: 35rem; margin-inline: auto; }
+  .cat-under { grid-column: 2; grid-row: 2; }
+  .cat-under .cat-entries { columns: 2; column-gap: 2.2rem; }
+  .cat[data-bare] .cat-under { grid-row: 1 / span 2; }
+  .cat[data-short] .cat-sheet { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr); }
+}
+
+/* —— a framed plate ———————————————————————————————————————— */
+
+.specimen { position: relative; margin: 7rem auto 0; padding: clamp(1rem, 2.4vw, 2rem); background: #fbf5e4; box-shadow: 0 2rem 3.4rem -2rem rgb(70 46 14 / 0.55), 0 0 0 1px rgb(90 66 30 / 0.12); }
+.specimen-head { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; }
+.specimen-head h2 { font-family: var(--font-sans); font-weight: 420 !important; font-stretch: 100%; font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: 0.9; letter-spacing: -0.035em; }
+.specimen-head p { font-style: italic; }
+.specimen-head > div:last-child { text-align: right; }
+.specimen-no { font-size: clamp(1.6rem, 3vw, 2.4rem); color: #c8281e; font-style: normal !important; line-height: 1.2; }
+.specimen-panel { display: flex; justify-content: space-between; min-height: 40rem; padding: clamp(1rem, 2vw, 1.8rem); background: url("/paper.webp") 0 0 / 300px, var(--panel); border: 1px solid var(--fg); }
+.specimen-words { max-width: 13rem; }
+.specimen-motto { font-style: italic; font-size: clamp(1.7rem, 2.9vw, 2.5rem); line-height: 1.02; margin-bottom: 1rem; }
+.specimen-line { padding-top: 0.6rem; margin-top: 0.6rem; line-height: 1.25; }
+.specimen-line::before { content: ""; display: block; width: 1.4rem; border-top: 1px solid var(--fg); margin-bottom: 0.6rem; }
+.specimen-figures { width: 9rem; text-align: right; display: grid; align-content: start; gap: 1.6rem; }
+.specimen-figures img { max-height: 8.5rem; margin-left: auto; }
+.specimen-figures p { font-size: 0.86rem; line-height: 1.25; margin-top: 0.4rem; }
+.specimen-figures i { color: #c8281e; }
+.specimen-subject { position: absolute; left: 50%; bottom: 1.5%; translate: -50% 0; height: 86%; max-width: 64%; object-fit: contain; object-position: bottom; }
+.specimen-link { position: absolute; left: clamp(2rem, 4.4vw, 3.8rem); bottom: clamp(2rem, 4.4vw, 3.8rem); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 55.99rem) {
+  .specimen-panel { min-height: 43rem; }
+  .specimen-subject { height: auto; width: 96%; max-width: none; bottom: 5.5rem; translate: -48% 0; }
+  .specimen-figures { width: 6.6rem; }
+  .specimen-words { max-width: 9.5rem; }
+}
+
+/* —— whole covers in frames ————————————————————————————————— */
+
+.covers { margin: 0 calc(-1 * var(--bleed)); padding: 4.5rem 0; background: #dd9410; }
+.covers ul { display: flex; gap: 2rem; overflow-x: auto; padding: 0 var(--bleed) 1rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #1f1b17 transparent; }
+.covers li { flex: none; scroll-snap-align: center; }
+.covers a { display: block; padding: 0.8rem; background: #fdfaf1; box-shadow: 0 1.2rem 2rem -1rem rgb(60 30 0 / 0.6); }
+.covers img { display: block; height: clamp(17rem, 46svh, 26rem); width: auto; max-width: none; }
+
+.equipment section[aria-labelledby="notes"] { margin-top: 0; border-top: 0; padding-top: 0; }
+.equipment .fig, .equipment [class*="font-mono"]:not(dl *) { font-family: var(--font-sans); }
+.equipment h2[class*="font-mono"] { font-family: var(--font-display); }
+
+.poster[data-compact] { --size: min(calc((100vw - 2.4 * var(--pad)) / var(--w)), 46svh, 22rem); }
+.poster[data-diagram] { background: var(--bg); }
+.poster[data-diagram]::before { display: none; }
+.poster[data-diagram] .poster-picture { mix-blend-mode: multiply; }
+.poster[data-kind="cut"][data-diagram] .poster-picture img { width: 100%; object-fit: contain; }
+@media (max-width: 40rem) {
+  .verse { font-size: 0.74rem; }
+  .poster-verse { gap: 1rem; }
 }

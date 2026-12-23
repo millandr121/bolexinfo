@@ -1,3 +1,4 @@
+import { Chapter } from "@/components/Chapter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
@@ -14,18 +15,19 @@ export default function ArticlesPage() {
   const knownArticlePages = getUrlInventory().entries.filter((e) => e.section === "articles");
 
   return (
-    <div className="pt-14 pb-8">
-      <Reveal>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-[560] tracking-tight">
-          Articles
-        </h1>
+    <div className="pb-8">
+      <Chapter
+        word="Articles"
+        plate="lake"
+        verse={["Long windows, long benches,", "and a great many small screws."]}
+      >
         <p className="mt-4 max-w-2xl text-[var(--fg-soft)] leading-relaxed">
           Tips, stories, factory films, serial number references and Paillard-Bolex items not
           covered elsewhere. Michael Tisdale&rsquo;s are kept exactly as he wrote them for
           BolexCollector.com. New ones are written here and more are coming, from whoever has
           something worth saying about this equipment. Every article says who wrote it.
         </p>
-      </Reveal>
+      </Chapter>
 
       {articles.length > 0 ? (
         <ul className="mt-12 grid gap-px bg-[var(--line)] border border-[var(--line)]">
