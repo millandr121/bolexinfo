@@ -102,13 +102,6 @@ export default function HomePage() {
               />
             </picture>
           </figure>
-            <div className="home-counts">
-              {/* A test keeps these counts honest if the catalogue grows. */}
-              <p>
-                Sixty-seven cameras, twenty-seven projectors, the lenses and accessories that went
-                with them, and the paper that sold them, verified and kept.
-              </p>
-            </div>
         </section>
 
       </div>
