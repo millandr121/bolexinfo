@@ -336,34 +336,6 @@ html[data-view="original"] .modern-edition {
 }
 
 /*
- * The rotating third card on the front page.
- *
- * All the candidates are in the served HTML and this shows one of them, from
- * the `data-featured` index the inline script in <head> sets before the first
- * paint — the same arrangement as the edition switch above, for the same two
- * reasons: nothing flashes past on the way to the chosen card, and React is
- * never asked to render something different on the client than it did on the
- * server.
- *
- * With no attribute — scripting off, or the script having thrown — the last
- * rule shows the first card, so the row is always three cards wide rather
- * than two and a gap.
- */
-.featured-slot {
-  display: none;
-}
-
-html[data-featured="0"] .featured-slot[data-slot="0"],
-html[data-featured="1"] .featured-slot[data-slot="1"],
-html[data-featured="2"] .featured-slot[data-slot="2"] {
-  display: block;
-}
-
-html:not([data-featured]) .featured-slot[data-slot="0"] {
-  display: block;
-}
-
-/*
  * The timeline, read like credits.
  *
  * Each beat carries a --lit value between 0 and 1, set from its distance to
@@ -1359,44 +1331,84 @@ h2[class*="font-mono"] {
 }
 .part { margin-top: 6rem; font-family: var(--font-display); font-size: clamp(3rem, 9vw, 7rem); line-height: 0.9; }
 
-/* —— the front page ———————————————————————————————————————— */
-
-.home { position: relative; }
-.home ~ .poster { margin-top: 6rem; }
-.home .poster-picture img { max-width: 112% !important; max-height: 92svh !important; margin-right: -14vw !important; }
+/* —— the front page ————————————————————————————————————————
+ *
+ * One screen: the words along the top, the photograph, and the search
+ * lying across its foot.
+ */
 .poster-title { font-size: 1.7rem; line-height: 1; margin-bottom: 0.7rem; }
-.home-title { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1; margin-bottom: 0.8rem; }
-.search-slip {
-  position: relative;
-  z-index: 4;
-  padding: 1.5rem;
-  background: rgb(253 249 238 / 0.97);
-  border-top: 0.5rem solid #c8281e;
-  box-shadow: 0 1rem 2.4rem -1rem rgb(60 30 10 / 0.5);
-  scroll-margin-top: 8rem;
-}
+
+.home-info { display: grid; gap: 1.1rem; padding-top: 1.1rem; }
+.home-info h1 { font-size: clamp(1.9rem, 3.1vw, 2.5rem); line-height: 1; margin-top: 0.5rem; }
+.home-info > div:last-child { max-width: 30rem; line-height: 1.4; }
+.home-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; margin-top: 0.4rem; }
+.home-links a { display: inline-flex; align-items: center; min-height: 2.45rem; font-weight: 600; text-decoration: underline; text-decoration-color: #c8281e; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.home-links a:hover { color: #c8281e; }
+.home .poster { padding-top: 0.8rem; --h: min(118vw, 62svh); }
+.home .poster .fig { position: absolute; z-index: 3; left: var(--pad); bottom: 3.6rem; max-width: calc(100% - 2 * var(--pad)); padding: 0.2rem 0.45rem; background: rgb(31 27 23 / 0.78); color: #fff8e6; }
+
+.search-slip { position: relative; z-index: 4; padding: 1.3rem 1.4rem; background: #fdf9ee; border-top: 0.45rem solid #c8281e; box-shadow: 0 1.2rem 2rem -1.2rem rgb(60 30 10 / 0.5); scroll-margin-top: 8rem; }
+.home .search-slip { margin-top: -3.2rem; }
+.slip-note { margin-top: 0.9rem; font-size: 0.92rem; color: var(--fg-soft); }
+.slip-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+/* The green of the boy's pullover: the ledge the photograph stands on. */
+.wheel { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.8rem; margin-inline: calc(-1 * var(--bleed)); padding: 1.3rem var(--pad); background: #17502a; color: #fdf9ee; }
+.home-stage + *, .home + .wheel { margin-top: 2rem; }
+.wheel ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.wheel ul::-webkit-scrollbar { display: none; }
+.wheel li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding-right: 1.6rem; }
+.wheel a { display: block; }
+.wheel h2 { font-size: 1.15rem; line-height: 1.15; }
+.wheel a:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
+.wheel p { margin-top: 0.15rem; font-size: 0.86rem; line-height: 1.32; color: #dfe6d2; }
+.wheel button { width: 44px; height: 44px; font-size: 1.2rem; border-radius: 50%; }
+.wheel button:hover { background: rgb(255 255 255 / 0.14); }
+body:has(.home) .site-footer { margin-top: 0; border-top: 0; }
+
+@media (min-width: 40rem) { .wheel li { flex-basis: 50%; } }
 @media (min-width: 56rem) {
-  .home .search-slip { width: 25rem; margin: -13rem 0 0 29.5rem; }
-  .home .fig { display: none; }
+  .home-info { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
+  .home-info > div:last-child { justify-self: end; }
+
+  /* Everything below is a share of --stage, what is left of the window
+     under the words, so both faces and the whole camera are in view on a
+     short laptop and a tall monitor alike. The photograph is cut only where
+     the page itself ends: the left edge, and the green ledge at its foot. */
+  .home { --stage: max(31rem, calc(100svh - 17.6rem)); --size: min(calc((100vw - 2.4 * var(--pad)) / 3.72), calc(var(--stage) * 0.64)); }
+  .home-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .home-stage > * { grid-area: 1 / 1; }
+  .home .poster { min-height: var(--stage); --size: inherit; }
+  /* Two copies of one photograph: the whole of it behind the word, the
+     people again in front. They must share every measurement, or the picture
+     shows double, so both are set here and nowhere else. */
+  .home .poster .poster-picture, .home .poster .poster-front {
+    position: absolute !important;
+    left: 0 !important;
+    top: calc(var(--stage) * 0.085) !important;
+    width: min(64vw, calc(var(--stage) * 1.24)) !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  .home .poster .poster-picture img {
+    width: 100%;
+    height: auto;
+    -webkit-mask: none;
+    mask: linear-gradient(transparent 8%, #000 34%) intersect, linear-gradient(to left, transparent 1%, #000 36%);
+  }
+  .home .poster .fig { left: auto; right: var(--pad); bottom: 1rem; max-width: 11rem; padding: 0; background: none; text-align: right; color: var(--fg-soft); }
+  .home .search-slip { align-self: start; justify-self: end; width: min(25rem, 31vw); margin-top: calc(var(--stage) * 0.66); margin-bottom: 1rem; padding: 1rem 1.2rem; }
+  .home .search-slip input { padding-block: 0.55rem; font-size: 1.3rem; }
+  .home .search-slip [aria-live] { margin-top: 0.7rem; }
+  .home .search-slip [aria-live] > ul { max-height: calc(var(--stage) * 0.21); overflow-y: auto; }
+  .home .slip-note { margin-top: 0.5rem; }
+  .home + .wheel { margin-top: 0; padding-inline: calc(var(--bleed) - 1rem); }
+  .wheel li { flex-basis: 33.333%; }
 }
-
-.clockwork { margin: 0 calc(-1 * var(--bleed)); background: #000; color: #f7f0de; display: grid; align-items: center; }
-.clockwork figure { position: relative; margin: 0; }
-.clockwork img { display: block; width: 100%; max-height: 44rem; object-fit: contain; }
-.clockwork .fig { position: absolute; right: 1rem; bottom: 0.6rem; color: #bfb49c; }
-.clockwork > div { padding: 2.5rem var(--bleed); font-size: 1.2rem; }
-.clockwork h2 { font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 0.92; color: #eda71c; margin-bottom: 1.4rem; text-wrap: balance; }
-.clockwork p + p { margin-top: 1rem; }
-.clockwork a { text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 56rem) { .clockwork { grid-template-columns: 1fr 1fr; } .clockwork > div { padding-left: 1rem; } }
-
-.contents { display: grid; gap: 0 3rem; border-top: 2px solid var(--fg); margin-block: 5rem; }
-.contents a { display: flex; align-items: baseline; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); height: 100%; }
-.contents h3 { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; white-space: nowrap; }
-.contents p { color: var(--fg-soft); line-height: 1.35; }
-.contents a:hover h3 { color: #c8281e; }
-@media (min-width: 56rem) { .contents { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 40rem) { .contents a { display: block; } }
+/* With room to spare the slip moves left, so the tail of the p hangs clear. */
+@media (min-width: 78rem) {
+  .home .search-slip { margin-top: calc(var(--stage) * 0.52); margin-right: calc(50vw - 1.09 * var(--size) - var(--bleed)); }
+}
 
 /* ————————————————————————————————————————————————————————————
  * The equipment pages: a sheet from the 1965 catalogue.
@@ -1466,39 +1478,6 @@ h2[class*="font-mono"] {
   .cat[data-short] .cat-sheet { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr); }
 }
 
-/* —— a framed plate ———————————————————————————————————————— */
-
-.specimen { position: relative; margin: 7rem auto 0; padding: clamp(1rem, 2.4vw, 2rem); background: #fbf5e4; box-shadow: 0 2rem 3.4rem -2rem rgb(70 46 14 / 0.55), 0 0 0 1px rgb(90 66 30 / 0.12); }
-.specimen-head { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; }
-.specimen-head h2 { font-family: var(--font-sans); font-weight: 420 !important; font-stretch: 100%; font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: 0.9; letter-spacing: -0.035em; }
-.specimen-head p { font-style: italic; }
-.specimen-head > div:last-child { text-align: right; }
-.specimen-no { font-size: clamp(1.6rem, 3vw, 2.4rem); color: #c8281e; font-style: normal !important; line-height: 1.2; }
-.specimen-panel { display: flex; justify-content: space-between; min-height: 40rem; padding: clamp(1rem, 2vw, 1.8rem); background: url("/paper.webp") 0 0 / 300px, var(--panel); border: 1px solid var(--fg); }
-.specimen-words { max-width: 13rem; }
-.specimen-motto { font-style: italic; font-size: clamp(1.7rem, 2.9vw, 2.5rem); line-height: 1.02; margin-bottom: 1rem; }
-.specimen-line { padding-top: 0.6rem; margin-top: 0.6rem; line-height: 1.25; }
-.specimen-line::before { content: ""; display: block; width: 1.4rem; border-top: 1px solid var(--fg); margin-bottom: 0.6rem; }
-.specimen-figures { width: 9rem; text-align: right; display: grid; align-content: start; gap: 1.6rem; }
-.specimen-figures img { max-height: 8.5rem; margin-left: auto; }
-.specimen-figures p { font-size: 0.86rem; line-height: 1.25; margin-top: 0.4rem; }
-.specimen-figures i { color: #c8281e; }
-.specimen-subject { position: absolute; left: 50%; bottom: 1.5%; translate: -50% 0; height: 86%; max-width: 64%; object-fit: contain; object-position: bottom; }
-.specimen-link { position: absolute; left: clamp(2rem, 4.4vw, 3.8rem); bottom: clamp(2rem, 4.4vw, 3.8rem); text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 55.99rem) {
-  .specimen-panel { min-height: 43rem; }
-  .specimen-subject { height: auto; width: 96%; max-width: none; bottom: 5.5rem; translate: -48% 0; }
-  .specimen-figures { width: 6.6rem; }
-  .specimen-words { max-width: 9.5rem; }
-}
-
-/* —— whole covers in frames ————————————————————————————————— */
-
-.covers { margin: 0 calc(-1 * var(--bleed)); padding: 4.5rem 0; background: #dd9410; }
-.covers ul { display: flex; gap: 2rem; overflow-x: auto; padding: 0 var(--bleed) 1rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #1f1b17 transparent; }
-.covers li { flex: none; scroll-snap-align: center; }
-.covers a { display: block; padding: 0.8rem; background: #fdfaf1; box-shadow: 0 1.2rem 2rem -1rem rgb(60 30 0 / 0.6); }
-.covers img { display: block; height: clamp(17rem, 46svh, 26rem); width: auto; max-width: none; }
 
 .equipment section[aria-labelledby="notes"] { margin-top: 0; border-top: 0; padding-top: 0; }
 .equipment .fig, .equipment [class*="font-mono"]:not(dl *) { font-family: var(--font-sans); }

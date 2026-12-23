@@ -58,7 +58,7 @@ export function Poster({
       {picture && (
         <figure className="poster-picture">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={picture.src} alt={picture.alt} fetchPriority={Tag === "h1" ? "high" : undefined} loading={Tag !== "h1" && picture.kind === "scene" ? "lazy" : undefined} />
+          <img src={picture.src} alt={picture.alt} fetchPriority="high"  />
           {picture.caption && picture.kind === "cut" && (
             <figcaption className="fig">{picture.caption}</figcaption>
           )}
@@ -67,7 +67,7 @@ export function Poster({
       {picture?.front && (
         /* The people again, over the letters, so the word passes behind them. */
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img className="poster-front" src={picture.front} alt="" loading="lazy" />
+        <img className="poster-front" src={picture.front} alt="" />
       )}
       {picture?.caption && picture.kind === "scene" && <p className="fig">{picture.caption}</p>}
       {children && <div className="poster-words">{children}</div>}

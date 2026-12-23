@@ -55,13 +55,6 @@ const CAT65 = "Bolex H8-H16 catalogue, February 1965";
 const cat = (f: string) => `/sourced/catalogue/${f}.webp`;
 
 export const CHAPTER_PLATES = {
-  rex4: {
-    src: cat("rex4-zoom"),
-    alt: "An H-16 Rex 4 with a long Vario-Switar zoom, its cable release curling beneath it",
-    caption: `H-16 Rex 4 with the Vario-Switar 86EE. ${CAT65}`,
-    ink: "red",
-    kind: "cut",
-  },
   father: {
     src: cat("father-and-son"),
     alt: "A small boy in a green pullover aiming a Bolex 150 Super upwards, his father's hand steadying him",
@@ -142,27 +135,6 @@ export const CHAPTER_PLATES = {
     ink: "gold",
     kind: "cut",
   },
-  h8: {
-    src: cat("h8rex4"),
-    alt: "An H-8 Rex 4 with three Switar lenses",
-    caption: `H-8 Rex 4. ${CAT65}`,
-    ink: "lake",
-    kind: "cut",
-  },
-  duo: {
-    src: cat("proj185"),
-    alt: "An 18-5 Automatic projector, both reels fitted",
-    caption: `18-5 Automatic. ${CAT65}`,
-    ink: "green",
-    kind: "cut",
-  },
-  mechanism: {
-    src: "/images/cameras/h16rex_3.jpg",
-    alt: "The clockwork of an H-16 Reflex with its side taken off, gears and levers showing",
-    caption: "H-16 Reflex, with the side off",
-    ink: "gold",
-    kind: "scene",
-  },
   glossary: {
     src: "/archival/bogopolsky-patent-drawing.webp",
     alt: "Patent drawing of an automatic cine camera, every part numbered",
@@ -200,7 +172,7 @@ export const chapterPlate = (name: ChapterName): ChapterPlate => CHAPTER_PLATES[
 /** Outlines drawn by hand round the people, in the photograph's own pixels. */
 export const FOREGROUND: Partial<Record<ChapterName, string>> = {
   father:
-    "0,590 40,520 90,470 150,430 220,410 320,404 420,403 500,410 560,440 620,490 665,540 688,590 690,640 712,690 760,685 830,662 900,655 915,637 960,634 980,642 977,610 992,585 990,520 1002,497 1037,487 1057,457 1050,400 1057,377 1085,367 1100,380 1125,374 1165,357 1195,364 1225,382 1290,427 1330,468 1385,415 1372,405 1465,295 1555,327 1593,455 1560,510 1475,625 1510,680 1570,780 1595,850 1595,960 1560,1010 1500,1180 1440,1310 1480,1500 1505,1622 0,1622",
+    "0,590 40,520 90,470 150,430 220,410 320,404 420,403 500,410 560,440 620,490 665,540 688,590 690,640 712,690 760,685 830,662 900,655 915,637 960,634 980,642 977,610 992,585 990,520 1002,497 1037,487 1057,457 1050,400 1057,377 1085,367 1100,380 1125,374 1165,357 1195,364 1225,382 1290,427 1330,468 1385,415 1372,405 1465,295 1555,327 1593,455 1560,510 1475,625 1510,680 1566,780 1584,850 1580,950 1552,1020 1500,1180 1440,1310 1480,1500 1505,1622 0,1622",
 };
 
 /**

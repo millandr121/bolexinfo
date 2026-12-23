@@ -42,24 +42,3 @@ export const FEATURED_LINKS: readonly FeaturedLink[] = [
     icon: "portrait",
   },
 ];
-
-/**
- * Picks the rotating card before the first paint.
- *
- * Done inline rather than in React for the same reason the edition switch is:
- * all three cards are in the served HTML and CSS shows one, so the right card
- * paints immediately and no card flashes past on the way to another. Choosing
- * after hydration would also mean the server and the client disagreed about
- * what to render, which React treats as an error.
- *
- * Built by string concatenation, not a template literal — a template literal
- * holding `")}` was silently mangled by the build once already, and that bug
- * is documented in lib/view-preference.ts.
- */
-export const FEATURED_INIT_SCRIPT =
-  "(function(){try{" +
-  "var n=" +
-  String(FEATURED_LINKS.length) +
-  ";var i=Math.floor(Math.random()*n);" +
-  'document.documentElement.setAttribute("data-featured",String(i))' +
-  '}catch(e){document.documentElement.setAttribute("data-featured","0")}})()';
