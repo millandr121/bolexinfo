@@ -2,25 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import fs from "node:fs";
 import path from "node:path";
-import { FEATURED_LINKS } from "../lib/featured";
 import { getCameraRecords, getProjectorRecords } from "../lib/museum";
 
-test("every rotating card points at a page that exists", () => {
-  for (const link of FEATURED_LINKS) {
-    const segment = link.href.replace(/^\//, "");
-    const page = path.join(process.cwd(), "app", segment, "page.tsx");
-    assert.ok(fs.existsSync(page), `${link.href} has no page at app/${segment}/page.tsx`);
-    assert.ok(link.label.trim().length > 0, `${link.href} needs a label`);
-    assert.ok(link.blurb.trim().length > 0, `${link.href} needs a blurb`);
-  }
-
-  const hrefs = FEATURED_LINKS.map((l) => l.href);
-  assert.equal(new Set(hrefs).size, hrefs.length, `the rotation repeats itself: ${hrefs.join(", ")}`);
-});
-
-test("the front page links every one of them", { skip: !fs.existsSync("out/index.html") }, () => {
+test("the front page keeps its three doors", { skip: !fs.existsSync("out/index.html") }, () => {
   const html = fs.readFileSync("out/index.html", "utf8");
-  for (const link of FEATURED_LINKS) assert.ok(html.includes(link.blurb), `${link.label} is missing`);
+  for (const href of ["/technicians", "/manuals", "facebook.com/groups"]) {
+    assert.ok(html.includes(href), `${href} is missing from the front page`);
+  }
 });
 
 test("the front page leads with the lookup, not with statistics", { skip: !fs.existsSync("out/index.html") }, () => {

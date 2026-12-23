@@ -1,31 +1,20 @@
 import Link from "next/link";
 import { CHAPTER_PLATES } from "@/lib/plates";
-import { DoorWheel, type Door } from "@/components/DoorWheel";
+import { Icon } from "@/components/Icons";
 import { LookupCta } from "@/components/LookupCta";
 import { OriginalFrame } from "@/components/OriginalFrame";
 import { SerialLookup } from "@/app/serials/SerialLookup";
 import { getSerialDataset } from "@/lib/content";
 import { serialModels } from "@/lib/serial-models";
-import { FEATURED_LINKS } from "@/lib/featured";
 import { FACEBOOK_GROUP_URL } from "@/lib/community";
 
-/* The two that never change, then the three that used to take turns in the
-   last card. A wheel has room for all of them. */
-const DOORS: readonly Door[] = [
-  {
-    href: FACEBOOK_GROUP_URL,
-    label: "Ask the group",
-    blurb:
-      "Advice, answers, manuals, and buying and selling. The Bolex group on Facebook, busy most days.",
-    external: true,
-  },
-  {
-    href: "/technicians",
-    label: "Find a technician",
-    blurb: "Who services, repairs and converts these cameras, and how current each listing is.",
-  },
-  ...FEATURED_LINKS,
-];
+/* Three doors, small, under the search: ask somebody, get it serviced, or
+   look it up in the book. Everything else is in the menus. */
+const DOORS = [
+  { href: FACEBOOK_GROUP_URL, label: "Ask the group", icon: "facebook", external: true },
+  { href: "/technicians", label: "Find a technician", icon: "wrench", external: false },
+  { href: "/manuals", label: "Manuals", icon: "book", external: false },
+] as const;
 
 export default function HomePage() {
   const dataset = getSerialDataset();
@@ -85,6 +74,23 @@ export default function HomePage() {
               <Link href="/serials">The complete table →</Link>
             </p>
           </div>
+              <ul className="doors" aria-label="Start here">
+                {DOORS.map((d) => (
+                  <li key={d.href}>
+                    {d.external ? (
+                      <a href={d.href} target="_blank" rel="noreferrer">
+                        <Icon name={d.icon} />
+                        {d.label}
+                      </a>
+                    ) : (
+                      <Link href={d.href}>
+                        <Icon name={d.icon} />
+                        {d.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -98,7 +104,6 @@ export default function HomePage() {
                 fetchPriority="high"
               />
             </picture>
-            <figcaption className="fig">{CHAPTER_PLATES.father.caption}</figcaption>
           </figure>
             <div className="home-counts">
               {/* A test keeps these counts honest if the catalogue grows. */}
@@ -113,7 +118,6 @@ export default function HomePage() {
             </div>
         </section>
 
-        <DoorWheel doors={DOORS} />
       </div>
     </>
   );
