@@ -67,24 +67,10 @@ export default function HomePage() {
                 ever made, in one place
               </h1>
             </div>
-            <div>
-              {/* A test keeps these counts honest if the catalogue grows. */}
-              <p>
-                Sixty-seven cameras, twenty-seven projectors, the lenses and accessories that went
-                with them, and the paper that sold them, verified and kept.
-              </p>
-              <p className="home-links">
-                <LookupCta>Identify my Bolex</LookupCta>
-                <Link href="/cameras">Browse the cameras</Link>
-              </p>
-            </div>
-          </div>
-
-          <div className="home-stage">
-          <Chapter as="p" word="Look up" plate="father" />
-
-          {/* Typing grows the slip downward, so the answer arrives without
-              covering anything. */}
+            <div className="slip-place">
+            {/* Look up, twice over: the boy looks up, and the thing he is
+                looking up at is where you look up your camera. So the search
+                sits above the photograph, on the side he is facing. */}
           <div id="identify" className="search-slip">
             {dataset.ranges.length > 0 ? (
               <SerialLookup rows={dataset.ranges} models={models} />
@@ -101,6 +87,22 @@ export default function HomePage() {
               <Link href="/serials">The complete table →</Link>
             </p>
           </div>
+            </div>
+          </div>
+
+          <div className="home-stage">
+            <Chapter as="p" word="Look up" plate="father" />
+            <div className="home-counts">
+              {/* A test keeps these counts honest if the catalogue grows. */}
+              <p>
+                Sixty-seven cameras, twenty-seven projectors, the lenses and accessories that went
+                with them, and the paper that sold them, verified and kept.
+              </p>
+              <p className="home-links">
+                <LookupCta>Identify my Bolex</LookupCta>
+                <Link href="/cameras">Browse the cameras</Link>
+              </p>
+            </div>
           </div>
         </section>
 
