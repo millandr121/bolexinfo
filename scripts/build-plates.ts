@@ -11,6 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
 import { cutout } from "./cutout.mjs";
+import { widen } from "./widen.mjs";
 import { BETTER_SCANS, CHAPTER_PLATES, FOREGROUND, type ChapterName, type ChapterPlate } from "../lib/plates";
 import { getAccessoryItems } from "../lib/accessory-items";
 import { getLensItems } from "../lib/lens-items";
@@ -91,6 +92,10 @@ async function main() {
     }),
   );
   for (const [name, points] of Object.entries(FOREGROUND)) await foreground(name, points);
+  await widen(pub(CHAPTER_PLATES.father.src), pub("plates/chapter/father-wide.webp"), {
+    width: 3300,
+    people: FOREGROUND.father!,
+  });
   const bytes = jobs.reduce((n, j) => n + fs.statSync(j.out).size, 0);
   console.log(`Prepared ${todo.length} of ${jobs.length} plates → public/plates (${(bytes / 1e6).toFixed(1)} MB)`);
 }

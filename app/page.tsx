@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Chapter } from "@/components/Chapter";
+import { CHAPTER_PLATES } from "@/lib/plates";
 import { DoorWheel, type Door } from "@/components/DoorWheel";
 import { LookupCta } from "@/components/LookupCta";
 import { OriginalFrame } from "@/components/OriginalFrame";
@@ -68,9 +68,7 @@ export default function HomePage() {
               </h1>
             </div>
             <div className="slip-place">
-            {/* Look up, twice over: the boy looks up, and the thing he is
-                looking up at is where you look up your camera. So the search
-                sits above the photograph, on the side he is facing. */}
+            {/* On the side the boy is looking towards. */}
           <div id="identify" className="search-slip">
             {dataset.ranges.length > 0 ? (
               <SerialLookup rows={dataset.ranges} models={models} />
@@ -90,8 +88,18 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="home-stage">
-            <Chapter as="p" word="Look up" plate="father" />
+          <figure className="home-photo">
+            <picture>
+              <source media="(min-width: 75rem)" srcSet="/plates/chapter/father-wide.webp" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/plates/chapter/father.webp"
+                alt={CHAPTER_PLATES.father.alt}
+                fetchPriority="high"
+              />
+            </picture>
+            <figcaption className="fig">{CHAPTER_PLATES.father.caption}</figcaption>
+          </figure>
             <div className="home-counts">
               {/* A test keeps these counts honest if the catalogue grows. */}
               <p>
@@ -103,7 +111,6 @@ export default function HomePage() {
                 <Link href="/cameras">Browse the cameras</Link>
               </p>
             </div>
-          </div>
         </section>
 
         <DoorWheel doors={DOORS} />
